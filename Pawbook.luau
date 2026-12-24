@@ -1,7 +1,3 @@
-if 5 ~= 5 then
-	local _dc65267 = "dc670"
-	local _dc98000 = "dc724"
-end
 if game.GameId ~= (383310973 + 1) then
 	if 1 == 2 then
 		local _dc14620 = 545
@@ -244,6 +240,7 @@ cc.diag = {
 	limit = (778 - 478),
 	drop = 0,
 	lastKey = {},
+	lastKeyPrune = 0,
 	rawWarn = warn,
 }
 function cc.diag.clean(cd, ce)
@@ -302,51 +299,60 @@ function cc.diag.push(cm, cn, co)
 			return
 		end
 		local cp = os.time()
-		local cq = tostring(cm) .. "|" .. tostring(cn)
-		if cp - (cc.diag.lastKey[cq] or -math.huge) < (392 - 389) then
+		if cp - (cc.diag.lastKeyPrune or 0) >= (449 - 389) then
+			cc.diag.lastKeyPrune = cp
+			for cq, cr in pairs(cc.diag.lastKey) do
+				if cp - cr > (-460 + 490) then
+					cc.diag.lastKey[cq] = nil
+				end
+			end
+		end
+		local cs = tostring(cm) .. "|" .. tostring(cn)
+		if cp - (cc.diag.lastKey[cs] or -math.huge) < (-166 + 169) then
 			return
 		end
-		cc.diag.lastKey[cq] = cp
+		cc.diag.lastKey[cs] = cp
 		cc.diag.seq += 1
 		cc.diag.queue[cc.diag.seq] = {
 			seq = cc.diag.seq,
 			type = tostring(cm),
-			msg = tostring(cn or ""):sub(1, (-90 + 490)),
+			msg = tostring(cn or ""):sub(1, bit32.bxor(bit32.bxor(400, 1515870810), 1515870810)),
 			t = cp,
 			data = type(co) == "\116\97\98\108\101" and cc.diag.clean(co, 0) or nil,
 		}
-		if cc.diag.seq - cc.diag.head + 1 > cc.diag.limit then
+		while cc.diag.seq - cc.diag.head + 1 > cc.diag.limit do
+			cc.diag.queue[cc.diag.head] = nil
 			cc.diag.head += 1
 			cc.diag.drop += 1
 		end
 	end)
 end
-function cc.diag.batch(cr)
-	local cs = {}
-	for ct = cc.diag.head, cc.diag.seq do
-		if #cs >= cr then
+function cc.diag.batch(ct)
+	local cu = {}
+	for cv = cc.diag.head, cc.diag.seq do
+		if #cu >= ct then
 			break
 		end
-		local cu = cc.diag.queue[ct]
-		if cu then
+		local cw = cc.diag.queue[cv]
+		if cw then
 			if 1 == 2 then
 				local _dc6571 = "dc914"
 				local _dc49025 = "dc767"
 			end
-			table.insert(cs, cu)
+			table.insert(cu, cw)
 		end
 	end
-	return cs
+	return cu
 end
-function cc.diag.ack(cv)
-	if not cv then
+function cc.diag.ack(cx)
+	if not cx then
 		if 5 ~= 5 then
 			local _dc16633 = 304
 			local _dc46176 = "dc985"
 		end
 		return
 	end
-	while cc.diag.head <= cc.diag.seq and cc.diag.head <= cv do
+	while cc.diag.head <= cc.diag.seq and cc.diag.head <= cx do
 		if 5 ~= 5 then
 			local _dc19390 = 67
 			local _dc1913 = "dc106"
@@ -358,53 +364,94 @@ function cc.diag.ack(cv)
 		cc.diag.queue = {}
 		cc.diag.head = 1
 		cc.diag.seq = 0
-	elseif cc.diag.head > (-89 + 169) and cc.diag.head * bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) > cc.diag.seq then
-		local cw = {}
-		local cx = 0
-		for cy = cc.diag.head, cc.diag.seq do
-			local cz = cc.diag.queue[cy]
-			if cz then
+	elseif cc.diag.head > (306 - 226) and cc.diag.head * bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) > cc.diag.seq then
+		local cy = {}
+		local cz = 0
+		for da = cc.diag.head, cc.diag.seq do
+			local db = cc.diag.queue[da]
+			if db then
 				if 1 == 2 then
 					local _dc21326 = 728
 					local _dc15409 = "dc638"
 				end
-				cx += 1
-				cz.seq = cx
-				cw[cx] = cz
+				cz += 1
+				db.seq = cz
+				cy[cz] = db
 			end
 		end
-		cc.diag.queue = cw
+		cc.diag.queue = cy
 		cc.diag.head = 1
-		cc.diag.seq = cx
+		cc.diag.seq = cz
 	end
 end
-function cc.diag.warn(da)
-	cc.diag.push("\119\97\114\110", da)
-	return cc.diag.rawWarn(da)
+function cc.diag.warn(dc)
+	cc.diag.push("\119\97\114\110", dc)
+	return cc.diag.rawWarn(dc)
 end
-local function db(dc, dd, de)
+local function dd(de, df, dg)
 	if 10 < 1 then
 		local _dc99523 = "dc279"
 	end
-	local df = os.clock()
-	local dg = "\119\97\114\110\58" .. tostring(dc)
-	if df - (cc[dg] or -math.huge) > (de or (231 - 226)) then
+	local dh = os.clock()
+	local di = "\119\97\114\110\58" .. tostring(de)
+	if dh - (cc[di] or -math.huge) > (dg or (-864 + 869)) then
 		if 1 == 2 then
 			local _dc66020 = "dc249"
 		end
-		cc[dg] = df
-		cc.diag.warn(dd)
+		cc[di] = dh
+		cc.diag.warn(df)
 	end
 end
-local dh = (not not false)
-local di, dj
-local dk = {
+local dj = 0
+local function dk()
+	if 10 < 1 then
+		local _dc43815 = 205
+		local _dc59850 = "dc477"
+	end
+	local dl = os.clock()
+	if dl - dj < (786 - 726) then
+		return
+	end
+	dj = dl
+	local dm = os.time()
+	for dn, dp in pairs(cc) do
+		if type(dn) == "\115\116\114\105\110\103" and type(dp) == "\110\117\109\98\101\114" then
+			local dq = dn:sub(1, bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
+			local dr = (1 == 1)
+			if dq:sub(1, (-444 + 449)) == "\119\97\114\110\58" or dq:sub(1, (828 - 823)) == "\103\105\102\116\58" or dq:sub(1, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810)) == "\98\117\121\58" then
+				dr = dl - dp <= bit32.bxor(bit32.bxor(300, 1515870810), 1515870810)
+			elseif dq:sub(1, (590 - 582)) == "\112\101\116\70\97\105\108\58" or dq:sub(1, (318 - 309)) == "\98\97\98\121\70\97\105\108\58" or dq:sub(1, (7 + 1)) == "\102\111\111\100\66\97\100\58" then
+				dr = dl <= dp + bit32.bxor(bit32.bxor(60, 1515870810), 1515870810)
+			elseif dq == "\114\101\119\97\114\100\58\97\99\104" or dq:sub(1, bit32.bxor(bit32.bxor(9, 1515870810), 1515870810)) == "\114\101\119\97\114\100\58\119\116" then
+				dr = dm - dp <= (3862 - 262)
+			elseif dn:find("\58\109\121\115\116\101\114\121\58", 1, (not false)) then
+				if 5 ~= 5 then
+					local _dc90183 = 505
+					local _dc16887 = 458
+				end
+				dr = dl - dp <= (1682 - 782)
+			elseif dn:sub(-bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)) == "\112\101\116\95\109\101" or dn:sub(-(-453 + 459)) == "\104\117\110\103\114\121" or dn:sub(-bit32.bxor(bit32.bxor(7, 1515870810), 1515870810)) == "\116\104\105\114\115\116\121" or dn:sub(-bit32.bxor(bit32.bxor(5, 1515870810), 1515870810)) == "\100\105\114\116\121" or dn:sub(-(558 - 552)) == "\115\108\101\101\112\121" or dn:sub(-bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)) == "\116\111\105\108\101\116" then
+				if 5 ~= 5 then
+					local _dc20690 = 110
+					local _dc46881 = "dc473"
+				end
+				dr = dl - dp <= (759 - 639)
+			end
+			if not dr then
+				cc[dn] = nil
+			end
+		end
+	end
+end
+local ds = (1 == 0)
+local dt, du
+local dv = {
 	money = nil,
 	earnings = nil,
 	earningsTotal = nil,
 	eggName = nil,
 	eggXp = 0,
-	eggTarget = (-369 + 869),
+	eggTarget = bit32.bxor(bit32.bxor(500, 1515870810), 1515870810),
 	eggNote = "\87\97\105\116\105\110\103\32\116\111\32\98\117\121",
 	petName = nil,
 	petImage = nil,
@@ -457,7 +504,7 @@ local dk = {
 		state = "\73\100\108\101",
 		detail = "\65\117\116\111\32\103\105\118\101\45\97\108\108\32\111\102\102",
 		round = 0,
-		done = (not not false),
+		done = (1 == 0),
 		batches = 0,
 		given = 0,
 		remaining = 0,
@@ -488,306 +535,294 @@ local dk = {
 		collected = 0,
 	},
 }
-local function dl(dm)
-	local dn = tostring(dm or ""):gsub("_", " ")
-	if dn == "" then
+local function dw(dx)
+	if 5 ~= 5 then
+		local _dc74636 = "dc830"
+	end
+	local dy = tostring(dx or ""):gsub("_", " ")
+	if dy == "" then
 		return "\78\101\101\100"
 	end
-	return dn:sub(1, 1):upper() .. dn:sub((-220 + 222))
+	return dy:sub(1, 1):upper() .. dy:sub((729 - 727))
 end
-local function dp(dq)
-	if 5 ~= 5 then
-		local _dc90183 = 505
-		local _dc16887 = 458
-	end
-	local dr = tonumber(dq and dq.progress) or 0
-	local ds = tonumber(dq and dq.rate) or 0
-	local dt = tonumber(dq and dq.rate_timestamp) or -1
-	if ds > 0 and dt > 0 then
-		local du, dv = pcall(function()
+local function dz(ea)
+	local eb = tonumber(ea and ea.progress) or 0
+	local ec = tonumber(ea and ea.rate) or 0
+	local ed = tonumber(ea and ea.rate_timestamp) or -1
+	if ec > 0 and ed > 0 then
+		if 5 ~= 5 then
+			local _dc47890 = 926
+			local _dc67530 = "dc542"
+		end
+		local ee, ef = pcall(function()
 			return workspace:GetServerTimeNow()
 		end)
-		if du and dv then
-			dr += math.max(0, dv - dt) * ds
+		if ee and ef then
+			eb += math.max(0, ef - ed) * ec
 		end
 	end
-	return math.clamp(dr, 0, 1)
+	return math.clamp(eb, 0, 1)
 end
-local function dw(dx)
-	if type(dx) ~= "\116\97\98\108\101" then
-		if 5 ~= 5 then
-			local _dc20690 = 110
-			local _dc46881 = "dc473"
-		end
-		return tostring(dx)
+local function eg(eh)
+	if type(eh) ~= "\116\97\98\108\101" then
+		return tostring(eh)
 	end
-	local dy = tonumber(dx.cycle_number) or 0
-	local dz = tonumber(dx.progress) or 0
-	return tostring(dy) .. ":" .. string.format("\37\46\51\102", dz)
+	local ei = tonumber(eh.cycle_number) or 0
+	local ej = tonumber(eh.progress) or 0
+	return tostring(ei) .. ":" .. string.format("\37\46\51\102", ej)
 end
-local function ea(eb)
-	local ec = {}
-	for ed in pairs(eb or {}) do
-		table.insert(ec, tostring(ed))
+local function ek(el)
+	if 1 == 2 then
+		local _dc90918 = 874
+		local _dc76196 = 966
 	end
-	table.sort(ec)
-	return table.concat(ec, ",")
+	local em = {}
+	for en in pairs(el or {}) do
+		table.insert(em, tostring(en))
+	end
+	table.sort(em)
+	return table.concat(em, ",")
 end
-local function ee(ef, eg, eh)
-	if 10 < 1 then
-		local _dc43815 = 205
-		local _dc59850 = "dc477"
+local function eo(ep, eq, er)
+	if 1 == 2 then
+		local _dc61315 = 461
+		local _dc26124 = "dc710"
 	end
 	cc.pendingMonitorEvent = {
-		title = tostring(ef or "\77\111\110\105\116\111\114"),
-		detail = tostring(eg or ""),
-		color = eh,
+		title = tostring(ep or "\77\111\110\105\116\111\114"),
+		detail = tostring(eq or ""),
+		color = er,
 		at = os.clock(),
 	}
-	cc.monitorDirty = (not false)
+	cc.monitorDirty = (not not true)
 end
-local ei, ej
-local ek
-local el = ak.State("\83\101\108\101\99\116\101\100\80\101\116", bw("\83\101\108\101\99\116\101\100\80\101\116", "\82\97\110\100\111\109"))
-local em = ak.State("\83\119\105\116\99\104\71\114\111\119\110", bw("\83\119\105\116\99\104\71\114\111\119\110", (1 == 1)))
-local en = ak.State("\67\108\97\105\109\71\105\102\116\115", bw("\67\108\97\105\109\71\105\102\116\115", (not not true)))
-local eo = ak.State("\67\108\97\105\109\69\118\101\110\116\82\101\119\97\114\100\115", bw("\67\108\97\105\109\69\118\101\110\116\82\101\119\97\114\100\115", (not not true)))
-local ep = ak.State("\65\117\116\111\69\118\101\110\116\74\111\105\110", bw("\65\117\116\111\69\118\101\110\116\74\111\105\110", (not true)))
-local eq = ak.State("\65\117\116\111\77\105\109\105\99\115", bw("\65\117\116\111\77\105\109\105\99\115", (not not false)))
-local er = ak.State("\65\117\116\111\72\111\108\105\100\97\121\80\105\120", bw("\65\117\116\111\72\111\108\105\100\97\121\80\105\120", (1 == 0)))
-local es = ak.State("\65\117\116\111\66\117\121\69\103\103", bw("\65\117\116\111\66\117\121\69\103\103", (not true)))
-local et = ak.State("\65\117\116\111\84\114\97\100\101\76\105\99\101\110\115\101", bw("\65\117\116\111\84\114\97\100\101\76\105\99\101\110\115\101", (not not true)))
-local eu = ak.State("\65\117\116\111\71\105\118\101\65\108\108", bw("\65\117\116\111\71\105\118\101\65\108\108", (1 == 0)))
-local ev = ak.State("\65\117\116\111\71\111\72\111\109\101", bw("\65\117\116\111\71\111\72\111\109\101", (1 == 1)))
-local ew = ak.State("\65\117\116\111\67\108\111\115\101\80\111\112\117\112\115", bw("\65\117\116\111\67\108\111\115\101\80\111\112\117\112\115", (not false)))
-local ex = {
-	family = ak.State("\65\117\116\111\70\97\109\105\108\121", bw("\65\117\116\111\70\97\109\105\108\121", (not false))),
+local es, et
+local eu
+local ev = ak.State("\83\101\108\101\99\116\101\100\80\101\116", bw("\83\101\108\101\99\116\101\100\80\101\116", "\82\97\110\100\111\109"))
+local ew = ak.State("\83\119\105\116\99\104\71\114\111\119\110", bw("\83\119\105\116\99\104\71\114\111\119\110", (not not true)))
+local ex = ak.State("\67\108\97\105\109\71\105\102\116\115", bw("\67\108\97\105\109\71\105\102\116\115", (not not true)))
+local ey = ak.State("\67\108\97\105\109\69\118\101\110\116\82\101\119\97\114\100\115", bw("\67\108\97\105\109\69\118\101\110\116\82\101\119\97\114\100\115", (1 == 1)))
+local ez = ak.State("\65\117\116\111\69\118\101\110\116\74\111\105\110", bw("\65\117\116\111\69\118\101\110\116\74\111\105\110", (not not false)))
+local fa = ak.State("\65\117\116\111\77\105\109\105\99\115", bw("\65\117\116\111\77\105\109\105\99\115", (not true)))
+local fb = ak.State("\65\117\116\111\72\111\108\105\100\97\121\80\105\120", bw("\65\117\116\111\72\111\108\105\100\97\121\80\105\120", (1 == 0)))
+local fc = ak.State("\65\117\116\111\66\117\121\69\103\103", bw("\65\117\116\111\66\117\121\69\103\103", (not not false)))
+local fd = ak.State("\65\117\116\111\84\114\97\100\101\76\105\99\101\110\115\101", bw("\65\117\116\111\84\114\97\100\101\76\105\99\101\110\115\101", (not false)))
+local fe = ak.State("\65\117\116\111\71\105\118\101\65\108\108", bw("\65\117\116\111\71\105\118\101\65\108\108", (not not false)))
+local ff = ak.State("\65\117\116\111\71\111\72\111\109\101", bw("\65\117\116\111\71\111\72\111\109\101", (not not true)))
+local fg = ak.State("\65\117\116\111\67\108\111\115\101\80\111\112\117\112\115", bw("\65\117\116\111\67\108\111\115\101\80\111\112\117\112\115", (1 == 1)))
+local fh = {
+	family = ak.State("\65\117\116\111\70\97\109\105\108\121", bw("\65\117\116\111\70\97\109\105\108\121", (1 == 1))),
 	watchdog = ak.State("\87\97\116\99\104\100\111\103\69\110\97\98\108\101\100", bw("\87\97\116\99\104\100\111\103\69\110\97\98\108\101\100", (1 == 1))),
-	rejoin = ak.State("\65\117\116\111\82\101\106\111\105\110\69\110\97\98\108\101\100", bw("\65\117\116\111\82\101\106\111\105\110\69\110\97\98\108\101\100", (1 == 1))),
-	verify = ak.State("\65\99\116\105\111\110\86\101\114\105\102\121\69\110\97\98\108\101\100", bw("\65\99\116\105\111\110\86\101\114\105\102\121\69\110\97\98\108\101\100", (not false))),
-	rewards = ak.State("\65\117\116\111\68\97\105\108\121\82\101\119\97\114\100\115", bw("\65\117\116\111\68\97\105\108\121\82\101\119\97\114\100\115", (not false))),
-	webhook = ak.State("\87\101\98\104\111\111\107\69\110\97\98\108\101\100", bw("\87\101\98\104\111\111\107\69\110\97\98\108\101\100", (1 == 1))),
+	rejoin = ak.State("\65\117\116\111\82\101\106\111\105\110\69\110\97\98\108\101\100", bw("\65\117\116\111\82\101\106\111\105\110\69\110\97\98\108\101\100", (not not true))),
+	verify = ak.State("\65\99\116\105\111\110\86\101\114\105\102\121\69\110\97\98\108\101\100", bw("\65\99\116\105\111\110\86\101\114\105\102\121\69\110\97\98\108\101\100", (not not true))),
+	rewards = ak.State("\65\117\116\111\68\97\105\108\121\82\101\119\97\114\100\115", bw("\65\117\116\111\68\97\105\108\121\82\101\119\97\114\100\115", (not not true))),
+	webhook = ak.State("\87\101\98\104\111\111\107\69\110\97\98\108\101\100", bw("\87\101\98\104\111\111\107\69\110\97\98\108\101\100", (not false))),
 	webhookUrl = ak.State("\87\101\98\104\111\111\107\85\114\108", bw("\87\101\98\104\111\111\107\85\114\108", "")),
 }
-local ey = ak.State("\69\103\103\75\105\110\100", bw("\69\103\103\75\105\110\100", "\67\114\97\99\107\101\100\32\69\103\103"))
-local ez = ak.State("\68\105\115\97\98\108\101\82\101\110\100\101\114\105\110\103", bw("\68\105\115\97\98\108\101\82\101\110\100\101\114\105\110\103", (1 == 0)))
-local fa = ak.State("\76\111\119\81\117\97\108\105\116\121", bw("\76\111\119\81\117\97\108\105\116\121", (not not false)))
-local fb = ak.State("\83\104\97\100\111\119\115\79\102\102", bw("\83\104\97\100\111\119\115\79\102\102", (not true)))
-local fc = ak.State("\76\105\103\104\116\105\110\103\79\102\102", bw("\76\105\103\104\116\105\110\103\79\102\102", (1 == 0)))
-local fd = ak.State("\77\117\116\101\65\117\100\105\111", bw("\77\117\116\101\65\117\100\105\111", (not not false)))
-local fe = ak.State("\67\97\112\70\112\115", bw("\67\97\112\70\112\115", (not true)))
-local ff = ak.State("\83\107\121\79\102\102", bw("\83\107\121\79\102\102", (not true)))
-local fg = ak.State("\73\110\115\116\97\110\116\85\105", bw("\73\110\115\116\97\110\116\85\105", (not true)))
-local fh = ak.State("\80\111\116\97\116\111\77\111\100\101", bw("\80\111\116\97\116\111\77\111\100\101", (not true)))
-ex.lowMemory = ak.State("\76\111\119\77\101\109\111\114\121\77\111\100\101", bw("\76\111\119\77\101\109\111\114\121\77\111\100\101", (not false)))
-local fi = {
-	ez,
-	fa,
-	fb,
-	fc,
-	fd,
-	fe,
-	ff,
-	fg,
-	ex.lowMemory,
+local fi = ak.State("\69\103\103\75\105\110\100", bw("\69\103\103\75\105\110\100", "\67\114\97\99\107\101\100\32\69\103\103"))
+local fj = ak.State("\68\105\115\97\98\108\101\82\101\110\100\101\114\105\110\103", bw("\68\105\115\97\98\108\101\82\101\110\100\101\114\105\110\103", (not not false)))
+local fk = ak.State("\76\111\119\81\117\97\108\105\116\121", bw("\76\111\119\81\117\97\108\105\116\121", (1 == 0)))
+local fl = ak.State("\83\104\97\100\111\119\115\79\102\102", bw("\83\104\97\100\111\119\115\79\102\102", (1 == 0)))
+local fm = ak.State("\76\105\103\104\116\105\110\103\79\102\102", bw("\76\105\103\104\116\105\110\103\79\102\102", (not not false)))
+local fn = ak.State("\77\117\116\101\65\117\100\105\111", bw("\77\117\116\101\65\117\100\105\111", (not not false)))
+local fo = ak.State("\67\97\112\70\112\115", bw("\67\97\112\70\112\115", (not not false)))
+local fp = ak.State("\83\107\121\79\102\102", bw("\83\107\121\79\102\102", (not true)))
+local fq = ak.State("\73\110\115\116\97\110\116\85\105", bw("\73\110\115\116\97\110\116\85\105", (not true)))
+local fr = ak.State("\80\111\116\97\116\111\77\111\100\101", bw("\80\111\116\97\116\111\77\111\100\101", (1 == 0)))
+fh.lowMemory = ak.State("\76\111\119\77\101\109\111\114\121\77\111\100\101", bw("\76\111\119\77\101\109\111\114\121\77\111\100\101", (not not true)))
+local fs = {
+	fj,
+	fk,
+	fl,
+	fm,
+	fn,
+	fo,
+	fp,
+	fq,
+	fh.lowMemory,
 }
-local fj = ak.State("\83\117\112\112\108\121\65\109\111\117\110\116", math.clamp(bw("\83\117\112\112\108\121\65\109\111\117\110\116", bit32.bxor(bit32.bxor(10, 1515870810), 1515870810)), 1, bit32.bxor(bit32.bxor(50, 1515870810), 1515870810)))
-local fk = ak.State("\83\117\112\112\108\121\75\105\110\100", bw("\83\117\112\112\108\121\75\105\110\100", "\72\101\97\108\105\110\103\32\97\112\112\108\101"))
-local fl = ak.State("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\69\110\97\98\108\101\100", (1 == 1))
-local fm = ak.State("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\85\114\108", (function()
-	local fn = bw("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\85\114\108", am)
-	if fn == "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58\52\51\49\56" or fn == "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58\52\51\50\48" then
+local ft = ak.State("\83\117\112\112\108\121\65\109\111\117\110\116", math.clamp(bw("\83\117\112\112\108\121\65\109\111\117\110\116", (-161 + 171)), 1, bit32.bxor(bit32.bxor(50, 1515870810), 1515870810)))
+local fu = ak.State("\83\117\112\112\108\121\75\105\110\100", bw("\83\117\112\112\108\121\75\105\110\100", "\72\101\97\108\105\110\103\32\97\112\112\108\101"))
+local fv = ak.State("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\69\110\97\98\108\101\100", (1 == 1))
+local fw = ak.State("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\85\114\108", (function()
+	local fx = bw("\76\111\99\97\108\68\97\115\104\98\111\97\114\100\85\114\108", am)
+	if fx == "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58\52\51\49\56" or fx == "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58\52\51\50\48" then
 		return am
 	end
-	return fn
+	return fx
 end)())
-local fo
-local fp
-local fq = {
+local fy
+local fz
+local ga = {
 	["\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"] = "\70\117\114\110\105\116\117\114\101\70\114\101\110\122\121\73\110\116\101\114\105\111\114",
 	["\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"] = "\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114",
 	["\72\111\108\105\100\97\121\32\80\105\120"] = "\87\105\108\100\108\105\102\101\84\111\117\114\73\110\116\101\114\105\111\114",
 }
-local fr = {
+local gb = {
 	["\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"] = "\67\97\110\100\121\83\104\111\112\112\101\73\110\116\101\114\105\111\114",
 	["\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"] = "\67\104\114\105\115\116\109\97\115\50\48\50\54\84\111\121\83\104\111\112",
 	["\72\111\108\105\100\97\121\32\80\105\120"] = "\87\105\110\116\101\114\87\105\108\100\101\114\110\101\115\115\73\110\116\101\114\105\111\114",
 }
-local fs = {
+local gc = {
 	["\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"] = "\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121",
 	["\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"] = "\112\114\111\112\104\117\110\116\95\50\48\50\54",
 	["\72\111\108\105\100\97\121\32\80\105\120"] = "\119\105\108\100\108\105\102\101\95\116\111\117\114",
 }
-local ft = {
+local gd = {
 	["\72\101\97\108\105\110\103\32\97\112\112\108\101"] = "\104\101\97\108\105\110\103\95\97\112\112\108\101",
 	["\87\97\116\101\114\32\99\117\112"] = "\119\97\116\101\114\95\112\97\112\101\114\95\99\117\112",
 	["\84\101\97\99\104\101\114\32\97\112\112\108\101"] = "\116\101\97\99\104\101\114\115\95\97\112\112\108\101",
 	["\72\111\115\112\105\116\97\108\32\115\97\110\100\119\105\99\104"] = "\115\99\104\111\115\112\105\116\97\108\95\114\101\102\114\101\115\104\95\50\48\50\51\95\99\97\102\101\116\101\114\105\97\95\115\97\110\100\119\105\99\104",
 }
-local function fu(fv)
-	if type(STATE) == "\116\97\98\108\101" and type(STATE.onCleanup) == "\102\117\110\99\116\105\111\110" then
-		STATE.onCleanup(fv)
-	else
-		if 5 ~= 5 then
-			local _dc47890 = 926
-			local _dc67530 = "dc542"
-		end
-		local fw = "\95\95\80\97\119\98\111\111\107\67\108\101\97\110\117\112"
-		if type(getgenv) == "\102\117\110\99\116\105\111\110" then
-			local fx = getgenv()
-			if type(fx[fw]) ~= "\116\97\98\108\101" then
-				if 5 ~= 5 then
-					local _dc74636 = "dc830"
-				end
-				fx[fw] = {}
-			end
-			table.insert(fx[fw], fv)
-		end
-	end
-end
-fu(function()
-	cb = (not true)
-	ak.Shutdown()
-end)
-local fy = ak.State("\80\101\116\67\97\114\101", bw("\80\101\116\67\97\114\101", (not not true)))
-local fz = ak.State("\66\97\98\121\67\97\114\101", bw("\66\97\98\121\67\97\114\101", (not true)))
-local ga = {
-	SelectedPet = el,
-	SwitchGrown = em,
-	ClaimGifts = en,
-	ClaimEventRewards = eo,
-	AutoEventJoin = ep,
-	AutoMimics = eq,
-	AutoHolidayPix = er,
-	AutoBuyEgg = es,
-	EggKind = ey,
-	AutoTradeLicense = et,
-	AutoGiveAll = eu,
-	AutoFamily = ex.family,
-	AutoGoHome = ev,
-	AutoClosePopups = ew,
-	WatchdogEnabled = ex.watchdog,
-	AutoRejoinEnabled = ex.rejoin,
-	ActionVerifyEnabled = ex.verify,
-	AutoDailyRewards = ex.rewards,
-	WebhookEnabled = ex.webhook,
-	WebhookUrl = ex.webhookUrl,
-	DisableRendering = ez,
-	LowQuality = fa,
-	ShadowsOff = fb,
-	LightingOff = fc,
-	MuteAudio = fd,
-	CapFps = fe,
-	SkyOff = ff,
-	InstantUi = fg,
-	PotatoMode = fh,
-	LowMemoryMode = ex.lowMemory,
-	SupplyAmount = fj,
-	SupplyKind = fk,
-	LocalDashboardEnabled = fl,
-	LocalDashboardUrl = fm,
-	PetCare = fy,
-	BabyCare = fz,
-}
-local gb = 0
-local function gc()
-	local gd = {
-		EventAutomationRequested = (1 == 1),
-	}
-	for ge, gf in pairs(ga) do
-		gd[ge] = gf:Get()
-	end
-	local gg, gh = pcall(function()
-		writefile(bd, ar:JSONEncode(gd))
-		local gi = ex and ex.webhookUrl and ex.webhookUrl:Get()
-		if type(gi) == "\115\116\114\105\110\103" and (not cc or cc.sharedWebhook ~= gi) then
-			writefile("\80\97\119\98\111\111\107\47\119\101\98\104\111\111\107\45\117\114\108\46\106\115\111\110", ar:JSONEncode({
-				WebhookUrl = gi,
-			}))
-			if cc then
-				cc.sharedWebhook = gi
-			end
-		end
-	end)
-	if not gg then
-		cc.diag.warn("\80\97\119\98\111\111\107\32\115\101\116\116\105\110\103\115\32\115\97\118\101\32\102\97\105\108\101\100\58\32" .. tostring(gh))
-	end
-end
-for _, gj in pairs(ga) do
-	if 1 == 2 then
-		local _dc90918 = 874
-		local _dc76196 = 966
-	end
-	gj:Subscribe(function()
-		gb = gb + 1
-		local gk = gb
-		task.delay(((0.3 * 5) / 5), function()
-			if cb and gk == gb then
-				gc()
-			end
-		end)
-	end)
-end
-gc()
-fu(gc)
-local gl = (1 == 0)
-fy:Subscribe(function(gm)
-	bz = gm
-	if gm and es:Get() and not gl then
-		gl = (not not true)
-		es:Set((1 == 0))
-		gl = (not not false)
-	end
-end)
-es:Subscribe(function(gn)
-	if gn and fy:Get() and not gl then
-		gl = (1 == 1)
-		fy:Set((not not false))
-		gl = (1 == 0)
-	end
-end)
-if es:Get() and fy:Get() then
-	if 1 == 2 then
-		local _dc61315 = 461
-		local _dc26124 = "dc710"
-	end
-	fy:Set((not not false))
-end
-fz:Subscribe(function(go)
-	ca = go
-end)
-ak.OnUnload(function()
-	cb = (not not false)
-end)
-local function gp(gq)
-	local gr = {}
-	for gs in pairs(gq or {}) do
-		table.insert(gr, gs)
-	end
-	table.sort(gr)
-	return table.concat(gr, "\44\32")
-end
-local gt, gu = nil, 0
-local gv = {
-	common = 1,
-	uncommon = bit32.bxor(bit32.bxor(2, 1515870810), 1515870810),
-	rare = bit32.bxor(bit32.bxor(3, 1515870810), 1515870810),
-	ultra_rare = bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
-	legendary = (932 - 927),
-}
-local gw = Color3.fromHex("\54\53\67\57\56\65")
-local gx = Color3.fromHex("\57\50\57\50\57\56")
-local gy = Color3.fromHex("\69\55\66\56\53\67")
-local gz = Color3.fromHex("\69\49\54\66\55\48")
-do
+local function ge(gf)
 	if 5 ~= 5 then
 		local _dc58116 = "dc518"
 		local _dc11709 = 306
 	end
+	if type(STATE) == "\116\97\98\108\101" and type(STATE.onCleanup) == "\102\117\110\99\116\105\111\110" then
+		STATE.onCleanup(gf)
+	else
+		local gg = "\95\95\80\97\119\98\111\111\107\67\108\101\97\110\117\112"
+		if type(getgenv) == "\102\117\110\99\116\105\111\110" then
+			local gh = getgenv()
+			if type(gh[gg]) ~= "\116\97\98\108\101" then
+				gh[gg] = {}
+			end
+			table.insert(gh[gg], gf)
+		end
+	end
+end
+ge(function()
+	cb = (1 == 0)
+	ak.Shutdown()
+end)
+local gi = ak.State("\80\101\116\67\97\114\101", bw("\80\101\116\67\97\114\101", (not false)))
+local gj = ak.State("\66\97\98\121\67\97\114\101", bw("\66\97\98\121\67\97\114\101", (1 == 0)))
+local gk = {
+	SelectedPet = ev,
+	SwitchGrown = ew,
+	ClaimGifts = ex,
+	ClaimEventRewards = ey,
+	AutoEventJoin = ez,
+	AutoMimics = fa,
+	AutoHolidayPix = fb,
+	AutoBuyEgg = fc,
+	EggKind = fi,
+	AutoTradeLicense = fd,
+	AutoGiveAll = fe,
+	AutoFamily = fh.family,
+	AutoGoHome = ff,
+	AutoClosePopups = fg,
+	WatchdogEnabled = fh.watchdog,
+	AutoRejoinEnabled = fh.rejoin,
+	ActionVerifyEnabled = fh.verify,
+	AutoDailyRewards = fh.rewards,
+	WebhookEnabled = fh.webhook,
+	WebhookUrl = fh.webhookUrl,
+	DisableRendering = fj,
+	LowQuality = fk,
+	ShadowsOff = fl,
+	LightingOff = fm,
+	MuteAudio = fn,
+	CapFps = fo,
+	SkyOff = fp,
+	InstantUi = fq,
+	PotatoMode = fr,
+	LowMemoryMode = fh.lowMemory,
+	SupplyAmount = ft,
+	SupplyKind = fu,
+	LocalDashboardEnabled = fv,
+	LocalDashboardUrl = fw,
+	PetCare = gi,
+	BabyCare = gj,
+}
+local gl = 0
+local function gm()
+	local gn = {
+		EventAutomationRequested = (not not true),
+	}
+	for go, gp in pairs(gk) do
+		gn[go] = gp:Get()
+	end
+	local gq, gr = pcall(function()
+		writefile(bd, ar:JSONEncode(gn))
+		local gs = fh and fh.webhookUrl and fh.webhookUrl:Get()
+		if type(gs) == "\115\116\114\105\110\103" and (not cc or cc.sharedWebhook ~= gs) then
+			writefile("\80\97\119\98\111\111\107\47\119\101\98\104\111\111\107\45\117\114\108\46\106\115\111\110", ar:JSONEncode({
+				WebhookUrl = gs,
+			}))
+			if cc then
+				cc.sharedWebhook = gs
+			end
+		end
+	end)
+	if not gq then
+		cc.diag.warn("\80\97\119\98\111\111\107\32\115\101\116\116\105\110\103\115\32\115\97\118\101\32\102\97\105\108\101\100\58\32" .. tostring(gr))
+	end
+end
+for _, gt in pairs(gk) do
+	gt:Subscribe(function()
+		gl = gl + 1
+		local gu = gl
+		task.delay(((0.3 * 4) / 4), function()
+			if cb and gu == gl then
+				gm()
+			end
+		end)
+	end)
+end
+gm()
+ge(gm)
+local gv = (not not false)
+gi:Subscribe(function(gw)
+	bz = gw
+	if gw and fc:Get() and not gv then
+		gv = (not not true)
+		fc:Set((not not false))
+		gv = (not not false)
+	end
+end)
+fc:Subscribe(function(gx)
+	if gx and gi:Get() and not gv then
+		gv = (1 == 1)
+		gi:Set((not true))
+		gv = (not true)
+	end
+end)
+if fc:Get() and gi:Get() then
+	gi:Set((1 == 0))
+end
+gj:Subscribe(function(gy)
+	ca = gy
+end)
+ak.OnUnload(function()
+	cb = (not true)
+end)
+local function gz(ha)
+	local hb = {}
+	for hc in pairs(ha or {}) do
+		table.insert(hb, hc)
+	end
+	table.sort(hb)
+	return table.concat(hb, "\44\32")
+end
+local hd, he = nil, 0
+local hf = {
+	common = 1,
+	uncommon = (464 - 462),
+	rare = bit32.bxor(bit32.bxor(3, 1515870810), 1515870810),
+	ultra_rare = (364 - 360),
+	legendary = (-394 + 399),
+}
+local hg = Color3.fromHex("\54\53\67\57\56\65")
+local hh = Color3.fromHex("\57\50\57\50\57\56")
+local hi = Color3.fromHex("\69\55\66\56\53\67")
+local hj = Color3.fromHex("\69\49\54\66\55\48")
+do
 	cc.localDashboard = {
 		status = "\111\102\102",
 		statusText = "\68\97\115\104\98\111\97\114\100\58\32\111\102\102",
-		statusColor = gx,
+		statusColor = hh,
 		syncText = "\76\97\115\116\32\115\121\110\99\58\32\110\101\118\101\114",
 		lastSync = 0,
 		connected = (1 == 0),
@@ -796,7 +831,7 @@ do
 		iconsUploaded = 0,
 		iconsFailed = 0,
 	}
-	local ha = {
+	local hk = {
 		"\67\114\97\99\107\101\100\32\69\103\103",
 		"\80\101\116\32\69\103\103",
 		"\82\111\121\97\108\32\69\103\103",
@@ -804,13 +839,13 @@ do
 		"\69\110\100\97\110\103\101\114\101\100\32\69\103\103",
 		"\82\101\116\105\114\101\100\32\69\103\103",
 	}
-	local hb = {
+	local hl = {
 		"\72\101\97\108\105\110\103\32\97\112\112\108\101",
 		"\87\97\116\101\114\32\99\117\112",
 		"\84\101\97\99\104\101\114\32\97\112\112\108\101",
 		"\72\111\115\112\105\116\97\108\32\115\97\110\100\119\105\99\104",
 	}
-	local hc = {
+	local hm = {
 		"\72\111\109\101",
 		"\78\117\114\115\101\114\121",
 		"\83\99\104\111\111\108",
@@ -837,7 +872,7 @@ do
 		"\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115",
 		"\72\111\108\105\100\97\121\32\80\105\120",
 	}
-	local hd = {
+	local hn = {
 		["\72\111\109\101"] = "\104\111\109\101",
 		["\78\117\114\115\101\114\121"] = "\98\97\98\121",
 		["\83\99\104\111\111\108"] = "\115\116\97\114",
@@ -864,49 +899,54 @@ do
 		["\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"] = "\115\112\97\114\107\108\101\115",
 		["\72\111\108\105\100\97\121\32\80\105\120"] = "\115\112\97\114\107\108\101\115",
 	}
-	local he = {}
-	for _, hf in ipairs(hc) do
-		table.insert(he, hd[hf] or "\109\97\112\45\112\105\110")
+	local ho = {}
+	for _, hp in ipairs(hm) do
+		table.insert(ho, hn[hp] or "\109\97\112\45\112\105\110")
 	end
-	local function hg(hh, hi, hj)
-		ak.Row(hh, bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), function()
+	local function hq(hr, hs, ht)
+		if 10 < 1 then
+			local _dc43346 = 61
+			local _dc43580 = "dc6"
+			local _dc66947 = "dc287"
+		end
+		ak.Row(hr, bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), function()
 			ak.Stack("\76\101\102\116", {
-				Gap = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810),
-			}, hi)
+				Gap = (-420 + 430),
+			}, hs)
 			ak.Stack("\82\105\103\104\116", {
-				Gap = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810),
-			}, hj)
+				Gap = (-625 + 635),
+			}, ht)
 		end, {
-			Breakpoint = bit32.bxor(bit32.bxor(520, 1515870810), 1515870810),
-			Gap = (-310 + 320),
+			Breakpoint = (-209 + 729),
+			Gap = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810),
 		})
 	end
 	ak.Start(function()
-		local hk = fy:Get()
-		local hl = fz:Get()
-		local hm = es:Get()
-		local hn = ey:Get()
-		local ho = dj and dj[hn]
-		local hp = di and di.pets
-		local hq = hp and ho and hp[ho]
-		local hr = hq and hq.image or "\101\103\103"
-		local hs = ft[fk:Get()]
-		local ht = di and di.food and hs and di.food[hs]
-		local hu = ht and ht.image or "\97\112\112\108\101"
-		local hv = (hp and hp.dog and hp.dog.image) or "\112\97\119\45\112\114\105\110\116"
-		local hw = (di and di.gifts and di.gifts.christmas_gift and di.gifts.christmas_gift.image) or "\103\105\102\116"
-		local hx = {}
-		for _, hy in ipairs(ha) do
-			local hz = dj and dj[hy]
-			local ia = hz and hp and hp[hz]
-			table.insert(hx, (ia and ia.image) or "\101\103\103")
+		local hu = gi:Get()
+		local hv = gj:Get()
+		local hw = fc:Get()
+		local hx = fi:Get()
+		local hy = du and du[hx]
+		local hz = dt and dt.pets
+		local ia = hz and hy and hz[hy]
+		local ib = ia and ia.image or "\101\103\103"
+		local ic = gd[fu:Get()]
+		local id = dt and dt.food and ic and dt.food[ic]
+		local ie = id and id.image or "\97\112\112\108\101"
+		local ig = (hz and hz.dog and hz.dog.image) or "\112\97\119\45\112\114\105\110\116"
+		local ih = (dt and dt.gifts and dt.gifts.christmas_gift and dt.gifts.christmas_gift.image) or "\103\105\102\116"
+		local ii = {}
+		for _, ij in ipairs(hk) do
+			local ik = du and du[ij]
+			local il = ik and hz and hz[ik]
+			table.insert(ii, (il and il.image) or "\101\103\103")
 		end
-		local ib = {}
-		for _, ic in ipairs(hb) do
-			local id = di and di.food and di.food[ft[ic]]
-			table.insert(ib, (id and id.image) or "\97\112\112\108\101")
+		local im = {}
+		for _, io in ipairs(hl) do
+			local ip = dt and dt.food and dt.food[gd[io]]
+			table.insert(im, (ip and ip.image) or "\97\112\112\108\101")
 		end
-		local ie = {
+		local iq = {
 			{
 				text = "\82\97\110\100\111\109",
 				icon = "\115\104\117\102\102\108\101",
@@ -924,71 +964,71 @@ do
 				icon = "\97\114\114\111\119\45\117\112\45\100\111\119\110",
 			},
 		}
-		local ig, ih = {}, {}
-		for _, ii in ipairs(ie) do
-			table.insert(ig, ii.text)
-			table.insert(ih, ii.icon)
+		local ir, is = {}, {}
+		for _, it in ipairs(iq) do
+			table.insert(ir, it.text)
+			table.insert(is, it.icon)
 		end
-		local ij = el:Get()
-		local ik = ie[1].icon
-		local il = (not not false)
-		for _, im in ipairs(ie) do
-			if im.text == ij then
-				ik = im.icon
-				il = (not not true)
+		local iu = ev:Get()
+		local iv = iq[1].icon
+		local iw = (not true)
+		for _, ix in ipairs(iq) do
+			if ix.text == iu then
+				iv = ix.icon
+				iw = (not false)
 			end
 		end
-		if not il then
+		if not iw then
 			task.defer(function()
-				el:Set(ig[1])
+				ev:Set(ir[1])
 			end)
 		end
-		local io = not fg:Get()
-		local ip = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(bit32.bxor(bit32.bxor(1920, 1515870810), 1515870810), (407 + 673))
-		local iq = if ip.X >= (1845 - 945) then bit32.bxor(bit32.bxor(44, 1515870810), 1515870810) else if ip.X >= bit32.bxor(bit32.bxor(600, 1515870810), 1515870810) then bit32.bxor(bit32.bxor(24, 1515870810), 1515870810) else (-666 + 674)
-		local ir = Vector2.new(math.max(1, ip.X - iq), math.max(1, ip.Y - iq)):Min(aq)
+		local iy = not fq:Get()
+		local iz = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new((1556 + 364), (1053 + 27))
+		local ja = if iz.X >= bit32.bxor(bit32.bxor(900, 1515870810), 1515870810) then bit32.bxor(bit32.bxor(44, 1515870810), 1515870810) else if iz.X >= (747 - 147) then (1020 - 996) else (-338 + 346)
+		local jb = Vector2.new(math.max(1, iz.X - ja), math.max(1, iz.Y - ja)):Min(aq)
 		ak.Window("\86\76\79\78\69", {
 			Title = "\86\76\79\78\69",
 			Subtitle = "\65\100\111\112\116\32\77\101",
 			Logo = al,
 			LogoColor = ao,
-			Sidebar = (1 == 1),
-			SidebarWidth = (-625 + 781),
+			Sidebar = (not false),
+			SidebarWidth = bit32.bxor(bit32.bxor(156, 1515870810), 1515870810),
 			WrapHeader = (1 == 0),
 			Responsive = (not false),
-			Search = (1 == 1),
+			Search = (not false),
 			Loading = (not not false),
-			Effects = (not not true),
-			Animated = io,
-			Size = ir,
-			MinSize = ir,
-			MaxSize = ir,
+			Effects = (not false),
+			Animated = iy,
+			Size = jb,
+			MinSize = jb,
+			MaxSize = jb,
 		}, function()
 			ak.Tab("\68\97\115\104\98\111\97\114\100", {
 				Text = "\79\118\101\114\118\105\101\119",
 				Icon = "\104\111\109\101",
 			}, function()
-				ak.Row("\79\118\101\114\118\105\101\119\67\97\114\100\115", (783 - 780), function()
+				ak.Row("\79\118\101\114\118\105\101\119\67\97\114\100\115", bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), function()
 					ak.Section("\80\101\116\83\117\109\109\97\114\121", {
 						Text = "\80\101\116\32\99\97\114\101",
-						Icon = dk.petImage or hv,
-						Collapsible = (not not false),
+						Icon = dv.petImage or ig,
+						Collapsible = (1 == 0),
 					}, function()
 						ak.Label("\80\101\116\83\117\109\109\97\114\121\86\97\108\117\101", {
-							Text = hk and "\65\99\116\105\118\101" or hm and "\80\97\117\115\101\100" or "\79\102\102",
-							Size = bit32.bxor(bit32.bxor(24, 1515870810), 1515870810),
-							Bold = (1 == 1),
-							Height = bit32.bxor(bit32.bxor(30, 1515870810), 1515870810),
+							Text = hu and "\65\99\116\105\118\101" or hw and "\80\97\117\115\101\100" or "\79\102\102",
+							Size = (-435 + 459),
+							Bold = (not false),
+							Height = (-177 + 207),
 						})
 					end)
 					ak.Section("\66\97\98\121\83\117\109\109\97\114\121", {
 						Text = "\66\97\98\121\32\99\97\114\101",
 						Icon = "\98\97\98\121",
-						Collapsible = (not true),
+						Collapsible = (1 == 0),
 					}, function()
 						ak.Label("\66\97\98\121\83\117\109\109\97\114\121\86\97\108\117\101", {
-							Text = hl and "\65\99\116\105\118\101" or "\79\102\102",
-							Size = (-399 + 423),
+							Text = hv and "\65\99\116\105\118\101" or "\79\102\102",
+							Size = (-823 + 847),
 							Bold = (not false),
 							Height = bit32.bxor(bit32.bxor(30, 1515870810), 1515870810),
 						})
@@ -996,104 +1036,104 @@ do
 					ak.Section("\87\97\108\108\101\116", {
 						Text = "\66\117\99\107\115",
 						Icon = ap,
-						Collapsible = (not not false),
+						Collapsible = (not true),
 					}, function()
 						ak.AnimatedNumber("\87\97\108\108\101\116\86\97\108\117\101", {
-							Value = dk.money or 0,
-							Size = (384 - 360),
+							Value = dv.money or 0,
+							Size = (-680 + 704),
 							Suffix = "\32\98\117\99\107\115",
-							Animated = io,
+							Animated = iy,
 						})
 					end)
 				end, {
-					Breakpoint = (161 + 399),
-					Gap = (-844 + 854),
+					Breakpoint = (290 + 270),
+					Gap = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810),
 				})
-				hg("\83\101\115\115\105\111\110\71\114\105\100", function()
+				hq("\83\101\115\115\105\111\110\71\114\105\100", function()
 					ak.Section("\83\116\97\116\117\115\83\101\99\116\105\111\110", {
 						Text = "\76\105\118\101\32\115\116\97\116\117\115",
 						Icon = "\97\99\116\105\118\105\116\121",
-						Collapsible = (not true),
+						Collapsible = (not not false),
 					}, function()
-						local is
-						if hk then
-							local it = gp(dk.petNeeds)
-							is = "\80\101\116\32\99\97\114\101\58\32\79\78\32\45\32" .. (dk.petName or "\101\113\117\105\112\112\105\110\103\32\112\101\116") .. (it ~= "" and ("\32\124\32\110\101\101\100\115\58\32" .. it) or "\32\124\32\110\111\32\110\101\101\100\115")
-						elseif hm then
-							is = "\80\101\116\32\99\97\114\101\58\32\79\70\70\32\45\32\112\97\117\115\101\100\32\98\121\32\101\103\103\32\104\97\116\99\104\105\110\103"
+						local jc
+						if hu then
+							local jd = gz(dv.petNeeds)
+							jc = "\80\101\116\32\99\97\114\101\58\32\79\78\32\45\32" .. (dv.petName or "\101\113\117\105\112\112\105\110\103\32\112\101\116") .. (jd ~= "" and ("\32\124\32\110\101\101\100\115\58\32" .. jd) or "\32\124\32\110\111\32\110\101\101\100\115")
+						elseif hw then
+							jc = "\80\101\116\32\99\97\114\101\58\32\79\70\70\32\45\32\112\97\117\115\101\100\32\98\121\32\101\103\103\32\104\97\116\99\104\105\110\103"
 						else
-							is = "\80\101\116\32\99\97\114\101\58\32\79\70\70"
+							jc = "\80\101\116\32\99\97\114\101\58\32\79\70\70"
 						end
 						ak.Status("\80\101\116\83\116\97\116\117\115", {
-							Text = is,
-							Icon = hv,
-							Color = hk and gw or gx,
+							Text = jc,
+							Icon = ig,
+							Color = hu and hg or hh,
 						})
-						local iu, iv
-						if not hm then
-							iu = "\69\103\103\32\97\117\116\111\109\97\116\105\111\110\58\32\79\70\70"
-							iv = gx
-						elseif dk.eggName then
-							iu = "\72\97\116\99\104\105\110\103\32" .. dk.eggName .. "\32\45\32" .. dk.eggXp .. "/" .. dk.eggTarget .. "\32\88\80"
-							iv = gy
+						local je, jf
+						if not hw then
+							je = "\69\103\103\32\97\117\116\111\109\97\116\105\111\110\58\32\79\70\70"
+							jf = hh
+						elseif dv.eggName then
+							je = "\72\97\116\99\104\105\110\103\32" .. dv.eggName .. "\32\45\32" .. dv.eggXp .. "/" .. dv.eggTarget .. "\32\88\80"
+							jf = hi
 						else
-							iu = "\69\103\103\32\97\117\116\111\109\97\116\105\111\110\58\32" .. dk.eggNote
-							local iw = dk.eggNote:find("\78\111\116\32\101\110\111\117\103\104") or dk.eggNote:find("\102\97\105\108\101\100") or dk.eggNote:find("\110\111\116\32\102\111\114\32\115\97\108\101") or dk.eggNote:find("\85\110\107\110\111\119\110")
-							iv = iw and gz or gy
+							je = "\69\103\103\32\97\117\116\111\109\97\116\105\111\110\58\32" .. dv.eggNote
+							local jg = dv.eggNote:find("\78\111\116\32\101\110\111\117\103\104") or dv.eggNote:find("\102\97\105\108\101\100") or dv.eggNote:find("\110\111\116\32\102\111\114\32\115\97\108\101") or dv.eggNote:find("\85\110\107\110\111\119\110")
+							jf = jg and hj or hi
 						end
 						ak.Status("\69\103\103\83\116\97\116\117\115", {
-							Text = iu,
-							Icon = hr,
-							Color = iv,
+							Text = je,
+							Icon = ib,
+							Color = jf,
 						})
-						local ix = gp(dk.babyNeeds)
+						local jh = gz(dv.babyNeeds)
 						ak.Status("\66\97\98\121\83\116\97\116\117\115", {
 							Icon = "\98\97\98\121",
-							Color = hl and gw or gx,
-							Text = hl and ("\66\97\98\121\32\99\97\114\101\58\32\79\78" .. (ix ~= "" and ("\32\124\32\110\101\101\100\115\58\32" .. ix) or "\32\124\32\110\111\32\110\101\101\100\115")) or "\66\97\98\121\32\99\97\114\101\58\32\79\70\70",
+							Color = hv and hg or hh,
+							Text = hv and ("\66\97\98\121\32\99\97\114\101\58\32\79\78" .. (jh ~= "" and ("\32\124\32\110\101\101\100\115\58\32" .. jh) or "\32\124\32\110\111\32\110\101\101\100\115")) or "\66\97\98\121\32\99\97\114\101\58\32\79\70\70",
 						})
 						ak.Status("\84\97\115\107\83\116\97\116\117\115", {
 							Icon = "\108\105\115\116\45\99\104\101\99\107\115",
-							Color = dk.activity and gw or gx,
-							Text = "\67\117\114\114\101\110\116\32\116\97\115\107\58\32" .. (dk.activity or "\105\100\108\101"),
+							Color = dv.activity and hg or hh,
+							Text = "\67\117\114\114\101\110\116\32\116\97\115\107\58\32" .. (dv.activity or "\105\100\108\101"),
 						})
 						ak.Status("\69\118\101\110\116\83\116\97\116\117\115", {
-							Icon = hw,
-							Color = dk.event and gy or gx,
-							Text = "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110\58\32" .. (dk.event and (dk.eventStatus or ("\105\110\32" .. dk.event)) or "\105\100\108\101"),
+							Icon = ih,
+							Color = dv.event and hi or hh,
+							Text = "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110\58\32" .. (dv.event and (dv.eventStatus or ("\105\110\32" .. dv.event)) or "\105\100\108\101"),
 						})
 					end)
 				end, function()
 					ak.Section("\84\114\97\100\105\110\103\83\101\99\116\105\111\110", {
 						Text = "\84\114\97\100\105\110\103\32\108\105\99\101\110\115\101",
 						Icon = "\99\104\101\99\107",
-						Collapsible = (1 == 0),
+						Collapsible = (not true),
 					}, function()
 						ak.Toggle("\65\117\116\111\84\114\97\100\101\76\105\99\101\110\115\101", {
 							Text = "\65\117\116\111\32\103\101\116\32\116\114\97\100\105\110\103\32\108\105\99\101\110\115\101",
-							State = et,
+							State = fd,
 							Icon = "\99\104\101\99\107",
 						})
 					end)
 					ak.Section("\67\111\109\109\117\110\105\116\121\83\101\99\116\105\111\110", {
 						Text = "\67\111\109\109\117\110\105\116\121",
 						Icon = "\109\101\115\115\97\103\101\45\115\113\117\97\114\101",
-						Collapsible = (1 == 0),
+						Collapsible = (not true),
 					}, function()
 						ak.Label("\68\105\115\99\111\114\100\73\110\118\105\116\101", {
 							Text = "\100\105\115\99\111\114\100\46\103\103\47\74\103\87\98\121\98\53\88\50\70",
-							Size = bit32.bxor(bit32.bxor(14, 1515870810), 1515870810),
-							Height = (399 - 377),
+							Size = (-336 + 350),
+							Height = bit32.bxor(bit32.bxor(22, 1515870810), 1515870810),
 						})
 						if ak.Button("\74\111\105\110\68\105\115\99\111\114\100", {
 							Text = "\74\111\105\110\32\68\105\115\99\111\114\100",
 							Icon = "\109\101\115\115\97\103\101\45\115\113\117\97\114\101",
-							Primary = (1 == 1),
+							Primary = (not not true),
 						}).Clicked then
-							local iy = type(setclipboard) == "\102\117\110\99\116\105\111\110" and pcall(setclipboard, at)
+							local ji = type(setclipboard) == "\102\117\110\99\116\105\111\110" and pcall(setclipboard, at)
 							ak.Notify({
 								Title = "\86\76\79\78\69\32\68\105\115\99\111\114\100",
-								Description = iy and "\73\110\118\105\116\101\32\108\105\110\107\32\99\111\112\105\101\100\32\116\111\32\99\108\105\112\98\111\97\114\100" or at,
+								Description = ji and "\73\110\118\105\116\101\32\108\105\110\107\32\99\111\112\105\101\100\32\116\111\32\99\108\105\112\98\111\97\114\100" or at,
 								Icon = "\109\101\115\115\97\103\101\45\115\113\117\97\114\101",
 								Type = "\83\117\99\99\101\115\115",
 								Duration = bit32.bxor(bit32.bxor(5, 1515870810), 1515870810),
@@ -1106,74 +1146,74 @@ do
 				Text = "\80\101\116\32\99\97\114\101",
 				Icon = "\112\97\119\45\112\114\105\110\116",
 			}, function()
-				hg("\67\97\114\101\71\114\105\100", function()
+				hq("\67\97\114\101\71\114\105\100", function()
 					ak.Section("\80\101\116\83\101\99\116\105\111\110", {
 						Text = "\80\101\116\32\99\97\114\101",
-						Icon = hv,
-						Collapsible = (not true),
+						Icon = ig,
+						Collapsible = (not not false),
 						Description = "\67\111\109\112\108\101\116\101\115\32\112\101\116\32\110\101\101\100\115\32\97\117\116\111\109\97\116\105\99\97\108\108\121\46\32\69\103\103\32\104\97\116\99\104\105\110\103\32\111\118\101\114\114\105\100\101\115\32\116\104\105\115\46",
 					}, function()
 						ak.Toggle("\80\101\116\67\97\114\101", {
 							Text = "\65\117\116\111\32\112\101\116\32\99\97\114\101",
-							State = fy,
-							Icon = hv,
+							State = gi,
+							Icon = ig,
 						})
 						ak.Toggle("\83\119\105\116\99\104\71\114\111\119\110", {
 							Text = "\83\119\105\116\99\104\32\103\114\111\119\110\32\112\101\116\115",
-							State = em,
+							State = ew,
 							Icon = "\114\101\112\101\97\116",
 						})
 						ak.Dropdown("\80\101\116\83\101\108\101\99\116\105\111\110", {
 							Text = "\80\101\116\32\116\111\32\99\97\114\101\32\102\111\114",
-							State = el,
-							Items = ig,
-							Icons = ih,
-							Icon = ik,
-							Searchable = (not false),
+							State = ev,
+							Items = ir,
+							Icons = is,
+							Icon = iv,
+							Searchable = (1 == 1),
 						})
 					end)
 				end, function()
 					ak.Section("\69\103\103\83\101\99\116\105\111\110", {
 						Text = "\69\103\103\32\104\97\116\99\104\105\110\103",
-						Icon = hr,
-						Collapsible = (1 == 0),
+						Icon = ib,
+						Collapsible = (not true),
 						Description = "\66\117\121\115\32\97\110\100\32\104\97\116\99\104\101\115\32\101\103\103\115\32\97\117\116\111\109\97\116\105\99\97\108\108\121\46\32\79\118\101\114\114\105\100\101\115\32\112\101\116\32\99\97\114\101\46",
 					}, function()
-						local iz, ja
-						if not hq then
-							iz = "\76\111\97\100\105\110\103\32\101\103\103\32\112\114\105\99\101\115\46\46\46"
-							ja = gx
-						elseif not hq.cost then
-							iz = (hq.name or hn) .. "\32\105\115\32\110\111\116\32\102\111\114\32\115\97\108\101\32\124\32" .. tostring(hq.xp_to_hatch or (114 + 386)) .. "\32\88\80"
-							ja = gz
+						local jj, jk
+						if not ia then
+							jj = "\76\111\97\100\105\110\103\32\101\103\103\32\112\114\105\99\101\115\46\46\46"
+							jk = hh
+						elseif not ia.cost then
+							jj = (ia.name or hx) .. "\32\105\115\32\110\111\116\32\102\111\114\32\115\97\108\101\32\124\32" .. tostring(ia.xp_to_hatch or (21 + 479)) .. "\32\88\80"
+							jk = hj
 						else
-							iz = (hq.name or hn) .. "\58\32" .. tostring(hq.cost) .. "\32\98\117\99\107\115\32\124\32" .. tostring(hq.xp_to_hatch or (676 - 176)) .. "\32\88\80"
-							ja = hm and gy or gx
+							jj = (ia.name or hx) .. "\58\32" .. tostring(ia.cost) .. "\32\98\117\99\107\115\32\124\32" .. tostring(ia.xp_to_hatch or bit32.bxor(bit32.bxor(500, 1515870810), 1515870810)) .. "\32\88\80"
+							jk = hw and hi or hh
 						end
 						ak.Toggle("\65\117\116\111\66\117\121\69\103\103", {
 							Text = "\65\117\116\111\32\98\117\121\32\38\32\104\97\116\99\104\32\101\103\103\115",
-							State = es,
-							Icon = hr,
+							State = fc,
+							Icon = ib,
 						})
 						ak.Dropdown("\69\103\103\75\105\110\100", {
 							Text = "\69\103\103\32\116\121\112\101",
-							State = ey,
-							Items = ha,
-							Icons = hx,
-							Icon = hr,
+							State = fi,
+							Items = hk,
+							Icons = ii,
+							Icon = ib,
 						})
 						ak.Status("\69\103\103\73\110\102\111", {
-							Text = iz,
-							Icon = hr,
-							Color = ja,
+							Text = jj,
+							Icon = ib,
+							Color = jk,
 						})
 						ak.Progress("\72\97\116\99\104\80\114\111\103\114\101\115\115", {
-							Value = math.clamp(dk.eggXp, 0, dk.eggTarget),
+							Value = math.clamp(dv.eggXp, 0, dv.eggTarget),
 							Min = 0,
-							Max = dk.eggTarget,
+							Max = dv.eggTarget,
 							Suffix = "\32\88\80",
-							Color = gy,
-							Description = dk.eggName and ("\72\97\116\99\104\105\110\103\32" .. dk.eggName) or ("\87\97\105\116\105\110\103\32\102\111\114\32\97\110\32\101\103\103\32\45\32" .. dk.eggNote),
+							Color = hi,
+							Description = dv.eggName and ("\72\97\116\99\104\105\110\103\32" .. dv.eggName) or ("\87\97\105\116\105\110\103\32\102\111\114\32\97\110\32\101\103\103\32\45\32" .. dv.eggNote),
 						})
 					end)
 				end)
@@ -1190,13 +1230,13 @@ do
 				}, function()
 					ak.Toggle("\66\97\98\121\67\97\114\101", {
 						Text = "\65\117\116\111\32\98\97\98\121\32\99\97\114\101",
-						State = fz,
+						State = gj,
 						Icon = "\98\97\98\121",
 					})
 					ak.Toggle("\67\108\97\105\109\71\105\102\116\115", {
 						Text = "\67\108\97\105\109\32\112\101\116\32\103\105\102\116\115",
-						State = en,
-						Icon = hw,
+						State = ex,
+						Icon = ih,
 					})
 				end)
 			end)
@@ -1207,26 +1247,26 @@ do
 				ak.Section("\84\101\108\101\112\111\114\116\83\101\99\116\105\111\110", {
 					Text = "\68\101\115\116\105\110\97\116\105\111\110",
 					Icon = "\110\97\118\105\103\97\116\105\111\110",
-					Collapsible = (1 == 0),
+					Collapsible = (not not false),
 				}, function()
-					ak.Row("\68\101\115\116\105\110\97\116\105\111\110\82\111\119", (-835 + 837), function()
-						local jb = ak.Dropdown("\68\101\115\116\105\110\97\116\105\111\110", {
+					ak.Row("\68\101\115\116\105\110\97\116\105\111\110\82\111\119", bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), function()
+						local jl = ak.Dropdown("\68\101\115\116\105\110\97\116\105\111\110", {
 							Text = "\68\101\115\116\105\110\97\116\105\111\110",
 							Default = "\72\111\109\101",
 							Icon = "\109\97\112\45\112\105\110",
 							Searchable = (not not true),
-							Icons = he,
-							Items = hc,
+							Icons = ho,
+							Items = hm,
 						})
 						if ak.Button("\71\111", {
 							Text = "\84\101\108\101\112\111\114\116",
 							Icon = "\110\97\118\105\103\97\116\105\111\110",
 							Primary = (not false),
 						}).Clicked then
-							ek = jb.Value
+							eu = jl.Value
 						end
 					end, {
-						Breakpoint = (-46 + 346),
+						Breakpoint = bit32.bxor(bit32.bxor(300, 1515870810), 1515870810),
 					})
 				end)
 				ak.Section("\81\117\105\99\107\83\101\99\116\105\111\110", {
@@ -1234,71 +1274,71 @@ do
 					Icon = "\99\111\109\112\97\115\115",
 					Collapsible = (not true),
 				}, function()
-					ak.Row("\81\117\105\99\107\82\111\119\65", bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), function()
+					ak.Row("\81\117\105\99\107\82\111\119\65", (322 - 319), function()
 						if ak.Button("\81\117\105\99\107\72\111\109\101", {
 							Text = "\72\111\109\101",
 							Icon = "\104\111\109\101",
 						}).Clicked then
-							ek = "\72\111\109\101"
+							eu = "\72\111\109\101"
 						end
 						if ak.Button("\81\117\105\99\107\78\117\114\115\101\114\121", {
 							Text = "\78\117\114\115\101\114\121",
 							Icon = "\98\97\98\121",
 						}).Clicked then
-							ek = "\78\117\114\115\101\114\121"
+							eu = "\78\117\114\115\101\114\121"
 						end
 						if ak.Button("\81\117\105\99\107\72\111\115\112\105\116\97\108", {
 							Text = "\72\111\115\112\105\116\97\108",
 							Icon = "\104\101\97\114\116",
 						}).Clicked then
-							ek = "\72\111\115\112\105\116\97\108"
+							eu = "\72\111\115\112\105\116\97\108"
 						end
 					end, {
-						Breakpoint = (801 - 381),
+						Breakpoint = bit32.bxor(bit32.bxor(420, 1515870810), 1515870810),
 					})
-					ak.Row("\81\117\105\99\107\82\111\119\66", bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), function()
+					ak.Row("\81\117\105\99\107\82\111\119\66", (878 - 875), function()
 						if ak.Button("\81\117\105\99\107\80\101\116\83\104\111\112", {
 							Text = "\80\101\116\32\83\104\111\112",
 							Icon = "\115\116\111\114\101",
 						}).Clicked then
-							ek = "\80\101\116\32\83\104\111\112"
+							eu = "\80\101\116\32\83\104\111\112"
 						end
 						if ak.Button("\81\117\105\99\107\83\99\104\111\111\108", {
 							Text = "\83\99\104\111\111\108",
 							Icon = "\115\116\97\114",
 						}).Clicked then
-							ek = "\83\99\104\111\111\108"
+							eu = "\83\99\104\111\111\108"
 						end
 						if ak.Button("\81\117\105\99\107\84\111\119\110", {
 							Text = "\84\111\119\110",
 							Icon = "\109\97\112",
 						}).Clicked then
-							ek = "\84\111\119\110"
+							eu = "\84\111\119\110"
 						end
 					end, {
-						Breakpoint = (-86 + 506),
+						Breakpoint = (-547 + 967),
 					})
-					ak.Row("\81\117\105\99\107\82\111\119\67", (-456 + 459), function()
+					ak.Row("\81\117\105\99\107\82\111\119\67", (617 - 614), function()
 						if ak.Button("\81\117\105\99\107\70\114\111\115\116\105\110\103", {
 							Text = "\70\114\111\115\116\105\110\103",
 							Icon = "\115\112\97\114\107\108\101\115",
 						}).Clicked then
-							ek = "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"
+							eu = "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"
 						end
 						if ak.Button("\81\117\105\99\107\77\105\109\105\99\115", {
 							Text = "\77\105\109\105\99\115",
 							Icon = "\115\112\97\114\107\108\101\115",
 						}).Clicked then
-							ek = "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"
+							eu = "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"
 						end
 						if ak.Button("\81\117\105\99\107\72\111\108\105\100\97\121\80\105\120", {
 							Text = "\72\111\108\105\100\97\121\32\80\105\120",
 							Icon = "\115\112\97\114\107\108\101\115",
 						}).Clicked then
-							ek = "\72\111\108\105\100\97\121\32\80\105\120"
+							eu = "\72\111\108\105\100\97\121\32\80\105\120"
 						end
 					end, {
-						Breakpoint = (35 + 385),
+						Breakpoint = (-42 + 462),
 					})
 				end)
 			end)
@@ -1306,34 +1346,34 @@ do
 				Text = "\83\117\112\112\108\105\101\115",
 				Icon = "\97\112\112\108\101",
 			}, function()
-				hg("\83\117\112\112\108\105\101\115\71\114\105\100", function()
+				hq("\83\117\112\112\108\105\101\115\71\114\105\100", function()
 					ak.Section("\83\117\112\112\108\105\101\115\83\101\99\116\105\111\110", {
 						Text = "\73\116\101\109\32\97\110\100\32\97\109\111\117\110\116",
-						Icon = hu,
-						Collapsible = (1 == 0),
+						Icon = ie,
+						Collapsible = (not not false),
 					}, function()
 						ak.Dropdown("\83\117\112\112\108\121\75\105\110\100", {
 							Text = "\73\116\101\109",
-							State = fk,
-							Icon = hu,
-							Icons = ib,
-							Items = hb,
+							State = fu,
+							Icon = ie,
+							Icons = im,
+							Items = hl,
 						})
 						ak.Slider("\65\109\111\117\110\116", {
 							Text = "\65\109\111\117\110\116",
 							Min = 1,
-							Max = (519 - 469),
+							Max = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
 							Step = 1,
-							State = fj,
+							State = ft,
 						})
 						if ak.Button("\84\97\107\101\70\111\111\100", {
 							Text = "\84\97\107\101\32\102\114\101\101\32\102\111\111\100",
 							Icon = "\115\104\111\112\112\105\110\103\45\99\97\114\116",
 							Primary = (not false),
 						}).Clicked then
-							fo = {
-								kind = ft[fk:Get()],
-								amount = fj:Get(),
+							fy = {
+								kind = gd[fu:Get()],
+								amount = ft:Get(),
 							}
 						end
 					end)
@@ -1341,25 +1381,25 @@ do
 					ak.Section("\83\117\112\112\108\121\80\114\101\118\105\101\119", {
 						Text = "\89\111\117\114\32\115\101\108\101\99\116\105\111\110",
 						Icon = "\115\104\111\112\112\105\110\103\45\99\97\114\116",
-						Collapsible = (not true),
+						Collapsible = (not not false),
 					}, function()
 						ak.Image("\83\101\108\101\99\116\101\100\73\116\101\109", {
-							Icon = hu,
+							Icon = ie,
 							Height = bit32.bxor(bit32.bxor(74, 1515870810), 1515870810),
 							Color = ao,
 						})
 						ak.Label("\73\116\101\109\78\97\109\101", {
-							Text = fk:Get(),
+							Text = fu:Get(),
 							Size = bit32.bxor(bit32.bxor(18, 1515870810), 1515870810),
 							Bold = (1 == 1),
 							Align = Enum.TextXAlignment.Center,
-							Height = bit32.bxor(bit32.bxor(24, 1515870810), 1515870810),
+							Height = (644 - 620),
 						})
 						ak.AnimatedNumber("\81\117\97\110\116\105\116\121", {
-							Value = fj:Get(),
+							Value = ft:Get(),
 							Prefix = "\195\151\32",
-							Size = (-415 + 439),
-							Animated = io,
+							Size = bit32.bxor(bit32.bxor(24, 1515870810), 1515870810),
+							Animated = iy,
 							Align = Enum.TextXAlignment.Center,
 						})
 					end)
@@ -1369,55 +1409,55 @@ do
 				Text = "\69\118\101\110\116\115",
 				Icon = "\115\112\97\114\107\108\101\115",
 			}, function()
-				hg("\69\118\101\110\116\115\71\114\105\100", function()
+				hq("\69\118\101\110\116\115\71\114\105\100", function()
 					ak.Section("\82\101\119\97\114\100\115\83\101\99\116\105\111\110", {
 						Text = "\82\101\119\97\114\100\115",
-						Icon = hw,
-						Collapsible = (1 == 0),
+						Icon = ih,
+						Collapsible = (not true),
 						Description = "\67\108\97\105\109\115\32\65\100\118\101\110\116\44\32\100\97\105\108\121\32\108\111\103\105\110\44\32\100\101\108\105\118\101\114\121\44\32\97\99\104\105\101\118\101\109\101\110\116\32\97\110\100\32\87\105\108\100\108\105\102\101\32\84\111\117\114\32\114\101\119\97\114\100\115\46",
 					}, function()
 						ak.Toggle("\69\118\101\110\116\82\101\119\97\114\100\115", {
 							Text = "\67\108\97\105\109\32\119\105\110\116\101\114\32\114\101\119\97\114\100\115",
-							State = eo,
-							Icon = hw,
+							State = ey,
+							Icon = ih,
 						})
 						ak.Toggle("\65\117\116\111\68\97\105\108\121\82\101\119\97\114\100\115", {
 							Text = "\65\117\116\111\32\100\97\105\108\121\32\114\101\119\97\114\100\115",
-							State = ex.rewards,
+							State = fh.rewards,
 							Icon = "\103\105\102\116",
 						})
 					end)
 					ak.Section("\69\118\101\110\116\76\105\118\101\83\101\99\116\105\111\110", {
 						Text = "\76\105\118\101\32\101\118\101\110\116\32\115\116\97\116\117\115",
 						Icon = "\97\99\116\105\118\105\116\121",
-						Collapsible = (not true),
+						Collapsible = (1 == 0),
 					}, function()
 						ak.Status("\69\118\101\110\116\76\105\118\101\83\116\97\116\117\115", {
-							Text = dk.eventStatus or "\76\105\118\101\32\101\118\101\110\116\32\115\116\97\116\117\115\58\32\105\100\108\101",
+							Text = dv.eventStatus or "\76\105\118\101\32\101\118\101\110\116\32\115\116\97\116\117\115\58\32\105\100\108\101",
 							Icon = "\97\99\116\105\118\105\116\121",
-							Color = dk.event and gy or gx,
+							Color = dv.event and hi or hh,
 						})
 					end)
 				end, function()
 					ak.Section("\69\118\101\110\116\83\101\99\116\105\111\110", {
 						Text = "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110",
 						Icon = "\115\112\97\114\107\108\101\115",
-						Collapsible = (not not false),
+						Collapsible = (1 == 0),
 						Description = "\74\111\105\110\115\32\101\118\101\110\116\115\32\97\117\116\111\109\97\116\105\99\97\108\108\121\32\97\110\100\32\112\97\117\115\101\115\32\112\101\116\32\97\110\100\32\98\97\98\121\32\99\97\114\101\32\119\104\105\108\101\32\105\110\115\105\100\101\46",
 					}, function()
 						ak.Toggle("\65\117\116\111\69\118\101\110\116\74\111\105\110", {
 							Text = "\65\117\116\111\32\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121",
-							State = ep,
+							State = ez,
 							Icon = "\115\112\97\114\107\108\101\115",
 						})
 						ak.Toggle("\65\117\116\111\77\105\109\105\99\115", {
 							Text = "\65\117\116\111\32\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115",
-							State = eq,
+							State = fa,
 							Icon = "\115\112\97\114\107\108\101\115",
 						})
 						ak.Toggle("\65\117\116\111\72\111\108\105\100\97\121\80\105\120", {
 							Text = "\65\117\116\111\32\72\111\108\105\100\97\121\32\80\105\120",
-							State = er,
+							State = fb,
 							Icon = "\115\112\97\114\107\108\101\115",
 						})
 					end)
@@ -1427,28 +1467,28 @@ do
 				Text = "\80\101\114\102\111\114\109\97\110\99\101",
 				Icon = "\103\97\117\103\101",
 			}, function()
-				hg("\83\101\116\116\105\110\103\115\71\114\105\100", function()
+				hq("\83\101\116\116\105\110\103\115\71\114\105\100", function()
 					ak.Section("\66\111\111\115\116\83\101\99\116\105\111\110", {
 						Text = "\80\111\116\97\116\111\32\109\111\100\101",
 						Icon = "\122\97\112",
-						Collapsible = (not true),
+						Collapsible = (1 == 0),
 						Description = "\69\110\97\98\108\101\115\32\101\118\101\114\121\32\115\101\116\116\105\110\103\32\98\101\108\111\119\44\32\105\110\99\108\117\100\105\110\103\32\73\110\115\116\97\110\116\32\85\73\46",
 					}, function()
 						ak.Toggle("\80\111\116\97\116\111\77\111\100\101", {
 							Text = "\69\110\97\98\108\101\32\97\108\108\32\111\112\116\105\109\105\122\97\116\105\111\110\115",
-							State = fh,
+							State = fr,
 							Icon = "\122\97\112",
 						})
 					end)
 					ak.Section("\77\101\109\111\114\121\83\101\99\116\105\111\110", {
 						Text = "\76\111\119\32\109\101\109\111\114\121\32\109\111\100\101",
 						Icon = "\104\97\114\100\45\100\114\105\118\101",
-						Collapsible = (not true),
+						Collapsible = (1 == 0),
 						Description = "\82\101\100\117\99\101\115\32\103\114\97\112\104\105\99\115\32\97\110\100\32\109\101\109\111\114\121\32\117\115\101\46",
 					}, function()
 						ak.Toggle("\76\111\119\77\101\109\111\114\121\77\111\100\101", {
 							Text = "\82\101\100\117\99\101\32\109\101\109\111\114\121\32\117\115\101",
-							State = ex.lowMemory,
+							State = fh.lowMemory,
 							Icon = "\104\97\114\100\45\100\114\105\118\101",
 						})
 					end)
@@ -1456,46 +1496,46 @@ do
 					ak.Section("\84\119\101\97\107\115\83\101\99\116\105\111\110", {
 						Text = "\70\105\110\101\32\116\117\110\105\110\103",
 						Icon = "\115\108\105\100\101\114\115\45\104\111\114\105\122\111\110\116\97\108",
-						Collapsible = (1 == 0),
+						Collapsible = (not not false),
 					}, function()
 						ak.Toggle("\68\105\115\97\98\108\101\82\101\110\100\101\114\105\110\103", {
 							Text = "\68\105\115\97\98\108\101\32\51\68\32\114\101\110\100\101\114\105\110\103",
-							State = ez,
+							State = fj,
 							Icon = "\101\121\101\45\111\102\102",
 						})
 						ak.Toggle("\76\111\119\81\117\97\108\105\116\121", {
 							Text = "\76\111\119\32\103\114\97\112\104\105\99\115\32\113\117\97\108\105\116\121",
-							State = fa,
+							State = fk,
 							Icon = "\109\111\110\105\116\111\114\45\111\102\102",
 						})
 						ak.Toggle("\83\104\97\100\111\119\115\79\102\102", {
 							Text = "\83\104\97\100\111\119\115\32\111\102\102",
-							State = fb,
+							State = fl,
 							Icon = "\109\111\111\110",
 						})
 						ak.Toggle("\76\105\103\104\116\105\110\103\79\102\102", {
 							Text = "\76\105\103\104\116\105\110\103\32\101\102\102\101\99\116\115\32\111\102\102",
-							State = fc,
+							State = fm,
 							Icon = "\115\117\110",
 						})
 						ak.Toggle("\77\117\116\101\65\117\100\105\111", {
 							Text = "\77\117\116\101\32\103\97\109\101\32\97\117\100\105\111",
-							State = fd,
+							State = fn,
 							Icon = "\118\111\108\117\109\101\45\120",
 						})
 						ak.Toggle("\67\97\112\70\112\115", {
 							Text = "\67\97\112\32\70\80\83\32\97\116\32\51\48",
-							State = fe,
+							State = fo,
 							Icon = "\116\105\109\101\114",
 						})
 						ak.Toggle("\83\107\121\79\102\102", {
 							Text = "\72\105\100\101\32\115\107\121\98\111\120",
-							State = ff,
+							State = fp,
 							Icon = "\99\108\111\117\100\45\111\102\102",
 						})
 						ak.Toggle("\73\110\115\116\97\110\116\85\105", {
 							Text = "\73\110\115\116\97\110\116\32\85\73",
-							State = fg,
+							State = fq,
 							Icon = "\122\97\112",
 							Tooltip = "\83\107\105\112\32\105\110\116\101\114\102\97\99\101\32\97\110\105\109\97\116\105\111\110\115",
 						})
@@ -1505,96 +1545,112 @@ do
 		end)
 	end, {
 		GameName = "\86\76\79\78\69",
-		MemoryOnly = (not false),
+		MemoryOnly = (not not true),
 	})
 end
-local jc = c("\80\101\116\65\99\116\105\111\110\115")
-di = c("\73\110\118\101\110\116\111\114\121\68\66")
-local jd = c("\70\117\114\110\105\116\117\114\101\68\66")
-local je = c("\83\116\97\116\101\77\97\110\97\103\101\114\67\108\105\101\110\116")
-local function jf(jg, jh)
-	local ji = string.lower(tostring(jh or ""))
-	local jj = string.lower(tostring(jg and jg.model_name or ""))
-	if (jg and jg.type == "\83\108\101\101\112") or ji:find("\115\108\101\101\112\105\110\103\98\97\103") or ji:find("\115\108\101\101\112\105\110\103\95\98\97\103") or jj:find("\115\108\101\101\112\105\110\103\98\97\103") then
+local jm = c("\80\101\116\65\99\116\105\111\110\115")
+dt = c("\73\110\118\101\110\116\111\114\121\68\66")
+local jn = c("\70\117\114\110\105\116\117\114\101\68\66")
+local jo = c("\83\116\97\116\101\77\97\110\97\103\101\114\67\108\105\101\110\116")
+local function jp(jq, jr)
+	if 10 < 1 then
+		local _dc28459 = 946
+		local _dc46790 = 697
+		local _dc93431 = "dc400"
+	end
+	local js = string.lower(tostring(jr or ""))
+	local jt = string.lower(tostring(jq and jq.model_name or ""))
+	if (jq and jq.type == "\83\108\101\101\112") or js:find("\115\108\101\101\112\105\110\103\98\97\103") or js:find("\115\108\101\101\112\105\110\103\95\98\97\103") or jt:find("\115\108\101\101\112\105\110\103\98\97\103") then
+		if 1 == 2 then
+			local _dc9023 = "dc791"
+			local _dc72884 = "dc914"
+		end
 		return "\115\108\101\101\112\121"
 	end
-	if jg and jg.type == "\67\108\101\97\110" then
-		return (ji:find("\116\111\105\108\101\116") or ji:find("\112\111\116\116\121")) and "\116\111\105\108\101\116" or "\100\105\114\116\121"
+	if jq and jq.type == "\67\108\101\97\110" then
+		if 1 == 2 then
+			local _dc77610 = "dc570"
+			local _dc34867 = 516
+			local _dc26812 = 106
+		end
+		return (js:find("\116\111\105\108\101\116") or js:find("\112\111\116\116\121")) and "\116\111\105\108\101\116" or "\100\105\114\116\121"
 	end
 	return nil
 end
-local function jk(jl)
-	local jm = jl and je.get(jl)
-	for _, jn in ipairs(jm and jm.states or {}) do
-		if jn.id == "\85\115\101\70\117\114\110\105\116\117\114\101" then
-			local jo = jn.furniture_id
-			local jp = jf(jo and jd[jo], jo)
-			if jp then
-				return jp
+local function ju(jv)
+	if 5 ~= 5 then
+		local _dc13189 = "dc968"
+		local _dc24723 = 740
+	end
+	local jw = jv and jo.get(jv)
+	for _, jx in ipairs(jw and jw.states or {}) do
+		if jx.id == "\85\115\101\70\117\114\110\105\116\117\114\101" then
+			if 1 == 2 then
+				local _dc6584 = 235
+				local _dc19209 = 479
+			end
+			local jy = jx.furniture_id
+			local jz = jp(jy and jn[jy], jy)
+			if jz then
+				return jz
 			end
 		end
 	end
 end
-local jq = c("\80\101\116\70\117\114\110\105\116\117\114\101\69\120\105\116")
-local jr = {
-	PlayerRidingPet = (1 == 1),
+local ka = c("\80\101\116\70\117\114\110\105\116\117\114\101\69\120\105\116")
+local kb = {
+	PlayerRidingPet = (not not true),
 	SitInVehicle = (not not true),
 	ParentPutBabyOnStroller = (not not true),
 }
-local js = {
-	BabyBeingHeld = (not not true),
-	PetBeingRidden = (not not true),
+local kc = {
+	BabyBeingHeld = (not false),
+	PetBeingRidden = (not false),
 	PetBeingFlown = (1 == 1),
-	SitInVehicle = (not false),
-	BabyOnStroller = (not false),
+	SitInVehicle = (not not true),
+	BabyOnStroller = (not not true),
 }
-local function jt(ju, jv)
-	local jw = ju and je.get(ju)
-	for _, jx in ipairs(jw and jw.states or {}) do
-		if 10 < 1 then
-			local _dc43346 = 61
-			local _dc43580 = "dc6"
-			local _dc66947 = "dc287"
-		end
-		local jy = jx.id or (jx.entry and jx.entry.id)
-		if jy and jv[jy] then
+local function kd(ke, kf)
+	if 10 < 1 then
+		local _dc51918 = 310
+	end
+	local kg = ke and jo.get(ke)
+	for _, kh in ipairs(kg and kg.states or {}) do
+		local ki = kh.id or (kh.entry and kh.entry.id)
+		if ki and kf[ki] then
 			return (not false)
 		end
 	end
-	return (not true)
+	return (1 == 0)
 end
-local jz = require(a.new.modules.Minigame.MinigameParticipation)
-local ka = (not not false)
+local kj = require(a.new.modules.Minigame.MinigameParticipation)
+local kk = (1 == 0)
 do
-	if 5 ~= 5 then
-		local _dc26060 = "dc410"
-		local _dc77380 = 381
-	end
-	local kb = game:GetService("\82\117\110\83\101\114\118\105\99\101")
-	local kc = game:GetService("\86\105\114\116\117\97\108\85\115\101\114")
-	local kd = b.Idled:Connect(function()
+	local kl = game:GetService("\82\117\110\83\101\114\118\105\99\101")
+	local km = game:GetService("\86\105\114\116\117\97\108\85\115\101\114")
+	local kn = b.Idled:Connect(function()
 		pcall(function()
-			kc:CaptureController()
-			kc:ClickButton2(Vector2.new())
+			km:CaptureController()
+			km:ClickButton2(Vector2.new())
 		end)
 	end)
-	fu(function()
-		if kd then
-			kd:Disconnect()
+	ge(function()
+		if kn then
+			kn:Disconnect()
 		end
 	end)
-	local ke = game:GetService("\76\105\103\104\116\105\110\103")
+	local ko = game:GetService("\76\105\103\104\116\105\110\103")
 	cc.memory = cc.memory or {
 		lightingHidden = {},
 		effectsDisabled = {},
 		visuals = {},
 		effectClasses = {
-			ParticleEmitter = (not not true),
+			ParticleEmitter = (not false),
 			Trail = (not not true),
-			Beam = (not false),
+			Beam = (1 == 1),
 			Smoke = (not not true),
-			Fire = (not false),
-			Sparkles = (not false),
+			Fire = (not not true),
+			Sparkles = (1 == 1),
 		},
 		visualProps = {
 			ImageLabel = {
@@ -1653,131 +1709,133 @@ do
 			},
 		},
 	}
-	local function kf()
-		if 10 < 1 then
-			local _dc28459 = 946
-			local _dc46790 = 697
-			local _dc93431 = "dc400"
-		end
-		local kg = ez:Get()
-		local kh, ki = pcall(function()
-			kb:Set3dRenderingEnabled(not kg)
-			settings().Rendering.QualityLevel = (kg or fa:Get() or ex.lowMemory:Get() == (not false)) and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic
+	local function kp()
+		local kq = fj:Get()
+		local kr, ks = pcall(function()
+			kl:Set3dRenderingEnabled(not kq)
+			settings().Rendering.QualityLevel = (kq or fk:Get() or fh.lowMemory:Get() == (not false)) and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic
 		end)
-		if kh then
-			if 1 == 2 then
-				local _dc9023 = "dc791"
-				local _dc72884 = "dc914"
-			end
-			ka = kg
+		if kr then
+			kk = kq
 		else
-			if 1 == 2 then
-				local _dc77610 = "dc570"
-				local _dc34867 = 516
-				local _dc26812 = 106
-			end
-			cc.diag.warn("\86\76\79\78\69\32\103\114\97\112\104\105\99\115\58\32" .. tostring(ki))
+			cc.diag.warn("\86\76\79\78\69\32\103\114\97\112\104\105\99\115\58\32" .. tostring(ks))
 		end
 	end
-	local kj = {}
-	local kk = ke.GlobalShadows
-	local function kl()
-		for km in pairs(kj) do
+	local kt = {}
+	local ku = ko.GlobalShadows
+	local function kv()
+		for kw in pairs(kt) do
 			if 1 == 2 then
-				local _dc6584 = 235
-				local _dc19209 = 479
+				local _dc4543 = 829
 			end
-			if km.Parent then
+			if kw.Parent then
 				pcall(function()
-					km.Enabled = (1 == 1)
+					kw.Enabled = (1 == 1)
 				end)
 			end
 		end
-		table.clear(kj)
-		local kn = cc.memory.lightingHidden
-		for ko, kp in pairs(kn) do
+		table.clear(kt)
+		local kx = cc.memory.lightingHidden
+		for ky, kz in pairs(kx) do
+			if kz then
+				pcall(function()
+					ky.Parent = kz
+				end)
+			end
+		end
+		table.clear(kx)
+		pcall(function()
+			ko.GlobalShadows = ku
+		end)
+	end
+	local function la()
+		if 10 < 1 then
+			local _dc54969 = 305
+			local _dc1777 = "dc512"
+		end
+		kv()
+		local lb = fh.lowMemory:Get() == (1 == 1)
+		pcall(function()
+			ko.GlobalShadows = not (fl:Get() or lb) and ku
+		end)
+		if fm:Get() or lb then
 			if 5 ~= 5 then
-				local _dc13189 = "dc968"
-				local _dc24723 = 740
+				local _dc67241 = "dc359"
+				local _dc64965 = 286
+				local _dc52029 = 3
 			end
-			if kp then
-				pcall(function()
-					ko.Parent = kp
-				end)
-			end
-		end
-		table.clear(kn)
-		pcall(function()
-			ke.GlobalShadows = kk
-		end)
-	end
-	local function kq()
-		kl()
-		local kr = ex.lowMemory:Get() == (1 == 1)
-		pcall(function()
-			ke.GlobalShadows = not (fb:Get() or kr) and kk
-		end)
-		if fc:Get() or kr then
-			local ks = cc.memory.lightingHidden
-			for _, kt in ipairs(ke:GetDescendants()) do
-				if kt:IsA("\80\111\115\116\69\102\102\101\99\116") and kt.Enabled then
-					kj[kt] = (not false)
+			local lc = cc.memory.lightingHidden
+			for _, ld in ipairs(ko:GetDescendants()) do
+				if ld:IsA("\80\111\115\116\69\102\102\101\99\116") and ld.Enabled then
+					kt[ld] = (not false)
 					pcall(function()
-						kt.Enabled = (not not false)
+						ld.Enabled = (1 == 0)
 					end)
-				elseif kr and (kt:IsA("\65\116\109\111\115\112\104\101\114\101") or kt:IsA("\67\108\111\117\100\115")) and kt.Parent then
-					local ku = kt.Parent
+				elseif lb and (ld:IsA("\65\116\109\111\115\112\104\101\114\101") or ld:IsA("\67\108\111\117\100\115")) and ld.Parent then
+					if 1 == 2 then
+						local _dc18519 = 819
+						local _dc80781 = "dc163"
+					end
+					local le = ld.Parent
 					if pcall(function()
-						kt.Parent = nil
+						ld.Parent = nil
 					end) then
-						if 10 < 1 then
-							local _dc51918 = 310
+						if 1 == 2 then
+							local _dc60768 = 627
 						end
-						ks[kt] = ku
+						lc[ld] = le
 					end
 				end
 			end
 		end
 	end
-	local kv
-	local function kw()
-		if ff:Get() or ex.lowMemory:Get() == (not false) then
-			if not kv then
-				local kx = ke:FindFirstChildWhichIsA("\83\107\121")
-				if kx then
-					if 1 == 2 then
-						local _dc4543 = 829
+	local lf
+	local function lg()
+		if fp:Get() or fh.lowMemory:Get() == (not not true) then
+			if 5 ~= 5 then
+				local _dc26060 = "dc410"
+				local _dc77380 = 381
+			end
+			if not lf then
+				if 10 < 1 then
+					local _dc98998 = "dc883"
+					local _dc74147 = 934
+				end
+				local lh = ko:FindFirstChildWhichIsA("\83\107\121")
+				if lh then
+					if 10 < 1 then
+						local _dc72073 = 89
 					end
-					kv = {
-						kx,
-						kx.Parent,
+					lf = {
+						lh,
+						lh.Parent,
 					}
-					kx.Parent = nil
+					lh.Parent = nil
 				end
 			end
-		elseif kv then
-			local ky, kz = kv[1], kv[bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)]
-			kv = nil
+		elseif lf then
+			local li, lj = lf[1], lf[bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)]
+			lf = nil
 			pcall(function()
-				ky.Parent = kz
+				li.Parent = lj
 			end)
 		end
 	end
-	cc.memory.suppressEffect = function(la)
-		local lb = cc.memory
-		if lb.effectsDisabled[la] ~= nil then
+	cc.memory.suppressEffect = function(lk)
+		local ll = cc.memory
+		if ll.effectsDisabled[lk] ~= nil then
 			return
 		end
-		local lc, ld = pcall(function()
-			return la.Enabled
+		local lm, ln = pcall(function()
+			return lk.Enabled
 		end)
-		if not lc then
+		if not lm then
 			return
 		end
 		if pcall(function()
-			la.Enabled = (not not false)
+			lk.Enabled = (not not false)
 		end) then
-			lb.effectsDisabled[la] = ld
+			ll.effectsDisabled[lk] = ln
 		end
 	end
 	cc.memory.applyStreaming = function()
@@ -1785,287 +1843,275 @@ do
 			return
 		end
 		pcall(function()
-			local le = cc.memory
-			if le.streamingOriginal == nil then
-				le.streamingOriginal = workspace.StreamingTargetRadius
+			local lo = cc.memory
+			if lo.streamingOriginal == nil then
+				lo.streamingOriginal = workspace.StreamingTargetRadius
 			end
-			local lf = le.streamingOriginal
-			if ex.lowMemory:Get() == (not false) then
-				local lg = tonumber(workspace.StreamingMinRadius) or bit32.bxor(bit32.bxor(64, 1515870810), 1515870810)
-				lf = math.min(le.streamingOriginal, lg)
+			local lp = lo.streamingOriginal
+			if fh.lowMemory:Get() == (not false) then
+				local lq = tonumber(workspace.StreamingMinRadius) or bit32.bxor(bit32.bxor(64, 1515870810), 1515870810)
+				lp = math.min(lo.streamingOriginal, lq)
 			end
-			if workspace.StreamingTargetRadius ~= lf then
-				workspace.StreamingTargetRadius = lf
+			if workspace.StreamingTargetRadius ~= lp then
+				workspace.StreamingTargetRadius = lp
 			end
 		end)
 	end
 	cc.memory.applyEffects = function()
-		local lh = cc.memory
-		if ex.lowMemory:Get() == (1 == 1) then
-			for _, li in ipairs(workspace:GetDescendants()) do
-				if lh.effectClasses[li.ClassName] then
-					lh.suppressEffect(li)
+		local lr = cc.memory
+		if fh.lowMemory:Get() == (1 == 1) then
+			for _, ls in ipairs(workspace:GetDescendants()) do
+				if lr.effectClasses[ls.ClassName] then
+					lr.suppressEffect(ls)
 				end
 			end
-			if not lh.effectConn then
-				lh.effectConn = workspace.DescendantAdded:Connect(function(lj)
-					if cb and ex.lowMemory:Get() == (1 == 1) and lh.effectClasses[lj.ClassName] then
-						lh.suppressEffect(lj)
+			if not lr.effectConn then
+				lr.effectConn = workspace.DescendantAdded:Connect(function(lt)
+					if cb and fh.lowMemory:Get() == (1 == 1) and lr.effectClasses[lt.ClassName] then
+						lr.suppressEffect(lt)
 					end
 				end)
 			end
-			if not lh.effectRemovedConn then
-				lh.effectRemovedConn = workspace.DescendantRemoving:Connect(function(lk)
-					lh.effectsDisabled[lk] = nil
+			if not lr.effectRemovedConn then
+				lr.effectRemovedConn = workspace.DescendantRemoving:Connect(function(lu)
+					lr.effectsDisabled[lu] = nil
 				end)
 			end
 		else
-			if lh.effectConn then
-				lh.effectConn:Disconnect()
-				lh.effectConn = nil
+			if lr.effectConn then
+				lr.effectConn:Disconnect()
+				lr.effectConn = nil
 			end
-			if lh.effectRemovedConn then
-				lh.effectRemovedConn:Disconnect()
-				lh.effectRemovedConn = nil
+			if lr.effectRemovedConn then
+				lr.effectRemovedConn:Disconnect()
+				lr.effectRemovedConn = nil
 			end
-			for ll, lm in pairs(lh.effectsDisabled) do
-				if lm then
+			for lv, lw in pairs(lr.effectsDisabled) do
+				if lw then
 					pcall(function()
-						ll.Enabled = (not false)
+						lv.Enabled = (not not true)
 					end)
 				end
 			end
-			table.clear(lh.effectsDisabled)
+			table.clear(lr.effectsDisabled)
 		end
 	end
-	cc.memory.suppressVisual = function(ln, lo)
-		local lp = cc.memory
-		local lq = lp.visuals[ln]
-		if lq and lq[lo] ~= nil then
+	cc.memory.suppressVisual = function(lx, ly)
+		local lz = cc.memory
+		local ma = lz.visuals[lx]
+		if ma and ma[ly] ~= nil then
 			return
 		end
-		local lr, ls = pcall(function()
-			return ln[lo]
+		local mb, mc = pcall(function()
+			return lx[ly]
 		end)
-		if not lr or type(ls) ~= "\115\116\114\105\110\103" or ls == "" then
+		if not mb or type(mc) ~= "\115\116\114\105\110\103" or mc == "" then
 			return
 		end
 		if pcall(function()
-			ln[lo] = ""
+			lx[ly] = ""
 		end) then
-			if not lq then
-				lq = {}
-				lp.visuals[ln] = lq
+			if not ma then
+				ma = {}
+				lz.visuals[lx] = ma
 			end
-			lq[lo] = ls
+			ma[ly] = mc
 		end
 	end
 	cc.memory.restoreVisuals = function()
-		local lt = cc.memory
-		for lu, lv in pairs(lt.visuals) do
-			if lu.Parent then
-				for lw, lx in pairs(lv) do
+		local md = cc.memory
+		for me, mf in pairs(md.visuals) do
+			if me.Parent then
+				for mg, mh in pairs(mf) do
 					pcall(function()
-						lu[lw] = lx
+						me[mg] = mh
 					end)
 				end
 			end
 		end
-		table.clear(lt.visuals)
+		table.clear(md.visuals)
 	end
 	cc.memory.applyVisuals = function()
-		local ly = cc.memory
-		local lz = ly.visualProps
-		local function ma(mb)
-			if not mb then
+		local mi = cc.memory
+		local mj = mi.visualProps
+		local function mk(ml)
+			if not ml then
 				return
 			end
-			for _, mc in ipairs(mb:GetDescendants()) do
-				local md = lz[mc.ClassName]
-				if md then
-					for _, me in ipairs(md) do
-						ly.suppressVisual(mc, me)
+			for _, mm in ipairs(ml:GetDescendants()) do
+				local mn = mj[mm.ClassName]
+				if mn then
+					for _, mo in ipairs(mn) do
+						mi.suppressVisual(mm, mo)
 					end
 				end
 			end
 		end
-		if ex.lowMemory:Get() == (not false) then
-			ma(workspace)
-			ma(game:GetService("\83\111\117\110\100\83\101\114\118\105\99\101"))
-			local mf = b:FindFirstChildOfClass("\80\108\97\121\101\114\71\117\105")
-			ma(mf)
-			if not ly.visualConn then
-				ly.visualConn = workspace.DescendantAdded:Connect(function(mg)
-					if cb and ex.lowMemory:Get() == (1 == 1) then
-						local mh = lz[mg.ClassName]
-						if mh then
-							for _, mi in ipairs(mh) do
-								ly.suppressVisual(mg, mi)
+		if fh.lowMemory:Get() == (not not true) then
+			mk(workspace)
+			mk(game:GetService("\83\111\117\110\100\83\101\114\118\105\99\101"))
+			local mp = b:FindFirstChildOfClass("\80\108\97\121\101\114\71\117\105")
+			mk(mp)
+			if not mi.visualConn then
+				mi.visualConn = workspace.DescendantAdded:Connect(function(mq)
+					if cb and fh.lowMemory:Get() == (not not true) then
+						local mr = mj[mq.ClassName]
+						if mr then
+							for _, ms in ipairs(mr) do
+								mi.suppressVisual(mq, ms)
 							end
 						end
 					end
 				end)
 			end
-			if not ly.visualGuiConn and mf then
-				ly.visualGuiConn = mf.DescendantAdded:Connect(function(mj)
-					if cb and ex.lowMemory:Get() == (not false) then
-						local mk = lz[mj.ClassName]
-						if mk then
-							for _, ml in ipairs(mk) do
-								ly.suppressVisual(mj, ml)
+			if not mi.visualGuiConn and mp then
+				mi.visualGuiConn = mp.DescendantAdded:Connect(function(mt)
+					if cb and fh.lowMemory:Get() == (not false) then
+						local mu = mj[mt.ClassName]
+						if mu then
+							for _, mv in ipairs(mu) do
+								mi.suppressVisual(mt, mv)
 							end
 						end
 					end
 				end)
-				ly.visualGuiRemovedConn = mf.DescendantRemoving:Connect(function(mm)
-					ly.visuals[mm] = nil
+				mi.visualGuiRemovedConn = mp.DescendantRemoving:Connect(function(mw)
+					mi.visuals[mw] = nil
 				end)
 			end
-			if not ly.visualRemovedConn then
-				ly.visualRemovedConn = workspace.DescendantRemoving:Connect(function(mn)
-					ly.visuals[mn] = nil
+			if not mi.visualRemovedConn then
+				mi.visualRemovedConn = workspace.DescendantRemoving:Connect(function(mx)
+					mi.visuals[mx] = nil
 				end)
 			end
 		else
-			for _, mo in ipairs({
+			for _, my in ipairs({
 				"\118\105\115\117\97\108\67\111\110\110",
 				"\118\105\115\117\97\108\71\117\105\67\111\110\110",
 				"\118\105\115\117\97\108\71\117\105\82\101\109\111\118\101\100\67\111\110\110",
 				"\118\105\115\117\97\108\82\101\109\111\118\101\100\67\111\110\110",
 			}) do
-				local mp = ly[mo]
-				if mp then
-					mp:Disconnect()
-					ly[mo] = nil
+				local mz = mi[my]
+				if mz then
+					mz:Disconnect()
+					mi[my] = nil
 				end
 			end
-			ly.restoreVisuals()
+			mi.restoreVisuals()
 		end
 	end
-	local mq
-	local function mr()
-		if 1 == 2 then
-			local _dc60768 = 627
-		end
+	local na
+	local function nb()
 		pcall(function()
-			local ms = UserSettings():GetService("\85\115\101\114\71\97\109\101\83\101\116\116\105\110\103\115")
-			if fd:Get() then
-				if mq == nil then
-					mq = ms.MasterVolume
+			local nc = UserSettings():GetService("\85\115\101\114\71\97\109\101\83\101\116\116\105\110\103\115")
+			if fn:Get() then
+				if na == nil then
+					na = nc.MasterVolume
 				end
-				ms.MasterVolume = 0
-			elseif mq ~= nil then
-				local mt = mq
-				mq = nil
-				ms.MasterVolume = mt
+				nc.MasterVolume = 0
+			elseif na ~= nil then
+				local nd = na
+				na = nil
+				nc.MasterVolume = nd
 			end
 		end)
 	end
-	local function mu()
+	local function ne()
+		if 5 ~= 5 then
+			local _dc27314 = 470
+			local _dc87994 = "dc801"
+			local _dc36642 = 187
+		end
 		if type(setfpscap) == "\102\117\110\99\116\105\111\110" then
-			if 1 == 2 then
-				local _dc18519 = 819
-				local _dc80781 = "dc163"
-			end
-			pcall(setfpscap, fe:Get() and (968 - 938) or bit32.bxor(bit32.bxor(60, 1515870810), 1515870810))
+			pcall(setfpscap, fo:Get() and (53 - 23) or (-388 + 448))
 		end
 	end
-	local function mv()
-		if 5 ~= 5 then
-			local _dc67241 = "dc359"
-			local _dc64965 = 286
-			local _dc52029 = 3
+	local function nf()
+		if 10 < 1 then
+			local _dc83432 = 349
 		end
 		ak.SetTheme({
-			Animate = not fg:Get(),
+			Animate = not fq:Get(),
 		})
 	end
-	local mw = (not not false)
-	fh:Subscribe(function(mx)
-		if mw then
+	local ng = (1 == 0)
+	fr:Subscribe(function(nh)
+		if ng then
 			return
 		end
-		mw = (not not true)
-		for _, my in ipairs(fi) do
-			my:Set(mx)
+		ng = (not not true)
+		for _, ni in ipairs(fs) do
+			ni:Set(nh)
 		end
-		mw = (not not false)
+		ng = (not not false)
 	end)
-	for _, mz in ipairs(fi) do
-		if 10 < 1 then
-			local _dc54969 = 305
-			local _dc1777 = "dc512"
-		end
-		mz:Subscribe(function(na)
-			if na or mw or not fh:Get() then
+	for _, nj in ipairs(fs) do
+		nj:Subscribe(function(nk)
+			if nk or ng or not fr:Get() then
 				return
 			end
-			mw = (1 == 1)
-			fh:Set((not true))
-			mw = (not true)
+			ng = (1 == 1)
+			fr:Set((1 == 0))
+			ng = (not not false)
 		end)
 	end
-	ez:Subscribe(kf)
-	fa:Subscribe(kf)
-	fb:Subscribe(kq)
-	fc:Subscribe(kq)
-	fd:Subscribe(mr)
-	fe:Subscribe(mu)
-	ff:Subscribe(kw)
-	fg:Subscribe(mv)
-	ex.lowMemory:Subscribe(function(on)
-		kf()
-		kq()
-		kw()
+	fj:Subscribe(kp)
+	fk:Subscribe(kp)
+	fl:Subscribe(la)
+	fm:Subscribe(la)
+	fn:Subscribe(nb)
+	fo:Subscribe(ne)
+	fp:Subscribe(lg)
+	fq:Subscribe(nf)
+	fh.lowMemory:Subscribe(function(on)
+		kp()
+		la()
+		lg()
 		cc.memory.applyStreaming()
 		cc.memory.applyEffects()
 		cc.memory.applyVisuals()
 		pcall(collectgarbage, "\99\111\108\108\101\99\116")
 	end)
-	kf()
-	kq()
-	if fd:Get() then
-		if 10 < 1 then
-			local _dc72073 = 89
-		end
-		mr()
+	kp()
+	la()
+	if fn:Get() then
+		nb()
 	end
-	if fe:Get() then
-		if 10 < 1 then
-			local _dc98998 = "dc883"
-			local _dc74147 = 934
+	if fo:Get() then
+		if 1 == 2 then
+			local _dc79270 = "dc92"
 		end
-		mu()
+		ne()
 	end
-	kw()
-	mv()
+	lg()
+	nf()
 	cc.memory.applyStreaming()
 	cc.memory.applyEffects()
 	cc.memory.applyVisuals()
 	task.spawn(function()
-		local nb = 0
+		local nl = 0
 		while cb do
-			task.wait(bit32.bxor(bit32.bxor(30, 1515870810), 1515870810))
-			if cb and ex.lowMemory:Get() == (not not true) then
+			task.wait((365 - 335))
+			if cb and fh.lowMemory:Get() == (not not true) then
 				cc.memory.applyVisuals()
-				nb += 1
-				if nb % bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) == 0 then
+				nl += 1
+				if nl % bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) == 0 then
 					pcall(collectgarbage, "\99\111\108\108\101\99\116")
 				end
 			end
 		end
 	end)
-	fu(function()
+	ge(function()
 		pcall(function()
-			kb:Set3dRenderingEnabled((1 == 1))
+			kl:Set3dRenderingEnabled((not false))
 			settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
 		end)
-		kl()
-		if kv then
-			local nc, nd = kv[1], kv[(-305 + 307)]
-			kv = nil
+		kv()
+		if lf then
+			local nm, nn = lf[1], lf[bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)]
+			lf = nil
 			pcall(function()
-				nc.Parent = nd
+				nm.Parent = nn
 			end)
 		end
 		if cc.memory.effectConn then
@@ -2076,23 +2122,23 @@ do
 			cc.memory.effectRemovedConn:Disconnect()
 			cc.memory.effectRemovedConn = nil
 		end
-		for _, ne in ipairs({
+		for _, no in ipairs({
 			"\118\105\115\117\97\108\67\111\110\110",
 			"\118\105\115\117\97\108\71\117\105\67\111\110\110",
 			"\118\105\115\117\97\108\71\117\105\82\101\109\111\118\101\100\67\111\110\110",
 			"\118\105\115\117\97\108\82\101\109\111\118\101\100\67\111\110\110",
 		}) do
-			local nf = cc.memory[ne]
-			if nf then
-				nf:Disconnect()
-				cc.memory[ne] = nil
+			local np = cc.memory[no]
+			if np then
+				np:Disconnect()
+				cc.memory[no] = nil
 			end
 		end
 		cc.memory.restoreVisuals()
-		for ng, nh in pairs(cc.memory.effectsDisabled) do
-			if nh then
+		for nq, nr in pairs(cc.memory.effectsDisabled) do
+			if nr then
 				pcall(function()
-					ng.Enabled = (not not true)
+					nq.Enabled = (1 == 1)
 				end)
 			end
 		end
@@ -2102,21 +2148,21 @@ do
 				workspace.StreamingTargetRadius = cc.memory.streamingOriginal
 			end)
 		end
-		if mq ~= nil then
-			local ni = mq
-			mq = nil
+		if na ~= nil then
+			local ns = na
+			na = nil
 			pcall(function()
-				UserSettings():GetService("\85\115\101\114\71\97\109\101\83\101\116\116\105\110\103\115").MasterVolume = ni
+				UserSettings():GetService("\85\115\101\114\71\97\109\101\83\101\116\116\105\110\103\115").MasterVolume = ns
 			end)
 		end
 		if type(setfpscap) == "\102\117\110\99\116\105\111\110" then
-			pcall(setfpscap, bit32.bxor(bit32.bxor(60, 1515870810), 1515870810))
+			pcall(setfpscap, (-413 + 473))
 		end
 	end)
 end
-ei = c("\73\110\116\101\114\105\111\114\115\77")
-local nj = c("\73\110\116\101\114\97\99\116\105\111\110\115\69\110\103\105\110\101")
-local nk = {
+es = c("\73\110\116\101\114\105\111\114\115\77")
+local nt = c("\73\110\116\101\114\97\99\116\105\111\110\115\69\110\103\105\110\101")
+local nu = {
 	"\112\108\97\121",
 	"\119\97\108\107",
 	"\97\116\95\119\111\114\107",
@@ -2136,7 +2182,7 @@ local nk = {
 	"\114\97\105\110\95\112\117\100\100\108\101",
 	"\112\97\114\116\121\95\122\111\110\101",
 }
-local nl = {
+local nv = {
 	school = "\83\99\104\111\111\108",
 	salon = "\83\97\108\111\110",
 	pizza_party = "\80\105\122\122\97\83\104\111\112",
@@ -2152,35 +2198,46 @@ local nl = {
 	rain_puddle = "\77\97\105\110\77\97\112",
 	party_zone = "\77\97\105\110\77\97\112",
 }
-ej = nil
-local nm = {}
-local function nn(no, np, nq, nr)
-	local ns = os.clock()
-	nr = nr or no
-	local nt = no == "\77\97\105\110\77\97\112" and bit32.bxor(bit32.bxor(25, 1515870810), 1515870810) or bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)
-	if ei.entering or ns - (nm[nr] or -math.huge) < nt then
-		return (not not false)
+et = nil
+local nw = {}
+local function nx(ny, nz, oa, ob)
+	if 1 == 2 then
+		local _dc56297 = "dc184"
 	end
-	nm[nr] = ns
-	if no == "\77\97\105\110\77\97\112" then
-		local nu = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
-		nu = nu and nu:FindFirstChild("\84\101\108\101\112\111\114\116\76\111\99\97\116\105\111\110\115")
-		local nv = nu and nu:FindFirstChild("\84\111\119\110")
-		if not nv then
+	local oc = os.clock()
+	ob = ob or ny
+	local od = ny == "\77\97\105\110\77\97\112" and (-211 + 236) or (483 - 480)
+	if es.entering or oc - (nw[ob] or -math.huge) < od then
+		if 10 < 1 then
+			local _dc50500 = "dc393"
+			local _dc41429 = 964
+		end
+		return (1 == 0)
+	end
+	nw[ob] = oc
+	if ny == "\77\97\105\110\77\97\112" then
+		local oe = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
+		oe = oe and oe:FindFirstChild("\84\101\108\101\112\111\114\116\76\111\99\97\116\105\111\110\115")
+		local of = oe and oe:FindFirstChild("\84\111\119\110")
+		if not of then
+			if 10 < 1 then
+				local _dc59505 = 532
+				local _dc91754 = "dc943"
+			end
 			return (not true)
 		end
-		local nw = nq and nq.spawn_cframe or nv.CFrame * CFrame.new(0, (169 - 165), 0)
+		local og = oa and oa.spawn_cframe or of.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0)
 		pcall(function()
-			b:RequestStreamAroundAsync(nw.Position, bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
+			b:RequestStreamAroundAsync(og.Position, (925 - 915))
 		end)
-		nq = {
-			spawn_cframe = nw,
+		oa = {
+			spawn_cframe = og,
 		}
 	end
-	ei.enter_smooth(no, no == "\77\97\105\110\77\97\112" and "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114" or np, nq)
-	return (not false)
+	es.enter_smooth(ny, ny == "\77\97\105\110\77\97\112" and "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114" or nz, oa)
+	return (1 == 1)
 end
-local nx = {
+local oh = {
 	Home = {
 		"\104\111\117\115\105\110\103",
 	},
@@ -2265,7 +2322,7 @@ local nx = {
 		"\119\105\108\100\108\105\102\101\95\116\111\117\114",
 	},
 }
-dj = {
+du = {
 	["\67\114\97\99\107\101\100\32\69\103\103"] = "\99\114\97\99\107\101\100\95\101\103\103",
 	["\80\101\116\32\69\103\103"] = "\114\101\103\117\108\97\114\95\112\101\116\95\101\103\103",
 	["\82\111\121\97\108\32\69\103\103"] = "\114\111\121\97\108\95\101\103\103",
@@ -2273,116 +2330,111 @@ dj = {
 	["\69\110\100\97\110\103\101\114\101\100\32\69\103\103"] = "\101\110\100\97\110\103\101\114\101\100\95\50\48\50\54\95\101\110\100\97\110\103\101\114\101\100\95\101\103\103",
 	["\82\101\116\105\114\101\100\32\69\103\103"] = "\114\101\116\105\114\101\100\95\101\103\103",
 }
-local function ny(nz)
-	local oa = nx[nz]
-	if not oa then
-		if 5 ~= 5 then
-			local _dc27314 = 470
-			local _dc87994 = "dc801"
-			local _dc36642 = 187
-		end
+local function oi(oj)
+	local ok = oh[oj]
+	if not ok then
 		return (1 == 0)
 	end
-	local ob = oa[1] == "\104\111\117\115\105\110\103" and {
+	local ol = ok[1] == "\104\111\117\115\105\110\103" and {
 		house_owner = b,
 	} or nil
-	if oa[(438 - 436)] then
-		local oc = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
-		local od = oc and oc:FindFirstChild("\84\101\108\101\112\111\114\116\76\111\99\97\116\105\111\110\115")
-		local oe = od and od:FindFirstChild(oa[(672 - 670)])
-		if not oe then
-			if 10 < 1 then
-				local _dc83432 = 349
-			end
-			cc.diag.warn("\80\97\119\98\111\111\107\32\116\101\108\101\112\111\114\116\32\109\97\114\107\101\114\32\117\110\97\118\97\105\108\97\98\108\101\58\32" .. nz)
-			return (1 == 0)
+	if ok[bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)] then
+		if 5 ~= 5 then
+			local _dc55893 = 93
 		end
-		ob = {
-			spawn_cframe = oe.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0),
+		local om = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
+		local oo = om and om:FindFirstChild("\84\101\108\101\112\111\114\116\76\111\99\97\116\105\111\110\115")
+		local op = oo and oo:FindFirstChild(ok[(-323 + 325)])
+		if not op then
+			cc.diag.warn("\80\97\119\98\111\111\107\32\116\101\108\101\112\111\114\116\32\109\97\114\107\101\114\32\117\110\97\118\97\105\108\97\98\108\101\58\32" .. oj)
+			return (not not false)
+		end
+		ol = {
+			spawn_cframe = op.CFrame * CFrame.new(0, (-516 + 520), 0),
 		}
 	end
-	return nn(oa[1], "\77\97\105\110\68\111\111\114", ob, "\109\97\110\117\97\108\58" .. nz)
+	return nx(ok[1], "\77\97\105\110\68\111\111\114", ol, "\109\97\110\117\97\108\58" .. oj)
 end
-local of, og, oh, oi = nil, 1, nil, 0
-local oj, ok = nil, 1
-local ol, om, oo, op = nil, 1, nil, 0
-local function oq()
-	if 10 < 1 then
-		local _dc59505 = 532
-		local _dc91754 = "dc943"
+local oq, ot, ou, ov = nil, 1, nil, 0
+local ow, ox = nil, 1
+local oy, oz, pa, pb = nil, 1, nil, 0
+local function pc()
+	if 1 == 2 then
+		local _dc24907 = 836
+		local _dc40659 = "dc164"
 	end
-	local ot = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-	local ou = ot and ot.strollers and ot.strollers[1]
-	if ou then
-		if 1 == 2 then
-			local _dc79270 = "dc92"
-		end
+	local pd = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+	local pe = pd and pd.strollers and pd.strollers[1]
+	if pe then
 		pcall(function()
-			a.API["\84\111\111\108\65\80\73\47\85\110\101\113\117\105\112"]:InvokeServer(ou.unique)
+			a.API["\84\111\111\108\65\80\73\47\85\110\101\113\117\105\112"]:InvokeServer(pe.unique)
 		end)
 	end
-	local ov = b.Character
-	if ov and jt(ov, {
+	local pf = b.Character
+	if pf and kd(pf, {
 		PlayerRidingPet = (1 == 1),
 	}) then
-		if 10 < 1 then
-			local _dc50500 = "dc393"
-			local _dc41429 = 964
-		end
-		local ow = e.get_my_equipped_char_wrappers()[1]
-		if ow then
+		local pg = e.get_my_equipped_char_wrappers()[1]
+		if pg then
+			if 10 < 1 then
+				local _dc80366 = "dc394"
+				local _dc89522 = "dc243"
+				local _dc20946 = 84
+			end
 			pcall(function()
-				a.API["\65\100\111\112\116\65\80\73\47\82\105\100\101\80\101\116"]:InvokeServer(ow)
+				a.API["\65\100\111\112\116\65\80\73\47\82\105\100\101\80\101\116"]:InvokeServer(pg)
 			end)
 		end
 	end
 	cc.rideSetupAt = nil
-	ol = nil
-	om = 1
-	oo = nil
-	op = 0
+	oy = nil
+	oz = 1
+	pa = nil
+	pb = 0
 end
-fu(function()
-	pcall(oq)
+ge(function()
+	pcall(pc)
 end)
-local ox = Vector3.new(-((309.1294 * 5) / 5), -(903 - 787), -((1534.395 * 5) / 5))
-local oy
-local function oz()
-	if 1 == 2 then
-		local _dc56297 = "dc184"
-	end
-	if oy and oy.Parent then
+local ph = Vector3.new(-((309.1294 * 10) / 10), -bit32.bxor(bit32.bxor(116, 1515870810), 1515870810), -((1534.395 * 2) / 2))
+local pi
+local function pj()
+	if pi and pi.Parent then
+		if 10 < 1 then
+			local _dc91585 = 424
+			local _dc78835 = 940
+			local _dc77531 = 261
+		end
 		return
 	end
-	oy = Instance.new("\80\97\114\116")
-	oy.Name = "\80\97\119\98\111\111\107\87\97\108\107\80\108\97\116\102\111\114\109"
-	oy.Anchored = (not not true)
-	oy.CanCollide = (1 == 1)
-	oy.Size = Vector3.new((851 - 791), bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), bit32.bxor(bit32.bxor(60, 1515870810), 1515870810))
-	oy.CFrame = CFrame.new(ox - Vector3.new(0, (27 - 23), 0))
-	oy.Parent = workspace
+	pi = Instance.new("\80\97\114\116")
+	pi.Name = "\80\97\119\98\111\111\107\87\97\108\107\80\108\97\116\102\111\114\109"
+	pi.Anchored = (1 == 1)
+	pi.CanCollide = (1 == 1)
+	pi.Size = Vector3.new((160 - 100), bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), bit32.bxor(bit32.bxor(60, 1515870810), 1515870810))
+	pi.CFrame = CFrame.new(ph - Vector3.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0))
+	pi.Parent = workspace
 end
-fu(function()
-	if oy then
-		oy:Destroy()
+ge(function()
+	if pi then
+		pi:Destroy()
 	end
 end)
-local pa = {
-	Vector3.new((-433 + 448), 0, 0),
-	Vector3.new((859 - 848), 0, (285 - 274)),
-	Vector3.new(0, 0, (350 - 335)),
-	Vector3.new(-bit32.bxor(bit32.bxor(11, 1515870810), 1515870810), 0, bit32.bxor(bit32.bxor(11, 1515870810), 1515870810)),
-	Vector3.new(-(-691 + 706), 0, 0),
-	Vector3.new(-(-462 + 473), 0, -(-225 + 236)),
-	Vector3.new(0, 0, -(495 - 480)),
-	Vector3.new((644 - 633), 0, -(926 - 915)),
+local pk = {
+	Vector3.new((-161 + 176), 0, 0),
+	Vector3.new((-597 + 608), 0, bit32.bxor(bit32.bxor(11, 1515870810), 1515870810)),
+	Vector3.new(0, 0, (70 - 55)),
+	Vector3.new(-(106 - 95), 0, bit32.bxor(bit32.bxor(11, 1515870810), 1515870810)),
+	Vector3.new(-bit32.bxor(bit32.bxor(15, 1515870810), 1515870810), 0, 0),
+	Vector3.new(-(-527 + 538), 0, -bit32.bxor(bit32.bxor(11, 1515870810), 1515870810)),
+	Vector3.new(0, 0, -bit32.bxor(bit32.bxor(15, 1515870810), 1515870810)),
+	Vector3.new(bit32.bxor(bit32.bxor(11, 1515870810), 1515870810), 0, -bit32.bxor(bit32.bxor(11, 1515870810), 1515870810)),
 }
-local function pb(pc)
-	local pd = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
-	if not pd then
+local function pl(pm)
+	local pn = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
+	if not pn then
 		return
 	end
-	local pe = {
+	local po = {
 		camping = {
 			"\67\97\109\112\115\105\116\101",
 			"\67\97\109\112\115\105\116\101\79\114\105\103\105\110",
@@ -2400,552 +2452,541 @@ local function pb(pc)
 			"\105\99\101\95\115\107\97\116\105\110\103",
 		},
 	}
-	local pf = pe[pc]
-	if not pf then
-		return
-	end
-	for _, pg in ipairs(pf) do
-		pd = pd:FindFirstChild(pg)
-		if not pd then
-			if 5 ~= 5 then
-				local _dc55893 = 93
-			end
-			return
-		end
-	end
-	return pd
-end
-local function ph(pi)
-	local pj = os.clock()
-	if cc.iceBelowAt and pj - cc.iceBelowAt < ((0.15 * 2) / 2) and cc.iceBelowPos and (cc.iceBelowPos - pi).Magnitude < bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) then
-		if 10 < 1 then
-			local _dc80366 = "dc394"
-			local _dc89522 = "dc243"
-			local _dc20946 = 84
-		end
-		return cc.iceBelowResult
-	end
-	local pk = cc.iceRayParams
-	if not pk then
-		pk = RaycastParams.new()
-		pk.FilterType = Enum.RaycastFilterType.Exclude
-		cc.iceRayParams = pk
-	end
-	local pl = {
-		b.Character,
-	}
-	local pm = cc.vehicleClient
-	if not pm then
-		if 10 < 1 then
-			local _dc91585 = 424
-			local _dc78835 = 940
-			local _dc77531 = 261
-		end
-		local pn, po = pcall(c, "\86\101\104\105\99\108\101\67\108\105\101\110\116")
-		if pn and po then
-			if 1 == 2 then
-				local _dc24907 = 836
-				local _dc40659 = "dc164"
-			end
-			pm = po
-			cc.vehicleClient = po
-		end
-	end
-	if pm and type(pm.get_current_vehicle_wrapper) == "\102\117\110\99\116\105\111\110" then
-		local pp, pq = pcall(pm.get_current_vehicle_wrapper)
-		if pp and pq and pq.vehicle_model then
-			table.insert(pl, pq.vehicle_model)
-		end
-	end
-	pk.FilterDescendantsInstances = pl
-	local pr = workspace:Raycast(pi, Vector3.new(0, -(-311 + 325), 0), pk)
-	local ps = (not not false)
-	if pr then
+	local pp = po[pm]
+	if not pp then
 		if 10 < 1 then
 			local _dc35142 = 32
 			local _dc44753 = "dc479"
 			local _dc58695 = 17
 		end
-		ps = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101"):HasTag(pr.Instance, "\73\99\101\83\107\97\116\105\110\103\80\97\114\116")
+		return
 	end
-	cc.iceBelowAt = os.clock()
-	cc.iceBelowPos = pi
-	cc.iceBelowResult = ps
-	return ps
+	for _, pq in ipairs(pp) do
+		pn = pn:FindFirstChild(pq)
+		if not pn then
+			return
+		end
+	end
+	return pn
 end
-local function pt()
-	if 10 < 1 then
-		local _dc19545 = 859
-		local _dc60048 = 139
-		local _dc5390 = "dc778"
+local function pr(ps)
+	local pt = os.clock()
+	if cc.iceBelowAt and pt - cc.iceBelowAt < ((0.15 * 5) / 5) and cc.iceBelowPos and (cc.iceBelowPos - ps).Magnitude < (290 - 287) then
+		return cc.iceBelowResult
 	end
-	local pu = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101")
-	local pv = pb("\105\99\101\95\115\107\97\116\105\110\103")
-	local pw, px
-	local py = RaycastParams.new()
-	py.FilterType = Enum.RaycastFilterType.Exclude
-	py.FilterDescendantsInstances = {
+	local pu = cc.iceRayParams
+	if not pu then
+		pu = RaycastParams.new()
+		pu.FilterType = Enum.RaycastFilterType.Exclude
+		cc.iceRayParams = pu
+	end
+	local pv = {
 		b.Character,
 	}
-	for _, pz in ipairs(pu:GetTagged("\73\99\101\83\107\97\116\105\110\103\80\97\114\116")) do
-		if pz:IsA("\66\97\115\101\80\97\114\116") and pz.CanCollide and pz.Size.X >= (-500 + 520) and pz.Size.Z >= (731 - 711) then
+	local pw = cc.vehicleClient
+	if not pw then
+		local px, py = pcall(c, "\86\101\104\105\99\108\101\67\108\105\101\110\116")
+		if px and py then
 			if 10 < 1 then
 				local _dc35836 = 385
 				local _dc85617 = 606
 			end
-			for _, qa in ipairs({
-				-((0.4 * 10) / 10),
+			pw = py
+			cc.vehicleClient = py
+		end
+	end
+	if pw and type(pw.get_current_vehicle_wrapper) == "\102\117\110\99\116\105\111\110" then
+		local pz, qa = pcall(pw.get_current_vehicle_wrapper)
+		if pz and qa and qa.vehicle_model then
+			if 10 < 1 then
+				local _dc19545 = 859
+				local _dc60048 = 139
+				local _dc5390 = "dc778"
+			end
+			table.insert(pv, qa.vehicle_model)
+		end
+	end
+	pu.FilterDescendantsInstances = pv
+	local qb = workspace:Raycast(ps, Vector3.new(0, -(10 + 4), 0), pu)
+	local qc = (not not false)
+	if qb then
+		if 5 ~= 5 then
+			local _dc1026 = "dc428"
+			local _dc66707 = "dc606"
+			local _dc96128 = "dc935"
+		end
+		qc = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101"):HasTag(qb.Instance, "\73\99\101\83\107\97\116\105\110\103\80\97\114\116")
+	end
+	cc.iceBelowAt = os.clock()
+	cc.iceBelowPos = ps
+	cc.iceBelowResult = qc
+	return qc
+end
+local function qd()
+	if 1 == 2 then
+		local _dc87445 = "dc799"
+		local _dc88679 = "dc111"
+		local _dc78485 = "dc875"
+	end
+	local qe = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101")
+	local qf = pl("\105\99\101\95\115\107\97\116\105\110\103")
+	local qg, qh
+	local qi = RaycastParams.new()
+	qi.FilterType = Enum.RaycastFilterType.Exclude
+	qi.FilterDescendantsInstances = {
+		b.Character,
+	}
+	for _, qj in ipairs(qe:GetTagged("\73\99\101\83\107\97\116\105\110\103\80\97\114\116")) do
+		if 5 ~= 5 then
+			local _dc18012 = "dc864"
+			local _dc3980 = 587
+		end
+		if qj:IsA("\66\97\115\101\80\97\114\116") and qj.CanCollide and qj.Size.X >= (-530 + 550) and qj.Size.Z >= (38 - 18) then
+			if 10 < 1 then
+				local _dc55054 = "dc985"
+				local _dc88312 = 815
+				local _dc15649 = "dc570"
+			end
+			for _, qk in ipairs({
+				-((0.4 * 2) / 2),
 				-((0.2 * 4) / 4),
 				0,
 				((0.2 * 2) / 2),
-				((0.4 * 10) / 10),
+				((0.4 * 2) / 2),
 			}) do
-				for _, qb in ipairs({
-					-((0.4 * 10) / 10),
-					-((0.2 * 4) / 4),
+				for _, ql in ipairs({
+					-((0.4 * 5) / 5),
+					-((0.2 * 10) / 10),
 					0,
-					((0.2 * 4) / 4),
-					((0.4 * 5) / 5),
+					((0.2 * 5) / 5),
+					((0.4 * 10) / 10),
 				}) do
-					local qc = pz.CFrame:PointToWorldSpace(Vector3.new(pz.Size.X * qa, pz.Size.Y / (-626 + 628) + (-647 + 652), pz.Size.Z * qb))
-					local qd = workspace:Raycast(qc, Vector3.new(0, -(832 - 820), 0), py)
-					if qd and qd.Instance == pz then
-						local qe = pv and (qd.Position - pv.Position).Magnitude or 0
-						if not px or qe < px then
-							pw = qd.Position + Vector3.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0)
-							px = qe
+					if 1 == 2 then
+						local _dc2385 = 6
+						local _dc84434 = 605
+						local _dc21821 = "dc976"
+					end
+					local qm = qj.CFrame:PointToWorldSpace(Vector3.new(qj.Size.X * qk, qj.Size.Y / (-565 + 567) + (-671 + 676), qj.Size.Z * ql))
+					local qn = workspace:Raycast(qm, Vector3.new(0, -bit32.bxor(bit32.bxor(12, 1515870810), 1515870810), 0), qi)
+					if qn and qn.Instance == qj then
+						local qo = qf and (qn.Position - qf.Position).Magnitude or 0
+						if not qh or qo < qh then
+							if 5 ~= 5 then
+								local _dc19140 = 397
+								local _dc74510 = "dc86"
+							end
+							qg = qn.Position + Vector3.new(0, (386 - 382), 0)
+							qh = qo
 						end
 					end
 				end
 			end
 		end
 	end
-	return pw
+	return qg
 end
-local qf, qg, qh
-local function qi(qj)
-	return qj and qj.components and qj.components.preference
+local qp, qq, qr
+local function qs(qt)
+	return qt and qt.components and qt.components.preference
 end
-local function qk(ql)
-	if 10 < 1 then
-		local _dc66567 = 648
-		local _dc67998 = "dc208"
-		local _dc73335 = 474
-	end
-	if ql == "\97\116\95\119\111\114\107" then
-		if 5 ~= 5 then
-			local _dc1026 = "dc428"
-			local _dc66707 = "dc606"
-			local _dc96128 = "dc935"
-		end
+local function qu(qv)
+	if qv == "\97\116\95\119\111\114\107" then
 		a.API["\82\111\108\101\112\108\97\121\65\80\73\47\65\98\97\110\100\111\110\82\111\108\101\112\108\97\121\82\111\108\101"]:FireServer()
 		return
 	end
-	if ql == "\112\108\97\121" then
-		local qm = e.get_my_equipped_char_wrappers()[1]
-		local qn = qm and f.get_ailments_for_pet_item_serialized(qm.pet_unique).play
-		local qo = qn and qn.progress or 0
+	if qv == "\112\108\97\121" then
+		if 10 < 1 then
+			local _dc385 = 327
+			local _dc42831 = 778
+		end
+		local qw = e.get_my_equipped_char_wrappers()[1]
+		local qx = qw and f.get_ailments_for_pet_item_serialized(qw.pet_unique).play
+		local qy = qx and qx.progress or 0
 		if cc.playUse then
-			if 5 ~= 5 then
-				local _dc19140 = 397
-				local _dc74510 = "dc86"
-			end
-			local qp = os.clock() - cc.playUse
-			if qo <= (cc.playProgress or 0) or qp < (-535 + 538) then
+			local qz = os.clock() - cc.playUse
+			if qy <= (cc.playProgress or 0) or qz < (912 - 909) then
 				return
 			end
 			cc.playUse = nil
 		end
-		local qq = d.get("\105\110\118\101\110\116\111\114\121")
-		local qr = qi(qn)
-		local qs = qr and qr.item_category == "\116\111\121\115" and qr.item_kind
-		local qt
-		for _, qu in pairs(qq and qq.toys or {}) do
-			local qv = di.toys[qu.kind]
-			local qw = qv and qv.tool
-			if qw == "\83\113\117\101\97\107\121\84\111\121\84\111\111\108" or qw == "\84\104\114\111\119\84\111\121\84\111\111\108" or qw == "\70\108\121\105\110\103\68\105\115\99\84\111\111\108" or qw == "\67\104\101\119\84\111\121\84\111\111\108" then
-				if 1 == 2 then
-					local _dc2385 = 6
-					local _dc84434 = 605
-					local _dc21821 = "dc976"
-				end
-				if not qt or (qs and qu.kind == qs) then
-					qt = qu
+		local ra = d.get("\105\110\118\101\110\116\111\114\121")
+		local rb = qs(qx)
+		local rc = rb and rb.item_category == "\116\111\121\115" and rb.item_kind
+		local rd
+		for _, re in pairs(ra and ra.toys or {}) do
+			local rf = dt.toys[re.kind]
+			local rg = rf and rf.tool
+			if rg == "\83\113\117\101\97\107\121\84\111\121\84\111\111\108" or rg == "\84\104\114\111\119\84\111\121\84\111\111\108" or rg == "\70\108\121\105\110\103\68\105\115\99\84\111\111\108" or rg == "\67\104\101\119\84\111\121\84\111\111\108" then
+				if not rd or (rc and re.kind == rc) then
+					rd = re
 				end
 			end
 		end
-		if qt then
-			local qx = qt
-			local qy = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-			local qz = qy and qy.toys and qy.toys[1]
-			if not qz or qz.unique ~= qx.unique then
-				if 10 < 1 then
-					local _dc55054 = "dc985"
-					local _dc88312 = 815
-					local _dc15649 = "dc570"
-				end
-				a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(qx.unique, {})
+		if rd then
+			if 10 < 1 then
+				local _dc23964 = 75
 			end
-			local ra = cc.uiMgr
-			if not ra then
-				if 1 == 2 then
-					local _dc87445 = "dc799"
-					local _dc88679 = "dc111"
-					local _dc78485 = "dc875"
+			local rh = rd
+			local ri = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+			local rj = ri and ri.toys and ri.toys[1]
+			if not rj or rj.unique ~= rh.unique then
+				if 5 ~= 5 then
+					local _dc75864 = 886
+					local _dc85733 = "dc818"
 				end
-				local rb, rc = pcall(c, "\85\73\77\97\110\97\103\101\114")
-				if rb and rc then
-					if 5 ~= 5 then
-						local _dc18012 = "dc864"
-						local _dc3980 = 587
-					end
-					ra = rc
-					cc.uiMgr = rc
+				a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(rh.unique, {})
+			end
+			local rk = cc.uiMgr
+			if not rk then
+				local rl, rm = pcall(c, "\85\73\77\97\110\97\103\101\114")
+				if rl and rm then
+					rk = rm
+					cc.uiMgr = rm
 				end
 			end
-			local rd = ra and ra.apps and ra.apps.ToolApp and ra.apps.ToolApp.active_tools[qx.unique]
-			if rd and not rd.in_use then
+			local rn = rk and rk.apps and rk.apps.ToolApp and rk.apps.ToolApp.active_tools[rh.unique]
+			if rn and not rn.in_use then
 				cc.playUse = os.clock()
-				cc.playProgress = qo
-				cc.playToyUnique = qx.unique
+				cc.playProgress = qy
+				cc.playToyUnique = rh.unique
 				task.spawn(function()
-					rd:use()
+					rn:use()
 				end)
 			end
 			return
 		end
 		return
 	end
-	if ql == "\119\97\108\107" then
-		oz()
-		local re = d.get("\105\110\118\101\110\116\111\114\121")
-		for _, rf in pairs(re and re.toys or {}) do
-			local rg = di.toys[rf.kind]
-			if rg and rg.tool == "\80\101\116\76\101\97\115\104" then
-				local rh = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-				local ri = rh and rh.toys and rh.toys[1]
-				if not ri or ri.unique ~= rf.unique then
-					a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(rf.unique, {})
+	if qv == "\119\97\108\107" then
+		if 10 < 1 then
+			local _dc34762 = "dc589"
+		end
+		pj()
+		local ro = d.get("\105\110\118\101\110\116\111\114\121")
+		for _, rp in pairs(ro and ro.toys or {}) do
+			local rq = dt.toys[rp.kind]
+			if rq and rq.tool == "\80\101\116\76\101\97\115\104" then
+				local rr = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+				local rs = rr and rr.toys and rr.toys[1]
+				if not rs or rs.unique ~= rp.unique then
+					a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(rp.unique, {})
 				end
-				local rj = e.get_my_equipped_char_wrappers()[1]
-				if rj then
-					a.API["\80\101\116\65\80\73\47\69\113\117\105\112\80\101\116\76\101\97\115\104"]:InvokeServer(rf.unique, rj.char)
+				local rt = e.get_my_equipped_char_wrappers()[1]
+				if rt then
+					a.API["\80\101\116\65\80\73\47\69\113\117\105\112\80\101\116\76\101\97\115\104"]:InvokeServer(rp.unique, rt.char)
 				end
 				break
 			end
 		end
-		local rk = b.Character
-		local rl = rk and rk:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		local rm = rk and rk:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-		if rl and rm then
-			local rn = ei.get_current_location()
-			if not rn or rn.destination_id ~= "\77\97\105\110\77\97\112" or (rl.Position - ox).Magnitude > bit32.bxor(bit32.bxor(25, 1515870810), 1515870810) then
-				if 5 ~= 5 then
-					local _dc75864 = 886
-					local _dc85733 = "dc818"
-				end
-				nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-					spawn_cframe = CFrame.new(ox),
+		local ru = b.Character
+		local rv = ru and ru:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		local rw = ru and ru:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+		if rv and rw then
+			local rx = es.get_current_location()
+			if not rx or rx.destination_id ~= "\77\97\105\110\77\97\112" or (rv.Position - ph).Magnitude > (507 - 482) then
+				nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+					spawn_cframe = CFrame.new(ph),
 				}, "\119\97\108\107\45\115\105\116\101")
-				of = nil
+				oq = nil
 				return
 			end
-			if not of then
-				of = ox
-				og = 1
-				oh = rl.Position
-				oi = os.clock()
+			if not oq then
+				oq = ph
+				ot = 1
+				ou = rv.Position
+				ov = os.clock()
 			end
 		end
 		return
 	end
-	if ql == "\105\99\101\95\115\107\97\116\105\110\103" then
-		if 10 < 1 then
-			local _dc34762 = "dc589"
-		end
-		local ro = ei.get_current_location()
-		local rp = b.Character
-		local rq = rp and rp:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		if not ro or ro.destination_id ~= "\77\97\105\110\77\97\112" or not rq or not ph(rq.Position) then
-			oj = nil
-			local rr = pt()
-			if not rr then
+	if qv == "\105\99\101\95\115\107\97\116\105\110\103" then
+		local ry = es.get_current_location()
+		local rz = b.Character
+		local sa = rz and rz:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		if not ry or ry.destination_id ~= "\77\97\105\110\77\97\112" or not sa or not pr(sa.Position) then
+			ow = nil
+			local sb = qd()
+			if not sb then
 				if 10 < 1 then
-					local _dc23964 = 75
+					local _dc98008 = "dc938"
+					local _dc20870 = 564
+					local _dc62283 = 942
 				end
-				local rs = pb("\105\99\101\95\115\107\97\116\105\110\103")
-				rr = rs and rs.Position + Vector3.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0)
+				local sc = pl("\105\99\101\95\115\107\97\116\105\110\103")
+				sb = sc and sc.Position + Vector3.new(0, (-202 + 206), 0)
 			end
-			if rr then
-				if 10 < 1 then
-					local _dc385 = 327
-					local _dc42831 = 778
-				end
-				nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-					spawn_cframe = CFrame.new(rr),
+			if sb then
+				nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+					spawn_cframe = CFrame.new(sb),
 				}, "\105\99\101\45\115\107\97\116\105\110\103\45\115\117\114\102\97\99\101")
 			end
 			return
 		end
-		if not oj then
-			oj = rq.Position
-			ok = 1
+		if not ow then
+			ow = sa.Position
+			ox = 1
 		end
-		local rt = cc.iceSkatingClient
-		if not rt then
-			local ru, rv = pcall(c, "\73\99\101\83\107\97\116\105\110\103\67\108\105\101\110\116")
-			if ru and rv then
-				rt = rv
-				cc.iceSkatingClient = rv
+		local sd = cc.iceSkatingClient
+		if not sd then
+			local se, sf = pcall(c, "\73\99\101\83\107\97\116\105\110\103\67\108\105\101\110\116")
+			if se and sf then
+				if 1 == 2 then
+					local _dc41907 = "dc733"
+					local _dc22838 = "dc60"
+				end
+				sd = sf
+				cc.iceSkatingClient = sf
 			end
 		end
-		if not (rt and type(rt.is_skating) == "\102\117\110\99\116\105\111\110" and rt.is_skating()) and os.clock() - (cc.iceSkatesEquip or -math.huge) > bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) then
+		if not (sd and type(sd.is_skating) == "\102\117\110\99\116\105\111\110" and sd.is_skating()) and os.clock() - (cc.iceSkatesEquip or -math.huge) > bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) then
 			cc.iceSkatesEquip = os.clock()
-			for _, rw in pairs((d.get("\105\110\118\101\110\116\111\114\121") or {}).transport or {}) do
-				if rw.kind == "\105\99\101\95\115\107\97\116\101\115" then
-					a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(rw.unique, {})
+			for _, sg in pairs((d.get("\105\110\118\101\110\116\111\114\121") or {}).transport or {}) do
+				if sg.kind == "\105\99\101\95\115\107\97\116\101\115" then
+					if 5 ~= 5 then
+						local _dc15846 = 290
+					end
+					a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(sg.unique, {})
 					break
 				end
 			end
 		end
 		return
 	end
-	if ql == "\114\105\100\101" then
-		oz()
-		local rx = b.Character
-		local ry = rx and rx:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		local rz = rx and rx:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-		if not (rx and ry and rz) then
-			if 10 < 1 then
-				local _dc98008 = "dc938"
-				local _dc20870 = 564
-				local _dc62283 = 942
-			end
+	if qv == "\114\105\100\101" then
+		pj()
+		local sh = b.Character
+		local si = sh and sh:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		local sj = sh and sh:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+		if not (sh and si and sj) then
 			return
 		end
-		local sa = ei.get_current_location()
-		if not sa or sa.destination_id ~= "\77\97\105\110\77\97\112" or (ry.Position - ox).Magnitude > bit32.bxor(bit32.bxor(25, 1515870810), 1515870810) or ry.Position.Y < ox.Y - (-635 + 650) then
-			oq()
-			nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-				spawn_cframe = CFrame.new(ox),
+		local sk = es.get_current_location()
+		if not sk or sk.destination_id ~= "\77\97\105\110\77\97\112" or (si.Position - ph).Magnitude > bit32.bxor(bit32.bxor(25, 1515870810), 1515870810) or si.Position.Y < ph.Y - bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) then
+			pc()
+			nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+				spawn_cframe = CFrame.new(ph),
 			}, "\114\105\100\101\45\115\105\116\101")
 			return
 		end
-		if not ol then
-			ol = ox
-			om = 1
-			oo = ry.Position
-			op = os.clock()
+		if not oy then
+			oy = ph
+			oz = 1
+			pa = si.Position
+			pb = os.clock()
 		end
-		local sb = e.get_my_equipped_char_wrappers()[1]
-		local sc = sb and sb.char
-		local sd = rx
-		if not (sb and sc and sd) then
+		local sl = e.get_my_equipped_char_wrappers()[1]
+		local sm = sl and sl.char
+		local sn = sh
+		if not (sl and sm and sn) then
 			return
 		end
-		if jt(sd, jr) and jt(sc, js) then
-			if 1 == 2 then
-				local _dc41907 = "dc733"
-				local _dc22838 = "dc60"
-			end
+		if kd(sn, kb) and kd(sm, kc) then
 			return
 		end
-		local se = os.clock()
-		if se - (cc.rideSetupAt or -math.huge) < ((1.5 * 5) / 5) then
-			return
-		end
-		cc.rideSetupAt = se
-		local sf = qf()[sb.pet_unique]
-		local sg = sf and sf.properties
-		if sg and sg.rideable then
-			local sh, si = pcall(function()
-				a.API["\65\100\111\112\116\65\80\73\47\82\105\100\101\80\101\116"]:InvokeServer(sb)
-			end)
-			if sh then
-				if 5 ~= 5 then
-					local _dc15846 = 290
-				end
-				cc.rideBlockedAt = nil
-				return
-			end
-			db("\114\105\100\101\58\109\111\117\110\116", "\80\97\119\98\111\111\107\32\109\111\117\110\116\32\102\97\105\108\101\100\58\32" .. tostring(si), (1 + 4))
-		end
-		local sj = d.get("\105\110\118\101\110\116\111\114\121") or {}
-		local sk = nil
-		for _, sl in pairs(sj.strollers or {}) do
-			sk = sl
-			break
-		end
-		if sk then
-			local sm = cc.useItemHelper
-			if not sm then
-				local sn, so = pcall(require, a.new.modules.Ailments.Helpers.UseItemHelper)
-				if sn and so then
-					sm = so
-					cc.useItemHelper = so
-				end
-			end
-			if sm then
-				local sp, sq = pcall(sm.use_item, sb, sk)
-				if sp then
-					cc.rideBlockedAt = nil
-					return
-				end
-				db("\114\105\100\101\58\115\116\114\111\108\108\101\114", "\80\97\119\98\111\111\107\32\115\116\114\111\108\108\101\114\32\102\97\105\108\101\100\58\32" .. tostring(sq), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
-				return
-			end
-		end
-		cc.rideBlockedAt = se
-		db("\114\105\100\101\58\110\111\109\101\116\104\111\100", "\80\97\119\98\111\111\107\32\114\105\100\101\58\32\110\111\32\114\105\100\101\97\98\108\101\32\112\101\116\32\111\114\32\115\116\114\111\108\108\101\114", (-540 + 550))
-		return
-	end
-	if ql == "\115\105\99\107" then
-		local sr = e.get_my_equipped_char_wrappers()[1]
-		local ss = sr and sr.char
-		local st = ss and ss:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		local su = dh and sr and sr.pet_unique and f.get_ailments_for_pet_item_serialized(sr.pet_unique).sick
-		local sv = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and f.get_ailments_for_pet_item_serialized(tostring(b.UserId)).sick
-		local sw = sv and (1 == 1) or (1 == 0)
-		local sx = (not sw) and su and sr and st and (not false) or (not true)
-		if not sw and not sx then
+		local so = os.clock()
+		if so - (cc.rideSetupAt or -math.huge) < ((1.5 * 2) / 2) then
 			if 5 ~= 5 then
 				local _dc73893 = "dc585"
 			end
 			return
 		end
-		local sy = d.get("\105\110\118\101\110\116\111\114\121")
-		local sz, ta = nil, 0
-		for _, tb in pairs(sy and sy.food or {}) do
+		cc.rideSetupAt = so
+		local sp = qp()[sl.pet_unique]
+		local sq = sp and sp.properties
+		if sq and sq.rideable then
+			if 5 ~= 5 then
+				local _dc48950 = "dc175"
+				local _dc61864 = 229
+			end
+			local sr, ss = pcall(function()
+				a.API["\65\100\111\112\116\65\80\73\47\82\105\100\101\80\101\116"]:InvokeServer(sl)
+			end)
+			if sr then
+				cc.rideBlockedAt = nil
+				return
+			end
+			dd("\114\105\100\101\58\109\111\117\110\116", "\80\97\119\98\111\111\107\32\109\111\117\110\116\32\102\97\105\108\101\100\58\32" .. tostring(ss), (284 - 279))
+		end
+		local st = d.get("\105\110\118\101\110\116\111\114\121") or {}
+		local su = nil
+		for _, sv in pairs(st.strollers or {}) do
 			if 5 ~= 5 then
 				local _dc97740 = "dc527"
 			end
-			if tb.kind == "\104\101\97\108\105\110\103\95\97\112\112\108\101" then
-				if 5 ~= 5 then
-					local _dc48950 = "dc175"
-					local _dc61864 = 229
-				end
-				ta += 1
-				if not sz then
-					sz = tb
-				end
-			end
+			su = sv
+			break
 		end
-		local tc = sw and sv or su
-		local td = sw and "\98\97\98\121" or "\112\101\116"
-		local te = td .. ":" .. tostring(tc and tc.cycle_number or 0)
-		local tf = os.clock()
-		if ta < (-881 + 931) and cc.sickStockKey ~= te then
-			if cc.sickStockAt and tf - cc.sickStockAt > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) and ta < 1 then
-				cc.sickStockKey = nil
-			end
-			if cc.sickStockKey ~= te and tf - (cc.sickBuyAt or -math.huge) > (-87 + 90) then
-				cc.sickBuyAt = tf
-				local tg = math.clamp(bit32.bxor(bit32.bxor(50, 1515870810), 1515870810) - ta, 1, bit32.bxor(bit32.bxor(50, 1515870810), 1515870810))
-				local th, ti = pcall(function()
-					return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", "\104\101\97\108\105\110\103\95\97\112\112\108\101", {
-						buy_count = tg,
-					})
-				end)
-				if th and (ti == "\115\117\99\99\101\115\115" or ti == (not not true)) then
-					cc.sickStockKey = te
-					cc.sickStockAt = os.clock()
-					return
-				end
-				db("\115\105\99\107\58\98\117\121", "\80\97\119\98\111\111\107\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\112\117\114\99\104\97\115\101\32\102\97\105\108\101\100\58\32" .. tostring(ti), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
-			end
-		end
-		if not sz then
+		if su then
 			if 5 ~= 5 then
 				local _dc19330 = "dc445"
 				local _dc2658 = 882
 			end
+			local sw = cc.useItemHelper
+			if not sw then
+				local sx, sy = pcall(require, a.new.modules.Ailments.Helpers.UseItemHelper)
+				if sx and sy then
+					sw = sy
+					cc.useItemHelper = sy
+				end
+			end
+			if sw then
+				local sz, ta = pcall(sw.use_item, sl, su)
+				if sz then
+					cc.rideBlockedAt = nil
+					return
+				end
+				dd("\114\105\100\101\58\115\116\114\111\108\108\101\114", "\80\97\119\98\111\111\107\32\115\116\114\111\108\108\101\114\32\102\97\105\108\101\100\58\32" .. tostring(ta), (-830 + 835))
+				return
+			end
+		end
+		cc.rideBlockedAt = so
+		dd("\114\105\100\101\58\110\111\109\101\116\104\111\100", "\80\97\119\98\111\111\107\32\114\105\100\101\58\32\110\111\32\114\105\100\101\97\98\108\101\32\112\101\116\32\111\114\32\115\116\114\111\108\108\101\114", (878 - 868))
+		return
+	end
+	if qv == "\115\105\99\107" then
+		local tb = e.get_my_equipped_char_wrappers()[1]
+		local tc = tb and tb.char
+		local td = tc and tc:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		local te = ds and tb and tb.pet_unique and f.get_ailments_for_pet_item_serialized(tb.pet_unique).sick
+		local tf = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and f.get_ailments_for_pet_item_serialized(tostring(b.UserId)).sick
+		local tg = tf and (1 == 1) or (1 == 0)
+		local th = (not tg) and te and tb and td and (1 == 1) or (not not false)
+		if not tg and not th then
 			return
 		end
-		if tf - (cc.sickFeedAt or -math.huge) < ((2.5 * 5) / 5) then
-			return
-		end
-		cc.sickFeedAt = tf
-		if sw then
-			task.spawn(function()
-				local tj, tk = pcall(function()
-					local tl = a.API["\84\111\111\108\65\80\73\47\83\101\114\118\101\114\85\115\101\84\111\111\108"]
-					local tm = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-					local tn = tm and tm.food and tm.food[1]
-					if not tn or tn.unique ~= sz.unique then
-						a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(sz.unique, {})
-					end
-					tl:InvokeServer(sz.unique, "\83\84\65\82\84")
-					task.wait(((1.5 * 10) / 10))
-					tl:InvokeServer(sz.unique, "\69\78\68")
-				end)
+		local ti = d.get("\105\110\118\101\110\116\111\114\121")
+		local tj, tk = nil, 0
+		for _, tl in pairs(ti and ti.food or {}) do
+			if 1 == 2 then
+				local _dc40242 = 613
+				local _dc3096 = 225
+			end
+			if tl.kind == "\104\101\97\108\105\110\103\95\97\112\112\108\101" then
+				tk += 1
 				if not tj then
-					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\102\97\105\108\101\100\58\32" .. tostring(tk))
+					tj = tl
+				end
+			end
+		end
+		local tm = tg and tf or te
+		local tn = tg and "\98\97\98\121" or "\112\101\116"
+		local to = tn .. ":" .. tostring(tm and tm.cycle_number or 0)
+		local tp = os.clock()
+		if tk < bit32.bxor(bit32.bxor(50, 1515870810), 1515870810) and cc.sickStockKey ~= to then
+			if cc.sickStockAt and tp - cc.sickStockAt > (-638 + 646) and tk < 1 then
+				cc.sickStockKey = nil
+			end
+			if cc.sickStockKey ~= to and tp - (cc.sickBuyAt or -math.huge) > bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) then
+				if 1 == 2 then
+					local _dc52002 = "dc790"
+					local _dc54725 = 886
+					local _dc77467 = "dc733"
+				end
+				cc.sickBuyAt = tp
+				local tq = math.clamp(bit32.bxor(bit32.bxor(50, 1515870810), 1515870810) - tk, 1, bit32.bxor(bit32.bxor(50, 1515870810), 1515870810))
+				local tr, ts = pcall(function()
+					return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", "\104\101\97\108\105\110\103\95\97\112\112\108\101", {
+						buy_count = tq,
+					})
+				end)
+				if tr and (ts == "\115\117\99\99\101\115\115" or ts == (not false)) then
+					if 5 ~= 5 then
+						local _dc95083 = "dc433"
+						local _dc74660 = "dc476"
+						local _dc59302 = "dc854"
+					end
+					cc.sickStockKey = to
+					cc.sickStockAt = os.clock()
+					return
+				end
+				dd("\115\105\99\107\58\98\117\121", "\80\97\119\98\111\111\107\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\112\117\114\99\104\97\115\101\32\102\97\105\108\101\100\58\32" .. tostring(ts), (-407 + 415))
+			end
+		end
+		if not tj then
+			return
+		end
+		if tp - (cc.sickFeedAt or -math.huge) < ((2.5 * 2) / 2) then
+			return
+		end
+		cc.sickFeedAt = tp
+		if tg then
+			task.spawn(function()
+				local tt, tu = pcall(function()
+					local tv = a.API["\84\111\111\108\65\80\73\47\83\101\114\118\101\114\85\115\101\84\111\111\108"]
+					local tw = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+					local tx = tw and tw.food and tw.food[1]
+					if not tx or tx.unique ~= tj.unique then
+						a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(tj.unique, {})
+					end
+					tv:InvokeServer(tj.unique, "\83\84\65\82\84")
+					task.wait(((1.5 * 4) / 4))
+					tv:InvokeServer(tj.unique, "\69\78\68")
+				end)
+				if not tt then
+					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\102\97\105\108\101\100\58\32" .. tostring(tu))
 				end
 			end)
 		else
-			task.spawn(function()
-				local to, tp = pcall(function()
-					jc.feed_pet(sr, {
-						item = sz,
-						spawn_cframe = st.CFrame * CFrame.new(0, 1, -(-565 + 567)),
-					})
-				end)
-				if not to then
-					cc.diag.warn("\80\97\119\98\111\111\107\32\112\101\116\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\102\97\105\108\101\100\58\32" .. tostring(tp))
-				end
-			end)
-		end
-		return
-	end
-	local tq = nl[ql]
-	local tr = ei.get_current_location()
-	if not tr or tr.destination_id ~= tq then
-		if 1 == 2 then
-			local _dc40242 = 613
-			local _dc3096 = 225
-		end
-		nn(tq, "\77\97\105\110\68\111\111\114")
-		return
-	end
-	if ei.entering then
-		return
-	end
-	local ts = pb(ql)
-	if not ts and ql == "\115\105\99\107" then
-		if 5 ~= 5 then
-			local _dc95083 = "dc433"
-			local _dc74660 = "dc476"
-			local _dc59302 = "dc854"
-		end
-		ts = tr.interior and tr.interior:FindFirstChild("\83\105\99\107\65\105\108\109\101\110\116\84\97\114\103\101\116", (1 == 1))
-	end
-	if ts and b.Character then
-		local tt = b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		if tt and (tt.Position - ts.Position).Magnitude > bit32.bxor(bit32.bxor(10, 1515870810), 1515870810) then
-			if 1 == 2 then
-				local _dc52002 = "dc790"
-				local _dc54725 = 886
-				local _dc77467 = "dc733"
-			end
-			nn(tq, "\77\97\105\110\68\111\111\114", {
-				spawn_cframe = ts.CFrame * CFrame.new(0, (-770 + 774), 0),
-			}, tq .. ":" .. ql)
-		end
-	end
-	if ql == "\115\110\111\119\109\97\110" or ql == "\108\101\97\102\95\112\105\108\101" or ql == "\114\97\105\110\95\112\117\100\100\108\101" then
-		for _, tu in pairs(nj:get_interactions()) do
 			if 10 < 1 then
 				local _dc89621 = "dc457"
 				local _dc61934 = 359
 				local _dc3283 = 645
 			end
-			if tu.tag == ql and tu.part then
+			task.spawn(function()
+				local ty, tz = pcall(function()
+					jm.feed_pet(tb, {
+						item = tj,
+						spawn_cframe = td.CFrame * CFrame.new(0, 1, -bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)),
+					})
+				end)
+				if not ty then
+					cc.diag.warn("\80\97\119\98\111\111\107\32\112\101\116\32\104\101\97\108\105\110\103\32\97\112\112\108\101\32\102\97\105\108\101\100\58\32" .. tostring(tz))
+				end
+			end)
+		end
+		return
+	end
+	local ua = nv[qv]
+	local ub = es.get_current_location()
+	if not ub or ub.destination_id ~= ua then
+		if 10 < 1 then
+			local _dc66567 = 648
+			local _dc67998 = "dc208"
+			local _dc73335 = 474
+		end
+		nx(ua, "\77\97\105\110\68\111\111\114")
+		return
+	end
+	if es.entering then
+		return
+	end
+	local uc = pl(qv)
+	if not uc and qv == "\115\105\99\107" then
+		uc = ub.interior and ub.interior:FindFirstChild("\83\105\99\107\65\105\108\109\101\110\116\84\97\114\103\101\116", (1 == 1))
+	end
+	if uc and b.Character then
+		local ud = b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		if ud and (ud.Position - uc.Position).Magnitude > bit32.bxor(bit32.bxor(10, 1515870810), 1515870810) then
+			nx(ua, "\77\97\105\110\68\111\111\114", {
+				spawn_cframe = uc.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0),
+			}, ua .. ":" .. qv)
+		end
+	end
+	if qv == "\115\110\111\119\109\97\110" or qv == "\108\101\97\102\95\112\105\108\101" or qv == "\114\97\105\110\95\112\117\100\100\108\101" then
+		for _, ue in pairs(nt:get_interactions()) do
+			if 1 == 2 then
+				local _dc1602 = "dc907"
+			end
+			if ue.tag == qv and ue.part then
+				if 1 == 2 then
+					local _dc92340 = 128
+				end
 				if b.Character then
-					local tv = b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-					if tv and (tv.Position - tu.part.Position).Magnitude > (-691 + 701) then
-						nn(tq, "\77\97\105\110\68\111\111\114", {
-							spawn_cframe = tu.part.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0),
-						}, tq .. ":" .. ql)
+					local uf = b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+					if uf and (uf.Position - ue.part.Position).Magnitude > bit32.bxor(bit32.bxor(10, 1515870810), 1515870810) then
+						nx(ua, "\77\97\105\110\68\111\111\114", {
+							spawn_cframe = ue.part.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0),
+						}, ua .. ":" .. qv)
 					end
 				end
 				break
@@ -2953,7 +2994,7 @@ local function qk(ql)
 		end
 	end
 end
-local tw = {
+local ug = {
 	kind = nil,
 	startedAt = 0,
 	progressAt = 0,
@@ -2963,60 +3004,66 @@ local tw = {
 	careTrack = {},
 	timeouts = {
 		play = bit32.bxor(bit32.bxor(18, 1515870810), 1515870810),
-		walk = (537 - 482),
-		at_work = (-186 + 206),
+		walk = (-104 + 159),
+		at_work = bit32.bxor(bit32.bxor(20, 1515870810), 1515870810),
 		school = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		salon = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		pizza_party = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		cat_cafe = (11 + 39),
-		sick = (-671 + 716),
-		ride = bit32.bxor(bit32.bxor(55, 1515870810), 1515870810),
-		camping = (405 - 350),
+		salon = (731 - 681),
+		pizza_party = (-594 + 644),
+		cat_cafe = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
+		sick = (139 - 94),
+		ride = (210 - 155),
+		camping = bit32.bxor(bit32.bxor(55, 1515870810), 1515870810),
 		bored = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		beach_party = (-237 + 287),
-		ice_skating = bit32.bxor(bit32.bxor(55, 1515870810), 1515870810),
-		swim = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		snowman = (-596 + 646),
-		leaf_pile = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
-		rain_puddle = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
+		beach_party = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
+		ice_skating = (951 - 896),
+		swim = (-160 + 210),
+		snowman = (-658 + 708),
+		leaf_pile = (-401 + 451),
+		rain_puddle = (-787 + 837),
 		party_zone = bit32.bxor(bit32.bxor(50, 1515870810), 1515870810),
 	},
 	lastResult = "\73\100\108\101",
 	lastDetail = "",
 }
-function tw.syncStatus(tx, ty)
-	dk.actionStatus = tx and dl(tx) or "\65\99\116\105\111\110"
-	dk.actionDetail = ty or ""
-	local tz = 0
-	for _, ua in pairs(tw.retries) do
-		if ua > tz then
-			tz = ua
+function ug.syncStatus(uh, ui)
+	dv.actionStatus = uh and dw(uh) or "\65\99\116\105\111\110"
+	dv.actionDetail = ui or ""
+	local uj = 0
+	for _, uk in pairs(ug.retries) do
+		if uk > uj then
+			uj = uk
 		end
 	end
-	dk.actionRetries = tz
+	dv.actionRetries = uj
 end
-function tw.resetRuntime(ub)
-	if ub == "\114\105\100\101" then
-		pcall(oq)
+function ug.resetRuntime(ul)
+	if 10 < 1 then
+		local _dc20541 = "dc450"
+		local _dc15646 = 707
 	end
-	if ub == "\119\97\108\107" then
-		of = nil
-		oh = nil
-		oi = os.clock()
+	if ul == "\114\105\100\101" then
+		if 10 < 1 then
+			local _dc8037 = "dc839"
+			local _dc22878 = 835
+		end
+		pcall(pc)
 	end
-	if ub == "\114\105\100\101" then
+	if ul == "\119\97\108\107" then
+		if 10 < 1 then
+			local _dc46804 = "dc81"
+			local _dc85324 = 820
+		end
+		oq = nil
+		ou = nil
+		ov = os.clock()
+	end
+	if ul == "\114\105\100\101" then
 		cc.rideSetupAt = nil
 	end
-	if ub == "\105\99\101\95\115\107\97\116\105\110\103" then
-		if 1 == 2 then
-			local _dc92340 = 128
-		end
-		oj = nil
+	if ul == "\105\99\101\95\115\107\97\116\105\110\103" then
+		ow = nil
 	end
-	if ub == "\115\105\99\107" then
-		if 1 == 2 then
-			local _dc1602 = "dc907"
-		end
+	if ul == "\115\105\99\107" then
 		cc.sickPart = nil
 		cc.sickAt = 0
 		cc.sickFeedAt = nil
@@ -3024,834 +3071,835 @@ function tw.resetRuntime(ub)
 		cc.sickStockKey = nil
 		cc.sickStockAt = nil
 	end
-	if ub == "\112\108\97\121" then
+	if ul == "\112\108\97\121" then
 		cc.playUse = nil
 		cc.playToyUnique = nil
 	end
-	table.clear(nm)
+	table.clear(nw)
 end
-function tw.success(uc)
-	if not uc then
+function ug.success(um)
+	if 1 == 2 then
+		local _dc6956 = 358
+	end
+	if not um then
 		return
 	end
-	tw.retries[uc] = 0
-	tw.lastSuccess = {
-		kind = uc,
+	ug.retries[um] = 0
+	ug.lastSuccess = {
+		kind = um,
 		at = os.clock(),
 	}
-	cc.diag.push("\97\99\116\105\111\110\95\111\107", dl(uc) .. "\32\99\111\109\112\108\101\116\101\100", {
-		kind = uc,
+	cc.diag.push("\97\99\116\105\111\110\95\111\107", dw(um) .. "\32\99\111\109\112\108\101\116\101\100", {
+		kind = um,
 	})
-	tw.lastResult = "\86\101\114\105\102\105\101\100"
-	tw.lastDetail = dl(uc) .. "\32\99\111\109\112\108\101\116\101\100"
-	tw.kind = nil
-	tw.signature = nil
-	dk.actionRetries = 0
-	dk.actionStatus = dl(uc)
-	dk.actionDetail = "\86\101\114\105\102\105\101\100\32\99\111\109\112\108\101\116\101"
+	ug.lastResult = "\86\101\114\105\102\105\101\100"
+	ug.lastDetail = dw(um) .. "\32\99\111\109\112\108\101\116\101\100"
+	ug.kind = nil
+	ug.signature = nil
+	dv.actionRetries = 0
+	dv.actionStatus = dw(um)
+	dv.actionDetail = "\86\101\114\105\102\105\101\100\32\99\111\109\112\108\101\116\101"
 	cc.actionProgressAt = os.clock()
 end
-function tw.abort(ud, ue)
-	if not ud then
+function ug.abort(un, uo)
+	if not un then
 		return
 	end
-	if tw.kind == ud then
-		if 10 < 1 then
-			local _dc8037 = "dc839"
-			local _dc22878 = 835
-		end
-		tw.kind = nil
-		tw.signature = nil
+	if ug.kind == un then
+		ug.kind = nil
+		ug.signature = nil
 	end
-	if ue then
-		if 10 < 1 then
-			local _dc46804 = "dc81"
-			local _dc85324 = 820
-		end
-		tw.lastResult = "\82\101\115\101\116"
-		tw.lastDetail = ue
-		tw.syncStatus(ud, ue)
+	if uo then
+		ug.lastResult = "\82\101\115\101\116"
+		ug.lastDetail = uo
+		ug.syncStatus(un, uo)
 	end
 end
-function tw.suppressed(uf)
-	if not ex.verify:Get() then
-		return (not true)
+function ug.suppressed(up)
+	if 5 ~= 5 then
+		local _dc22076 = "dc490"
+		local _dc76655 = 371
 	end
-	local ug = tw.cooldownUntil[uf]
-	return ug ~= nil and os.clock() < ug
+	if not fh.verify:Get() then
+		return (1 == 0)
+	end
+	local uq = ug.cooldownUntil[up]
+	return uq ~= nil and os.clock() < uq
 end
-function tw.tick(uh, ui, uj)
-	if not ex.verify:Get() then
-		tw.lastResult = "\79\102\102"
-		tw.lastDetail = "\86\101\114\105\102\105\99\97\116\105\111\110\32\100\105\115\97\98\108\101\100"
+function ug.tick(ur, us, ut)
+	if 10 < 1 then
+		local _dc88071 = "dc974"
+	end
+	if not fh.verify:Get() then
+		ug.lastResult = "\79\102\102"
+		ug.lastDetail = "\86\101\114\105\102\105\99\97\116\105\111\110\32\100\105\115\97\98\108\101\100"
+		return (1 == 1)
+	end
+	local uu = os.clock()
+	local uv = (ds and us and us[ur]) or (ca and ut and ut[ur])
+	if not uv then
+		return (not not true)
+	end
+	local uw = eg(uv)
+	if ug.kind ~= ur then
+		ug.kind = ur
+		ug.startedAt = uu
+		ug.progressAt = uu
+		ug.signature = uw
+		ug.lastResult = "\82\117\110\110\105\110\103"
+		ug.syncStatus(ur, "\82\117\110\110\105\110\103\32" .. dw(ur))
+	elseif uw ~= ug.signature then
+		ug.signature = uw
+		ug.progressAt = uu
+		ug.startedAt = uu
+		ug.lastResult = "\80\114\111\103\114\101\115\115"
+		cc.actionProgressAt = uu
+		ug.syncStatus(ur, "\80\114\111\103\114\101\115\115\32\111\110\32" .. dw(ur))
+	end
+	local ux = ug.timeouts[ur] or bit32.bxor(bit32.bxor(45, 1515870810), 1515870810)
+	local uy = uu - ug.progressAt
+	local uz = uu - ug.startedAt
+	if uy <= ux and uz <= ux * ((1.8 * 4) / 4) then
 		return (not false)
 	end
-	local uk = os.clock()
-	local ul = (dh and ui and ui[uh]) or (ca and uj and uj[uh])
-	if not ul then
-		if 10 < 1 then
-			local _dc20541 = "dc450"
-			local _dc15646 = 707
-		end
-		return (not false)
-	end
-	local um = dw(ul)
-	if tw.kind ~= uh then
-		tw.kind = uh
-		tw.startedAt = uk
-		tw.progressAt = uk
-		tw.signature = um
-		tw.lastResult = "\82\117\110\110\105\110\103"
-		tw.syncStatus(uh, "\82\117\110\110\105\110\103\32" .. dl(uh))
-	elseif um ~= tw.signature then
-		if 1 == 2 then
-			local _dc6956 = 358
-		end
-		tw.signature = um
-		tw.progressAt = uk
-		tw.startedAt = uk
-		tw.lastResult = "\80\114\111\103\114\101\115\115"
-		cc.actionProgressAt = uk
-		tw.syncStatus(uh, "\80\114\111\103\114\101\115\115\32\111\110\32" .. dl(uh))
-	end
-	local un = tw.timeouts[uh] or (-920 + 965)
-	local uo = uk - tw.progressAt
-	local up = uk - tw.startedAt
-	if uo <= un and up <= un * ((1.8 * 4) / 4) then
-		return (not false)
-	end
-	local uq = (tw.retries[uh] or 0) + 1
-	tw.retries[uh] = uq
-	tw.progressAt = uk
-	tw.startedAt = uk
-	tw.signature = um
-	tw.resetRuntime(uh)
-	ej = nil
-	of = nil
-	if uq >= (537 - 533) then
-		tw.cooldownUntil[uh] = uk + bit32.bxor(bit32.bxor(30, 1515870810), 1515870810)
-		tw.retries[uh] = 0
-		local ur = dl(uh) .. "\32\114\101\116\114\121\32\108\105\109\105\116\32\45\32\112\97\117\115\105\110\103\32\51\48\115"
-		tw.lastResult = "\82\101\116\114\121\32\108\105\109\105\116"
-		tw.lastDetail = ur
-		tw.syncStatus(uh, ur)
-		dk.actionRetries = bit32.bxor(bit32.bxor(4, 1515870810), 1515870810)
-		db("\97\99\116\105\111\110\58" .. uh, "\80\97\119\98\111\111\107\32\97\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110\58\32" .. ur, bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
-		cc.diag.push("\97\99\116\105\111\110\95\114\101\116\114\121", ur, {
-			kind = uh,
-			retries = (-155 + 159),
+	local va = (ug.retries[ur] or 0) + 1
+	ug.retries[ur] = va
+	ug.progressAt = uu
+	ug.startedAt = uu
+	ug.signature = uw
+	ug.resetRuntime(ur)
+	et = nil
+	oq = nil
+	if va >= bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) then
+		ug.cooldownUntil[ur] = uu + (971 - 941)
+		ug.retries[ur] = 0
+		local vb = dw(ur) .. "\32\114\101\116\114\121\32\108\105\109\105\116\32\45\32\112\97\117\115\105\110\103\32\51\48\115"
+		ug.lastResult = "\82\101\116\114\121\32\108\105\109\105\116"
+		ug.lastDetail = vb
+		ug.syncStatus(ur, vb)
+		dv.actionRetries = (266 - 262)
+		dd("\97\99\116\105\111\110\58" .. ur, "\80\97\119\98\111\111\107\32\97\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110\58\32" .. vb, (281 - 271))
+		cc.diag.push("\97\99\116\105\111\110\95\114\101\116\114\121", vb, {
+			kind = ur,
+			retries = bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
 			limit = (not false),
 		})
 		cc.watchdogRecoverRequest = {
-			at = uk,
-			reason = ur,
+			at = uu,
+			reason = vb,
 			forceRejoin = (not true),
 		}
-		ee("\65\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110", ur, (15159013 - 681))
+		eo("\65\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110", vb, (15158780 - 448))
 	else
-		local us = math.min((-642 + 644) + uq, bit32.bxor(bit32.bxor(6, 1515870810), 1515870810))
-		tw.cooldownUntil[uh] = uk + us
-		local ut = dl(uh) .. "\32\115\116\97\108\108\101\100\32\45\32\114\101\116\114\121\32" .. uq .. "\47\52\32\105\110\32" .. tostring(us) .. "s"
-		tw.lastResult = "\82\101\116\114\121"
-		tw.lastDetail = ut
-		tw.syncStatus(uh, ut)
-		db("\97\99\116\105\111\110\58" .. uh, "\80\97\119\98\111\111\107\32\97\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110\58\32" .. ut, (99 - 94))
-		cc.diag.push("\97\99\116\105\111\110\95\114\101\116\114\121", ut, {
-			kind = uh,
-			retries = uq,
-			limit = (not true),
+		local vc = math.min((-585 + 587) + va, (-637 + 643))
+		ug.cooldownUntil[ur] = uu + vc
+		local vd = dw(ur) .. "\32\115\116\97\108\108\101\100\32\45\32\114\101\116\114\121\32" .. va .. "\47\52\32\105\110\32" .. tostring(vc) .. "s"
+		ug.lastResult = "\82\101\116\114\121"
+		ug.lastDetail = vd
+		ug.syncStatus(ur, vd)
+		dd("\97\99\116\105\111\110\58" .. ur, "\80\97\119\98\111\111\107\32\97\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110\58\32" .. vd, (893 - 888))
+		cc.diag.push("\97\99\116\105\111\110\95\114\101\116\114\121", vd, {
+			kind = ur,
+			retries = va,
+			limit = (1 == 0),
 		})
-		if uq >= (868 - 866) then
+		if va >= bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
+			if 5 ~= 5 then
+				local _dc57566 = 685
+			end
 			cc.watchdogRecoverRequest = {
-				at = uk,
-				reason = "\82\101\112\101\97\116\101\100\32\114\101\116\114\121\58\32" .. dl(uh),
-				forceRejoin = (not not false),
+				at = uu,
+				reason = "\82\101\112\101\97\116\101\100\32\114\101\116\114\121\58\32" .. dw(ur),
+				forceRejoin = (not true),
 			}
 		end
 	end
-	return (not not false)
+	return (not true)
 end
-function tw.clearCareCooldown(uu, uv, uw, ux)
-	if 10 < 1 then
-		local _dc63619 = "dc912"
-		local _dc2335 = "dc688"
-		local _dc44243 = 168
-	end
-	if uv == "\115\105\99\107" then
-		if 5 ~= 5 then
-			local _dc22076 = "dc490"
-			local _dc76655 = 371
-		end
+function ug.clearCareCooldown(ve, vf, vg, vh)
+	if vf == "\115\105\99\107" then
 		cc.sickFeedAt = nil
 		cc.sickBuyAt = nil
 		cc.sickStockKey = nil
 		cc.sickStockAt = nil
 	end
-	if uu == "\112\101\116" then
-		if 5 ~= 5 then
-			local _dc57566 = 685
-		end
-		if uv == "\104\117\110\103\114\121" or uv == "\116\104\105\114\115\116\121" then
-			local uy = ux and ux.unique
-			if uy then
-				cc[uy .. uv] = nil
+	if ve == "\112\101\116" then
+		if vf == "\104\117\110\103\114\121" or vf == "\116\104\105\114\115\116\121" then
+			local vi = vh and vh.unique
+			if vi then
+				cc[vi .. vf] = nil
 			end
-			cc["\98\117\121\58" .. uv .. ":" .. tostring(uw and uw.cycle_number)] = nil
-		elseif uv == "\100\105\114\116\121" or uv == "\115\108\101\101\112\121" or uv == "\116\111\105\108\101\116" then
+			cc["\98\117\121\58" .. vf .. ":" .. tostring(vg and vg.cycle_number)] = nil
+		elseif vf == "\100\105\114\116\121" or vf == "\115\108\101\101\112\121" or vf == "\116\111\105\108\101\116" then
 			cc.petFurnitureNeed = nil
 			cc.petFurniturePart = nil
 			cc.petFurnitureAt = 0
-			for uz in pairs(cc) do
-				if type(uz) == "\115\116\114\105\110\103" and uz:sub(1, (904 - 896)) == "\112\101\116\70\97\105\108\58" then
-					cc[uz] = nil
+			for vj in pairs(cc) do
+				if type(vj) == "\115\116\114\105\110\103" and vj:sub(1, (394 - 386)) == "\112\101\116\70\97\105\108\58" then
+					if 10 < 1 then
+						local _dc63619 = "dc912"
+						local _dc2335 = "dc688"
+						local _dc44243 = 168
+					end
+					cc[vj] = nil
 				end
 			end
-		elseif uv == "\109\121\115\116\101\114\121" and ux and ux.unique then
-			cc[ux.unique .. "\58\109\121\115\116\101\114\121\58" .. tostring(uw and uw.cycle_number)] = nil
+		elseif vf == "\109\121\115\116\101\114\121" and vh and vh.unique then
+			cc[vh.unique .. "\58\109\121\115\116\101\114\121\58" .. tostring(vg and vg.cycle_number)] = nil
 		end
 	else
-		if uv == "\104\117\110\103\114\121" or uv == "\116\104\105\114\115\116\121" then
-			cc["\98\97\98\121\58" .. uv] = nil
-			cc["\98\117\121\58" .. uv .. ":" .. tostring(uw and uw.cycle_number)] = nil
-		elseif uv == "\100\105\114\116\121" or uv == "\115\108\101\101\112\121" or uv == "\116\111\105\108\101\116" then
-			cc.babyFurnitureNeed = nil
-			cc.babyFurniturePart = nil
-			cc.babyFurnitureAt = 0
-			for va in pairs(cc) do
-				if type(va) == "\115\116\114\105\110\103" and va:sub(1, (-201 + 210)) == "\98\97\98\121\70\97\105\108\58" then
-					if 10 < 1 then
-						local _dc88071 = "dc974"
-					end
-					cc[va] = nil
-				end
-			end
-		end
-	end
-end
-function tw.checkCare(vb, vc, vd, ve, vf, vg)
-	if 1 == 2 then
-		local _dc11647 = "dc465"
-		local _dc47594 = 796
-	end
-	if not ex.verify:Get() then
-		table.clear(tw.careTrack)
-		return
-	end
-	local vh = os.clock()
-	local vi = type(vg) == "\116\97\98\108\101" and vg or {}
-	if vi.suspended then
-		table.clear(tw.careTrack)
-		tw.careCheckedAt = vh
-		return
-	end
-	if tw.careCheckedAt and vh - tw.careCheckedAt > (-706 + 708) then
-		for _, vj in pairs(tw.careTrack) do
-			vj.since = vh
-		end
-	end
-	tw.careCheckedAt = vh
-	local vk = {}
-	local function vl(vm, vn, vo, vp, vq)
-		if not vo or vn == "\112\101\116\95\109\101" or tw.timeouts[vn] ~= nil then
+		if vf == "\104\117\110\103\114\121" or vf == "\116\104\105\114\115\116\121" then
 			if 10 < 1 then
 				local _dc35376 = "dc479"
 				local _dc62222 = "dc991"
 			end
-			return
-		end
-		if vm == "\112\101\116" and vi.petReady == (1 == 0) then
-			return
-		end
-		if vm == "\98\97\98\121" and vi.babyReady == (not true) then
-			return
-		end
-		if vi.ridingActive then
-			return
-		end
-		if vn == "\100\105\114\116\121" or vn == "\115\108\101\101\112\121" or vn == "\116\111\105\108\101\116" then
-			local vr = (vn == "\115\108\101\101\112\121" or vn == "\100\105\114\116\121") and vi.campNeed
-			if not (not vi.locationTaskPending or vr or vi.destination == "\104\111\117\115\105\110\103") then
-				return
+			cc["\98\97\98\121\58" .. vf] = nil
+			cc["\98\117\121\58" .. vf .. ":" .. tostring(vg and vg.cycle_number)] = nil
+		elseif vf == "\100\105\114\116\121" or vf == "\115\108\101\101\112\121" or vf == "\116\111\105\108\101\116" then
+			cc.babyFurnitureNeed = nil
+			cc.babyFurniturePart = nil
+			cc.babyFurnitureAt = 0
+			for vk in pairs(cc) do
+				if type(vk) == "\115\116\114\105\110\103" and vk:sub(1, (616 - 607)) == "\98\97\98\121\70\97\105\108\58" then
+					cc[vk] = nil
+				end
 			end
 		end
-		local vs = vm .. ":" .. tostring(vn)
-		vk[vs] = (1 == 1)
-		if vp == vn then
-			local vt = tw.careTrack[vs]
-			tw.careTrack[vs] = {
-				sig = dw(vo),
-				since = vh,
-				retries = vt and vt.retries or 0,
-			}
-			return
+	end
+end
+function ug.checkCare(vl, vm, vn, vo, vp, vq)
+	if 5 ~= 5 then
+		local _dc61328 = "dc32"
+		local _dc5529 = 246
+		local _dc70617 = "dc736"
+	end
+	if not fh.verify:Get() then
+		table.clear(ug.careTrack)
+		return
+	end
+	local vr = os.clock()
+	local vs = type(vq) == "\116\97\98\108\101" and vq or {}
+	if vs.suspended then
+		table.clear(ug.careTrack)
+		ug.careCheckedAt = vr
+		return
+	end
+	if ug.careCheckedAt and vr - ug.careCheckedAt > (781 - 779) then
+		for _, vt in pairs(ug.careTrack) do
+			vt.since = vr
 		end
-		local vu = dw(vo)
-		local vv = tw.careTrack[vs]
-		if not vv or vv.sig ~= vu then
-			tw.careTrack[vs] = {
-				sig = vu,
-				since = vh,
-				retries = vv and vv.retries or 0,
-			}
-			return
-		end
-		local vw = tw.timeouts[vn] or (-817 + 837)
-		if vn == "\104\117\110\103\114\121" or vn == "\116\104\105\114\115\116\121" then
-			vw = bit32.bxor(bit32.bxor(12, 1515870810), 1515870810)
-		elseif vn == "\100\105\114\116\121" or vn == "\115\108\101\101\112\121" or vn == "\116\111\105\108\101\116" then
-			vw = (131 - 116)
-		elseif vn == "\109\121\115\116\101\114\121" then
+	end
+	ug.careCheckedAt = vr
+	local vu = {}
+	local function vv(vw, vx, vy, vz, wa)
+		if not vy or vx == "\112\101\116\95\109\101" or ug.timeouts[vx] ~= nil then
 			if 5 ~= 5 then
 				local _dc90225 = "dc910"
 				local _dc54036 = "dc137"
 			end
-			vw = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810)
-		end
-		if vh - vv.since <= vw then
 			return
 		end
-		vv.since = vh
-		vv.retries = (vv.retries or 0) + 1
-		tw.clearCareCooldown(vm, vn, vo, vq)
-		local vx = (vm == "\112\101\116" and "\80\101\116\32" or "\66\97\98\121\32") .. dl(vn) .. "\32\114\101\116\114\121\32\35" .. tostring(vv.retries)
-		tw.lastResult = "\67\97\114\101\32\114\101\116\114\121"
-		tw.lastDetail = vx
-		tw.syncStatus(vn, vx)
-		cc.actionProgressAt = vh
-		if vv.retries == bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
-			ee("\65\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110", vx, (15908869 - 425))
+		if vw == "\112\101\116" and vs.petReady == (1 == 0) then
+			return
 		end
-		if vv.retries >= (946 - 941) then
-			vv.retries = 0
-			cc.watchdogRecoverRequest = {
-				at = vh,
-				reason = vx,
-				forceRejoin = (1 == 0),
+		if vw == "\98\97\98\121" and vs.babyReady == (1 == 0) then
+			return
+		end
+		if vs.ridingActive then
+			return
+		end
+		if vx == "\100\105\114\116\121" or vx == "\115\108\101\101\112\121" or vx == "\116\111\105\108\101\116" then
+			local wb = (vx == "\115\108\101\101\112\121" or vx == "\100\105\114\116\121") and vs.campNeed
+			if not (not vs.locationTaskPending or wb or vs.destination == "\104\111\117\115\105\110\103") then
+				return
+			end
+		end
+		local wc = vw .. ":" .. tostring(vx)
+		vu[wc] = (not not true)
+		if vz == vx then
+			local wd = ug.careTrack[wc]
+			ug.careTrack[wc] = {
+				sig = eg(vy),
+				since = vr,
+				retries = wd and wd.retries or 0,
 			}
+			return
 		end
-	end
-	for vy, vz in pairs(vb or {}) do
-		vl("\112\101\116", vy, vz, ve, vd)
-	end
-	for wa, wb in pairs(vc or {}) do
-		vl("\98\97\98\121", wa, wb, vf, nil)
-	end
-	for wc in pairs(tw.careTrack) do
-		if not vk[wc] then
+		local we = eg(vy)
+		local wf = ug.careTrack[wc]
+		if not wf or wf.sig ~= we then
 			if 5 ~= 5 then
 				local _dc72861 = 398
 			end
-			tw.careTrack[wc] = nil
+			ug.careTrack[wc] = {
+				sig = we,
+				since = vr,
+				retries = wf and wf.retries or 0,
+			}
+			return
+		end
+		local wg = ug.timeouts[vx] or bit32.bxor(bit32.bxor(20, 1515870810), 1515870810)
+		if vx == "\104\117\110\103\114\121" or vx == "\116\104\105\114\115\116\121" then
+			wg = (-128 + 140)
+		elseif vx == "\100\105\114\116\121" or vx == "\115\108\101\101\112\121" or vx == "\116\111\105\108\101\116" then
+			if 1 == 2 then
+				local _dc11647 = "dc465"
+				local _dc47594 = 796
+			end
+			wg = bit32.bxor(bit32.bxor(15, 1515870810), 1515870810)
+		elseif vx == "\109\121\115\116\101\114\121" then
+			wg = bit32.bxor(bit32.bxor(10, 1515870810), 1515870810)
+		end
+		if vr - wf.since <= wg then
+			return
+		end
+		wf.since = vr
+		wf.retries = (wf.retries or 0) + 1
+		ug.clearCareCooldown(vw, vx, vy, wa)
+		local wh = (vw == "\112\101\116" and "\80\101\116\32" or "\66\97\98\121\32") .. dw(vx) .. "\32\114\101\116\114\121\32\35" .. tostring(wf.retries)
+		ug.lastResult = "\67\97\114\101\32\114\101\116\114\121"
+		ug.lastDetail = wh
+		ug.syncStatus(vx, wh)
+		cc.actionProgressAt = vr
+		if wf.retries == bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
+			eo("\65\99\116\105\111\110\32\118\101\114\105\102\105\99\97\116\105\111\110", wh, (15908931 - 487))
+		end
+		if wf.retries >= (-784 + 789) then
+			wf.retries = 0
+			cc.watchdogRecoverRequest = {
+				at = vr,
+				reason = wh,
+				forceRejoin = (not not false),
+			}
+		end
+	end
+	for wi, wj in pairs(vl or {}) do
+		vv("\112\101\116", wi, wj, vo, vn)
+	end
+	for wk, wl in pairs(vm or {}) do
+		vv("\98\97\98\121", wk, wl, vp, nil)
+	end
+	for wm in pairs(ug.careTrack) do
+		if not vu[wm] then
+			if 10 < 1 then
+				local _dc79665 = "dc715"
+			end
+			ug.careTrack[wm] = nil
 		end
 	end
 end
-local wd = 0
+local wn = 0
 task.spawn(function()
 	while cb do
-		task.wait(((0.06 * 10) / 10))
-		if dh and ej == "\119\97\108\107" and of and not ei.entering then
-			local we = b.Character
-			local wf = we and we:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-			local wg = we and we:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-			if wf and wg then
-				local wh = of + pa[og]
-				local wi = Vector3.new(wf.Position.X, 0, wf.Position.Z)
-				local wj = Vector3.new(wh.X, 0, wh.Z)
-				if (wi - wj).Magnitude < ((2.5 * 4) / 4) then
-					og = og % #pa + 1
-					wh = of + pa[og]
+		task.wait(((0.06 * 5) / 5))
+		if ds and et == "\119\97\108\107" and oq and not es.entering then
+			local wo = b.Character
+			local wp = wo and wo:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+			local wq = wo and wo:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+			if wp and wq then
+				local wr = oq + pk[ot]
+				local ws = Vector3.new(wp.Position.X, 0, wp.Position.Z)
+				local wt = Vector3.new(wr.X, 0, wr.Z)
+				if (ws - wt).Magnitude < ((2.5 * 5) / 5) then
+					ot = ot % #pk + 1
+					wr = oq + pk[ot]
 				end
-				if oh and (wf.Position - oh).Magnitude > ((0.5 * 10) / 10) then
-					oh = wf.Position
-					oi = os.clock()
-				elseif os.clock() - oi > (-489 + 497) then
-					nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-						spawn_cframe = CFrame.new(ox),
+				if ou and (wp.Position - ou).Magnitude > ((0.5 * 4) / 4) then
+					ou = wp.Position
+					ov = os.clock()
+				elseif os.clock() - ov > (-426 + 434) then
+					nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+						spawn_cframe = CFrame.new(ph),
 					}, "\119\97\108\107\45\114\101\99\111\118\101\114")
-					og = 1
-					oi = os.clock()
+					ot = 1
+					ov = os.clock()
 				end
-				wg:MoveTo(wh)
+				wq:MoveTo(wr)
 			end
-		elseif (dh or ca) and ej == "\114\105\100\101" and not ei.entering then
-			local wk = b.Character
-			local wl = wk and wk:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-			local wm = wk and wk:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-			if wl and wm and jt(wk, jr) then
-				if not ol then
-					ol = wl.Position
-					om = 1
-					oo = wl.Position
-					op = os.clock()
+		elseif (ds or ca) and et == "\114\105\100\101" and not es.entering then
+			local wu = b.Character
+			local wv = wu and wu:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+			local ww = wu and wu:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+			if wv and ww and kd(wu, kb) then
+				if not oy then
+					oy = wv.Position
+					oz = 1
+					pa = wv.Position
+					pb = os.clock()
 				end
-				local wn = ol + pa[om]
-				local wo = Vector3.new(wl.Position.X, 0, wl.Position.Z)
-				local wp = Vector3.new(wn.X, 0, wn.Z)
-				if (wo - wp).Magnitude < ((2.5 * 5) / 5) then
-					om = om % #pa + 1
-					wn = ol + pa[om]
+				local wx = oy + pk[oz]
+				local wy = Vector3.new(wv.Position.X, 0, wv.Position.Z)
+				local wz = Vector3.new(wx.X, 0, wx.Z)
+				if (wy - wz).Magnitude < ((2.5 * 4) / 4) then
+					oz = oz % #pk + 1
+					wx = oy + pk[oz]
 				end
-				if oo and (wl.Position - oo).Magnitude > ((0.5 * 5) / 5) then
-					oo = wl.Position
-					op = os.clock()
-				elseif os.clock() - op > (21 - 18) then
-					local wq = ei.get_current_location()
-					if wq and wq.destination_id == "\77\97\105\110\77\97\112" and wl.Position.Y > ox.Y - (491 - 476) then
-						ol = ox
-						om = 1
+				if pa and (wv.Position - pa).Magnitude > ((0.5 * 5) / 5) then
+					pa = wv.Position
+					pb = os.clock()
+				elseif os.clock() - pb > bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) then
+					local xa = es.get_current_location()
+					if xa and xa.destination_id == "\77\97\105\110\77\97\112" and wv.Position.Y > ph.Y - (-383 + 398) then
+						oy = ph
+						oz = 1
 					else
-						oz()
-						nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-							spawn_cframe = CFrame.new(ox),
+						pj()
+						nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+							spawn_cframe = CFrame.new(ph),
 						}, "\114\105\100\101\45\114\101\99\111\118\101\114")
-						ol = nil
+						oy = nil
 					end
-					oo = wl.Position
-					op = os.clock()
+					pa = wv.Position
+					pb = os.clock()
 				end
-				wm:MoveTo(wn)
+				ww:MoveTo(wx)
 			else
-				ol = nil
+				oy = nil
 			end
-		elseif (dh or ca) and ej == "\105\99\101\95\115\107\97\116\105\110\103" and oj and not ei.entering then
-			local wr = b.Character
-			local ws = wr and wr:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-			local wt = wr and wr:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-			if ws and wt and ph(ws.Position) then
-				local wu = oj + pa[ok]
-				local wv = Vector3.new(ws.Position.X, 0, ws.Position.Z)
-				local ww = Vector3.new(wu.X, 0, wu.Z)
-				if (wv - ww).Magnitude < bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) or not ph(wu + Vector3.new(0, (982 - 978), 0)) then
-					ok = ok % #pa + 1
-					wu = oj + pa[ok]
-					if not ph(wu + Vector3.new(0, (-490 + 494), 0)) then
-						oj = ws.Position
-						wu = oj
+		elseif (ds or ca) and et == "\105\99\101\95\115\107\97\116\105\110\103" and ow and not es.entering then
+			local xb = b.Character
+			local xc = xb and xb:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+			local xd = xb and xb:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+			if xc and xd and pr(xc.Position) then
+				local xe = ow + pk[ox]
+				local xf = Vector3.new(xc.Position.X, 0, xc.Position.Z)
+				local xg = Vector3.new(xe.X, 0, xe.Z)
+				if (xf - xg).Magnitude < (-864 + 867) or not pr(xe + Vector3.new(0, (11 - 7), 0)) then
+					ox = ox % #pk + 1
+					xe = ow + pk[ox]
+					if not pr(xe + Vector3.new(0, (-602 + 606), 0)) then
+						ow = xc.Position
+						xe = ow
 					end
 				end
-				wt:MoveTo(wu)
+				xd:MoveTo(xe)
 			else
-				oj = nil
+				ow = nil
 			end
 		end
 	end
 end)
-local function wx(wy)
-	local wz = wy:GetFullName()
-	return wz:find("\72\111\117\115\101\73\110\116\101\114\105\111\114\115\37\46\102\117\114\110\105\116\117\114\101\37\46") ~= nil and wz:find("\72\111\117\115\101\73\110\116\101\114\105\111\114\115\37\46\102\117\114\110\105\116\117\114\101\37\46\110\105\108\47") == nil
+local function xh(xi)
+	local xj = xi:GetFullName()
+	return xj:find("\72\111\117\115\101\73\110\116\101\114\105\111\114\115\37\46\102\117\114\110\105\116\117\114\101\37\46") ~= nil and xj:find("\72\111\117\115\101\73\110\116\101\114\105\111\114\115\37\46\102\117\114\110\105\116\117\114\101\37\46\110\105\108\47") == nil
 end
-local function xa(xb, xc)
-	local xd = xb and xb:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-	if not xd then
-		return (not not false)
-	end
-	local xe, xf, xg = xd.Position.X - xc.Position.X, xd.Position.Y - xc.Position.Y, xd.Position.Z - xc.Position.Z
-	return xe * xe + xg * xg < (616 - 607) and math.abs(xf) < (785 - 779)
-end
-function qg(xh, xi)
-	local xj = xh and xh:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-	if not xj then
-		return (1 == 0)
-	end
-	local xk, xl = xj.Position.X - xi.Position.X, xj.Position.Z - xi.Position.Z
-	if xk * xk + xl * xl <= (869 - 860) then
+local function xk(xl, xm)
+	local xn = xl and xl:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+	if not xn then
+		if 10 < 1 then
+			local _dc34701 = "dc679"
+			local _dc77462 = 368
+			local _dc75757 = "dc928"
+		end
 		return (not true)
 	end
-	local xm = xh:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-	if xm then
-		xm.PlatformStand = (1 == 0)
-		xm.Sit = (1 == 0)
-	end
-	xj.Anchored = (not not false)
-	xh:PivotTo(CFrame.new(xi.Position + Vector3.new(0, bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), 0)))
-	return (not not true)
+	local xo, xp, xq = xn.Position.X - xm.Position.X, xn.Position.Y - xm.Position.Y, xn.Position.Z - xm.Position.Z
+	return xo * xo + xq * xq < bit32.bxor(bit32.bxor(9, 1515870810), 1515870810) and math.abs(xp) < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
 end
-function qh(xn, xo, xp)
-	if 5 ~= 5 then
-		local _dc40289 = "dc156"
-	end
-	local xq, xr = pcall(xn.on_selected)
-	if not xq or type(xr) ~= "\102\117\110\99\116\105\111\110" then
-		if 10 < 1 then
-			local _dc79665 = "dc715"
-		end
-		return nil
-	end
-	local xs, xt = pcall(xr)
-	if not xs then
-		return nil
-	end
-	if type(xt) == "\102\117\110\99\116\105\111\110" then
+function qq(xr, xs)
+	local xt = xr and xr:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+	if not xt then
 		if 5 ~= 5 then
-			local _dc61328 = "dc32"
-			local _dc5529 = 246
-			local _dc70617 = "dc736"
+			local _dc40289 = "dc156"
 		end
-		return xp and xt or nil
+		return (1 == 0)
 	end
-	if type(xt) == "\116\97\98\108\101" then
-		for _, xu in ipairs(xt) do
-			if 10 < 1 then
-				local _dc34701 = "dc679"
-				local _dc77462 = 368
-				local _dc75757 = "dc928"
+	local xu, xv = xt.Position.X - xs.Position.X, xt.Position.Z - xs.Position.Z
+	if xu * xu + xv * xv <= bit32.bxor(bit32.bxor(9, 1515870810), 1515870810) then
+		if 5 ~= 5 then
+			local _dc23294 = "dc172"
+			local _dc79042 = 192
+			local _dc1029 = 530
+		end
+		return (not not false)
+	end
+	local xw = xr:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+	if xw then
+		xw.PlatformStand = (not true)
+		xw.Sit = (not not false)
+	end
+	xt.Anchored = (not not false)
+	xr:PivotTo(CFrame.new(xs.Position + Vector3.new(0, bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), 0)))
+	return (1 == 1)
+end
+function qr(xx, xy, xz)
+	local ya, yb = pcall(xx.on_selected)
+	if not ya or type(yb) ~= "\102\117\110\99\116\105\111\110" then
+		return nil
+	end
+	local yc, yd = pcall(yb)
+	if not yc then
+		return nil
+	end
+	if type(yd) == "\102\117\110\99\116\105\111\110" then
+		return xz and yd or nil
+	end
+	if type(yd) == "\116\97\98\108\101" then
+		for _, ye in ipairs(yd) do
+			if 5 ~= 5 then
+				local _dc73690 = 914
 			end
-			if xu.character == xo and type(xu.on_selected) == "\102\117\110\99\116\105\111\110" then
-				return xu.on_selected
+			if ye.character == xy and type(ye.on_selected) == "\102\117\110\99\116\105\111\110" then
+				if 5 ~= 5 then
+					local _dc70090 = "dc749"
+					local _dc12974 = 585
+				end
+				return ye.on_selected
 			end
 		end
 	end
 	return nil
 end
-local function xv(xw, xx, xy)
-	local xz = ei.get_current_location()
-	local ya = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
-	ya = ya and ya:FindFirstChild("\67\97\109\112\115\105\116\101")
-	ya = ya and ya:FindFirstChild("\67\97\109\112\115\105\116\101\79\114\105\103\105\110")
-	if xy then
-		if not ya then
-			if 5 ~= 5 then
-				local _dc23294 = "dc172"
-				local _dc79042 = 192
-				local _dc1029 = 530
-			end
-			return (1 == 0)
+local function yf(yg, yh, yi)
+	local yj = es.get_current_location()
+	local yk = workspace:FindFirstChild("\83\116\97\116\105\99\77\97\112")
+	yk = yk and yk:FindFirstChild("\67\97\109\112\115\105\116\101")
+	yk = yk and yk:FindFirstChild("\67\97\109\112\115\105\116\101\79\114\105\103\105\110")
+	if yi then
+		if 5 ~= 5 then
+			local _dc17520 = 791
+			local _dc83345 = 72
 		end
-		local yb = b.Character and b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		if not xz or xz.destination_id ~= "\77\97\105\110\77\97\112" or not yb or (yb.Position - ya.Position).Magnitude > (-737 + 857) then
-			nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
-				spawn_cframe = ya.CFrame * CFrame.new(0, bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), 0),
+		if not yk then
+			return (not not false)
+		end
+		local yl = b.Character and b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		if not yj or yj.destination_id ~= "\77\97\105\110\77\97\112" or not yl or (yl.Position - yk.Position).Magnitude > (974 - 854) then
+			nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", {
+				spawn_cframe = yk.CFrame * CFrame.new(0, (-386 + 390), 0),
 			}, "\99\97\109\112\45\115\108\101\101\112")
-			return (not false)
+			return (1 == 1)
 		end
-	elseif not xz or xz.destination_id ~= "\104\111\117\115\105\110\103" or xz.house_owner ~= b then
-		nn("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
+	elseif not yj or yj.destination_id ~= "\104\111\117\115\105\110\103" or yj.house_owner ~= b then
+		nx("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
 			house_owner = b,
 		})
 		return (not not true)
 	end
-	local yc = e.get_my_equipped_char_wrappers()
-	local yd = yc[1]
-	local ye = yd and yd.char
-	local yf = b.Character
-	local yg = xx and yf or ye
-	local yh = xx and ye or yf
-	local yi = yg and yg:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-	if not yi then
+	local ym = e.get_my_equipped_char_wrappers()
+	local yn = ym[1]
+	local yo = yn and yn.char
+	local yp = b.Character
+	local yq = yh and yp or yo
+	local yr = yh and yo or yp
+	local ys = yq and yq:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+	if not ys then
 		return (not not false)
 	end
-	local yj = {}
-	for _, yk in pairs(nj:get_interactions()) do
-		if 5 ~= 5 then
-			local _dc70090 = "dc749"
-			local _dc12974 = 585
-		end
-		local yl = yk.part
-		if yk.tag == xw and yl and (not yk.is_visible or yk.is_visible()) and ((xy and (yl.Position - ya.Position).Magnitude < bit32.bxor(bit32.bxor(130, 1515870810), 1515870810)) or (not xy and wx(yl))) then
-			table.insert(yj, yk)
+	local yt = {}
+	for _, yu in pairs(nt:get_interactions()) do
+		local yv = yu.part
+		if yu.tag == yg and yv and (not yu.is_visible or yu.is_visible()) and ((yi and (yv.Position - yk.Position).Magnitude < (426 - 296)) or (not yi and xh(yv))) then
+			table.insert(yt, yu)
 		end
 	end
-	table.sort(yj, function(ym, yn)
-		return (ym.part.Position - yi.Position).Magnitude < (yn.part.Position - yi.Position).Magnitude
+	table.sort(yt, function(yw, yx)
+		return (yw.part.Position - ys.Position).Magnitude < (yx.part.Position - ys.Position).Magnitude
 	end)
-	local yo = xx and "\98\97\98\121\70\117\114\110\105\116\117\114\101\80\97\114\116" or "\112\101\116\70\117\114\110\105\116\117\114\101\80\97\114\116"
-	local yp = xx and "\98\97\98\121\70\117\114\110\105\116\117\114\101\65\116" or "\112\101\116\70\117\114\110\105\116\117\114\101\65\116"
-	local yq = xx and "\98\97\98\121\70\117\114\110\105\116\117\114\101\78\101\101\100" or "\112\101\116\70\117\114\110\105\116\117\114\101\78\101\101\100"
-	local yr = cc[xx and "\112\101\116\70\117\114\110\105\116\117\114\101\80\97\114\116" or "\98\97\98\121\70\117\114\110\105\116\117\114\101\80\97\114\116"]
-	local ys = cc[xx and "\112\101\116\70\117\114\110\105\116\117\114\101\65\116" or "\98\97\98\121\70\117\114\110\105\116\117\114\101\65\116"] or 0
-	for _, yt in ipairs(yj) do
-		local yu = yt.part
-		local yv = (xx and "\98\97\98\121\70\97\105\108\58" or "\112\101\116\70\97\105\108\58") .. tostring(yu)
-		if cc[yv] and os.clock() < cc[yv] then
-			if 5 ~= 5 then
-				local _dc73690 = 914
+	local yy = yh and "\98\97\98\121\70\117\114\110\105\116\117\114\101\80\97\114\116" or "\112\101\116\70\117\114\110\105\116\117\114\101\80\97\114\116"
+	local yz = yh and "\98\97\98\121\70\117\114\110\105\116\117\114\101\65\116" or "\112\101\116\70\117\114\110\105\116\117\114\101\65\116"
+	local za = yh and "\98\97\98\121\70\117\114\110\105\116\117\114\101\78\101\101\100" or "\112\101\116\70\117\114\110\105\116\117\114\101\78\101\101\100"
+	local zb = cc[yh and "\112\101\116\70\117\114\110\105\116\117\114\101\80\97\114\116" or "\98\97\98\121\70\117\114\110\105\116\117\114\101\80\97\114\116"]
+	local zc = cc[yh and "\112\101\116\70\117\114\110\105\116\117\114\101\65\116" or "\98\97\98\121\70\117\114\110\105\116\117\114\101\65\116"] or 0
+	for _, zd in ipairs(yt) do
+		local ze = zd.part
+		local zf = (yh and "\98\97\98\121\70\97\105\108\58" or "\112\101\116\70\97\105\108\58") .. tostring(ze)
+		if cc[zf] and os.clock() < cc[zf] then
+			continue
+		end
+		if cc[yy] == ze and os.clock() - (cc[yz] or 0) < (34 - 29) then
+			continue
+		end
+		if (zb == ze and os.clock() - zc < bit32.bxor(bit32.bxor(5, 1515870810), 1515870810)) or (yr and xk(yr, ze)) then
+			if 10 < 1 then
+				local _dc90916 = 941
+				local _dc51524 = "dc207"
 			end
 			continue
 		end
-		if cc[yo] == yu and os.clock() - (cc[yp] or 0) < bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
-			continue
-		end
-		if (yr == yu and os.clock() - ys < bit32.bxor(bit32.bxor(5, 1515870810), 1515870810)) or (yh and xa(yh, yu)) then
-			continue
-		end
-		local yw
-		if xx then
-			if qg(yf, yu) then
-				task.wait(((0.05 * 4) / 4))
+		local zg
+		if yh then
+			if 10 < 1 then
+				local _dc88561 = "dc458"
 			end
-			yw = qh(yt, yf, (1 == 1))
-		else
-			local yx = yf and yf:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-			local yy = (not true)
-			if yx then
-				if (yx.Position - yi.Position).Magnitude > (-180 + 192) then
-					if 5 ~= 5 then
-						local _dc17520 = 791
-						local _dc83345 = 72
-					end
-					yg:PivotTo(CFrame.new(yx.Position + Vector3.new((748 - 746), 0, 0)))
-					task.wait(((0.1 * 4) / 4))
-				end
-				yy = (1 == 1)
-			end
-			yw = qh(yt, yg, yy)
-			if yw and qg(yg, yu) then
+			if qq(yp, ze) then
 				task.wait(((0.05 * 10) / 10))
 			end
+			zg = qr(zd, yp, (not not true))
+		else
+			local zh = yp and yp:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+			local zi = (not not false)
+			if zh then
+				if (zh.Position - ys.Position).Magnitude > (797 - 785) then
+					if 1 == 2 then
+						local _dc6949 = 316
+						local _dc66712 = "dc25"
+					end
+					yq:PivotTo(CFrame.new(zh.Position + Vector3.new(bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), 0, 0)))
+					task.wait(((0.1 * 10) / 10))
+				end
+				zi = (not false)
+			end
+			zg = qr(zd, yq, zi)
+			if zg and qq(yq, ze) then
+				task.wait(((0.05 * 5) / 5))
+			end
 		end
-		if yw then
+		if zg then
 			task.spawn(function()
-				local yz, za = pcall(yw)
-				if not yz then
-					cc.diag.warn("\80\97\119\98\111\111\107\32\102\117\114\110\105\116\117\114\101\32\115\101\97\116\32\102\97\105\108\101\100\58\32" .. tostring(za))
+				local zj, zk = pcall(zg)
+				if not zj then
+					cc.diag.warn("\80\97\119\98\111\111\107\32\102\117\114\110\105\116\117\114\101\32\115\101\97\116\32\102\97\105\108\101\100\58\32" .. tostring(zk))
 				end
 			end)
-			cc[yq] = xw
-			cc[yo] = yu
-			cc[yp] = os.clock()
+			cc[za] = yg
+			cc[yy] = ze
+			cc[yz] = os.clock()
 			task.delay(((1.5 * 4) / 4), function()
-				local zb = e.get_my_equipped_char_wrappers()[1]
-				local zc = xx and b.Character or (zb and zb.char)
-				if cb and zc and (not xa(zc, yu) or jk(zc) ~= xw) then
-					cc[yv] = os.clock() + (-837 + 845)
-					if cc[yo] == yu then
-						cc[yo] = nil
-						cc[yq] = nil
+				local zl = e.get_my_equipped_char_wrappers()[1]
+				local zm = yh and b.Character or (zl and zl.char)
+				if cb and zm and (not xk(zm, ze) or ju(zm) ~= yg) then
+					cc[zf] = os.clock() + (366 - 358)
+					if cc[yy] == ze then
+						cc[yy] = nil
+						cc[za] = nil
 					end
 				end
 			end)
-			return (not false)
+			return (not not true)
 		end
-		cc[yv] = os.clock() + (535 - 533)
+		cc[zf] = os.clock() + (889 - 887)
 	end
 	return (not not false)
 end
-local function zd()
-	if 10 < 1 then
-		local _dc90916 = 941
-		local _dc51524 = "dc207"
-	end
+local function zn()
 	return f.get_ailments_for_pet_item_serialized(tostring(b.UserId))
 end
-local function ze(zf, zg, zh)
-	if 1 == 2 then
-		local _dc6949 = 316
-		local _dc66712 = "dc25"
-	end
-	local zi = "\98\117\121\58" .. zf .. ":" .. tostring(zg)
-	if cc[zi] then
+local function zo(zp, zq, zr)
+	local zs = "\98\117\121\58" .. zp .. ":" .. tostring(zq)
+	if cc[zs] then
+		if 10 < 1 then
+			local _dc41235 = "dc700"
+			local _dc96424 = "dc615"
+		end
 		return
 	end
-	cc[zi] = (1 == 1)
-	local zj = zh or (zf == "\116\104\105\114\115\116\121" and "\119\97\116\101\114\95\112\97\112\101\114\95\99\117\112" or "\115\99\104\111\115\112\105\116\97\108\95\114\101\102\114\101\115\104\95\50\48\50\51\95\99\97\102\101\116\101\114\105\97\95\115\97\110\100\119\105\99\104")
-	local zk, zl = pcall(function()
-		a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", zj, {
+	cc[zs] = os.clock()
+	local zt = zr or (zp == "\116\104\105\114\115\116\121" and "\119\97\116\101\114\95\112\97\112\101\114\95\99\117\112" or "\115\99\104\111\115\112\105\116\97\108\95\114\101\102\114\101\115\104\95\50\48\50\51\95\99\97\102\101\116\101\114\105\97\95\115\97\110\100\119\105\99\104")
+	local zu, zv = pcall(function()
+		a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", zt, {
 			buy_count = 1,
 		})
 	end)
-	if not zk then
-		if 10 < 1 then
-			local _dc88561 = "dc458"
-		end
-		cc.diag.warn("\80\97\119\98\111\111\107\32\112\117\114\99\104\97\115\101\32\102\97\105\108\101\100\58\32" .. tostring(zl))
+	if not zu then
+		cc.diag.warn("\80\97\119\98\111\111\107\32\112\117\114\99\104\97\115\101\32\102\97\105\108\101\100\58\32" .. tostring(zv))
 	end
 end
-local function zm(zn)
-	local zo = qi(zn)
-	if zo and zo.item_category == "\102\111\111\100" then
-		return zo.item_kind
+local function zw(zx)
+	local zy = qs(zx)
+	if zy and zy.item_category == "\102\111\111\100" then
+		return zy.item_kind
 	end
 end
-local function zp(zq, zr)
-	local zs = d.get_data()[b.Name]
-	local zt = os.clock()
-	local zu = cc.feedingFood
-	for _, zv in pairs(zs and zs.inventory.food or {}) do
-		local zw = cc["\102\111\111\100\66\97\100\58" .. tostring(zv.unique)]
-		local zx = not (zw and zt < zw) and not (zu and zu[zv.unique])
-		if zx then
-			local zy = di.food[zv.kind]
-			if zr and zv.kind == zr then
-				return zv
-			end
-			if not zr and zy and (zy.ailment_to_boost == zq or (type(zy.ailment_to_boost) == "\116\97\98\108\101" and zy.ailment_to_boost[1] == zq)) then
-				return zv
-			end
-		end
-	end
-end
-function qf()
-	if 10 < 1 then
-		local _dc41235 = "dc700"
-		local _dc96424 = "dc615"
-	end
-	local zz = d.get_data()[b.Name]
-	return zz and zz.inventory and zz.inventory.pets or {}
-end
-local function aaa(aab)
-	return aab and aab.kind ~= "\112\114\97\99\116\105\99\101\95\100\111\103" and not (aab.properties and aab.properties.temporary) and (not aab.properties or (aab.properties.age or 0) < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810))
-end
-local function aac(aad)
-	local aae = aad and di.pets[aad.kind]
-	return (aae and aae.is_egg == (not not true)) or (not true)
-end
-local function aaf()
-	if 10 < 1 then
-		local _dc29955 = 799
-		local _dc92994 = 153
-		local _dc91751 = "dc89"
-	end
-	for _, aag in pairs(qf()) do
-		if aac(aag) then
-			return aag
-		end
-	end
-end
-local function aah(aai)
-	local aaj = qf()
-	local aak = aai and aaj[aai]
-	if aak and aak.unique == aai then
-		return aak
-	end
-	for _, aal in pairs(aaj) do
+local function zz(aaa, aab)
+	local aac = d.get_data()[b.Name]
+	local aad = os.clock()
+	local aae = cc.feedingFood
+	for _, aaf in pairs(aac and aac.inventory.food or {}) do
 		if 10 < 1 then
 			local _dc3240 = 377
 		end
-		if aal.unique == aai then
-			return aal
+		local aag = cc["\102\111\111\100\66\97\100\58" .. tostring(aaf.unique)]
+		local aah = not (aag and aad < aag) and not (aae and aae[aaf.unique])
+		if aah then
+			local aai = dt.food[aaf.kind]
+			if aab and aaf.kind == aab then
+				if 10 < 1 then
+					local _dc29955 = 799
+					local _dc92994 = 153
+					local _dc91751 = "dc89"
+				end
+				return aaf
+			end
+			if not aab and aai and (aai.ailment_to_boost == aaa or (type(aai.ailment_to_boost) == "\116\97\98\108\101" and aai.ailment_to_boost[1] == aaa)) then
+				return aaf
+			end
 		end
 	end
 end
-local function aam(aan)
+function qp()
 	if 1 == 2 then
 		local _dc3220 = "dc625"
 		local _dc15544 = 261
 	end
-	local aao = di.pets[aan.kind]
-	local aap = aan.properties or {}
-	return (aao and gv[aao.rarity] or 1), tonumber(aap.age) or 0, tonumber(aap.friendship_level) or 0
+	local aaj = d.get_data()[b.Name]
+	return aaj and aaj.inventory and aaj.inventory.pets or {}
 end
-local function aaq(aar)
-	local aas = os.clock()
-	local aat = aar and "\108\111\119" or "\104\105\103\104"
-	local aau = cc.petOrderCache
-	if aau and aau.key == aat and aas - aau.at < 1 then
-		return aau.items
-	end
-	local aav, aaw = {}, 0
-	for _, aax in pairs(qf()) do
-		if aaa(aax) and not aac(aax) then
-			aaw += 1
-			local aay, aaz, aba = aam(aax)
-			table.insert(aav, {
-				item = aax,
-				index = aaw,
-				rarity = aay,
-				age = aaz,
-				friendship = aba,
-			})
-		end
-	end
-	table.sort(aav, function(abb, abc)
-		if aar then
-			if abb.rarity ~= abc.rarity then
-				return abb.rarity < abc.rarity
-			end
-			if abb.age ~= abc.age then
-				return abb.age < abc.age
-			end
-			if abb.friendship ~= abc.friendship then
-				return abb.friendship < abc.friendship
-			end
-		else
-			if abb.rarity ~= abc.rarity then
-				return abb.rarity > abc.rarity
-			end
-			if abb.age ~= abc.age then
-				return abb.age > abc.age
-			end
-			if abb.friendship ~= abc.friendship then
-				return abb.friendship > abc.friendship
-			end
-		end
-		return abb.index < abc.index
-	end)
-	local abd = {}
-	for _, abe in ipairs(aav) do
-		table.insert(abd, abe.item)
-	end
-	cc.petOrderCache = {
-		key = aat,
-		at = aas,
-		items = abd,
-	}
-	return abd
+local function aak(aal)
+	return aal and aal.kind ~= "\112\114\97\99\116\105\99\101\95\100\111\103" and not (aal.properties and aal.properties.temporary) and (not aal.properties or (aal.properties.age or 0) < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810))
 end
-local function abf()
-	local abg = el:Get()
-	if abg == "\67\117\114\114\101\110\116\108\121\32\101\113\117\105\112\112\101\100" then
-		local abh = e.get_my_equipped_char_wrappers()[1]
-		local abi = abh and aah(abh.pet_unique)
-		if abi and not aac(abi) then
-			return abi
-		end
+local function aam(aan)
+	local aao = aan and dt.pets[aan.kind]
+	return (aao and aao.is_egg == (not not true)) or (not true)
+end
+local function aap(aaq)
+	if not aaq then
 		return nil
 	end
-	if abg == "\76\111\119\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116" or abg == "\72\105\103\104\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116" then
-		local abj = aaq(abg == "\76\111\119\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116")
-		return abj[1]
+	local aar, aas
+	for _, aat in pairs(qp()) do
+		if aam(aat) and aat.kind == aaq then
+			local aau = tonumber(aat.properties and aat.properties.xp) or 0
+			if not aar or aau > aas then
+				aar = aat
+				aas = aau
+			end
+		end
 	end
-	local abk = os.clock()
-	if gt and abk - gu < bit32.bxor(bit32.bxor(45, 1515870810), 1515870810) then
+	return aar
+end
+local function aav(aaw)
+	if 5 ~= 5 then
+		local _dc46979 = "dc16"
+		local _dc184 = "dc263"
+	end
+	local aax = qp()
+	local aay = aaw and aax[aaw]
+	if aay and aay.unique == aaw then
+		return aay
+	end
+	for _, aaz in pairs(aax) do
 		if 5 ~= 5 then
 			local _dc36323 = "dc729"
 			local _dc98778 = 448
 		end
-		local abl = aah(gt)
-		if abl and aaa(abl) and not aac(abl) then
+		if aaz.unique == aaw then
 			if 10 < 1 then
 				local _dc9133 = 824
 				local _dc47059 = "dc340"
 				local _dc34496 = "dc483"
 			end
-			return abl
+			return aaz
 		end
-	end
-	local abm = aaq((not not true))
-	gt = nil
-	if #abm > 0 then
-		if 5 ~= 5 then
-			local _dc46979 = "dc16"
-			local _dc184 = "dc263"
-		end
-		local abn = abm[math.random(1, #abm)]
-		gt = abn.unique
-		gu = abk
-		return abn
 	end
 end
-local abo, abp, abq, abr
-do
-	local function fire(abs, abt, abu)
-		local abv = abs .. abt
-		if os.clock() - (cc[abv] or -math.huge) < bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
-			return
-		end
-		abu:FireServer(abs)
-		cc[abv] = os.clock()
+local function aba(abb)
+	local abc = dt.pets[abb.kind]
+	local abd = abb.properties or {}
+	return (abc and hf[abc.rarity] or 1), tonumber(abd.age) or 0, tonumber(abd.friendship_level) or 0
+end
+local function abe(abf)
+	local abg = os.clock()
+	local abh = abf and "\108\111\119" or "\104\105\103\104"
+	local abi = cc.petOrderCache
+	if abi and abi.key == abh and abg - abi.at < 1 then
+		return abi.items
 	end
-	local function abw(abx)
-		local aby = cc.boundaryCache
-		if aby and aby.interior == abx then
-			if not aby.boundaries or aby.boundaries.Parent then
-				return aby
+	local abj, abk = {}, 0
+	for _, abl in pairs(qp()) do
+		if aak(abl) and not aam(abl) then
+			abk += 1
+			local abm, abn, abo = aba(abl)
+			table.insert(abj, {
+				item = abl,
+				index = abk,
+				rarity = abm,
+				age = abn,
+				friendship = abo,
+			})
+		end
+	end
+	table.sort(abj, function(abp, abq)
+		if abf then
+			if abp.rarity ~= abq.rarity then
+				return abp.rarity < abq.rarity
+			end
+			if abp.age ~= abq.age then
+				return abp.age < abq.age
+			end
+			if abp.friendship ~= abq.friendship then
+				return abp.friendship < abq.friendship
+			end
+		else
+			if abp.rarity ~= abq.rarity then
+				return abp.rarity > abq.rarity
+			end
+			if abp.age ~= abq.age then
+				return abp.age > abq.age
+			end
+			if abp.friendship ~= abq.friendship then
+				return abp.friendship > abq.friendship
 			end
 		end
-		local abz = abx and abx:FindFirstChild("\71\97\109\101")
-		local aca = abz and abz:FindFirstChild("\66\111\117\110\100\97\114\105\101\115")
-		local acb = {
-			interior = abx,
-			boundaries = aca,
+		return abp.index < abq.index
+	end)
+	local abr = {}
+	for _, abs in ipairs(abj) do
+		table.insert(abr, abs.item)
+	end
+	cc.petOrderCache = {
+		key = abh,
+		at = abg,
+		items = abr,
+	}
+	return abr
+end
+local function abt()
+	local abu = ev:Get()
+	if abu == "\67\117\114\114\101\110\116\108\121\32\101\113\117\105\112\112\101\100" then
+		local abv = e.get_my_equipped_char_wrappers()[1]
+		local abw = abv and aav(abv.pet_unique)
+		if abw and not aam(abw) then
+			return abw
+		end
+		return nil
+	end
+	if abu == "\76\111\119\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116" or abu == "\72\105\103\104\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116" then
+		local abx = abe(abu == "\76\111\119\101\115\116\32\118\97\108\117\101\32\102\105\114\115\116")
+		return abx[1]
+	end
+	local aby = os.clock()
+	if hd and aby - he < bit32.bxor(bit32.bxor(45, 1515870810), 1515870810) then
+		local abz = aav(hd)
+		if abz and aak(abz) and not aam(abz) then
+			if 10 < 1 then
+				local _dc54604 = 255
+				local _dc90321 = 956
+			end
+			return abz
+		end
+	end
+	local aca = abe((1 == 1))
+	hd = nil
+	if #aca > 0 then
+		local acb = aca[math.random(1, #aca)]
+		hd = acb.unique
+		he = aby
+		return acb
+	end
+end
+local acc, acd, ace, acf
+do
+	local function fire(acg, ach, aci)
+		local acj = acg .. ach
+		if os.clock() - (cc[acj] or -math.huge) < bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
+			return
+		end
+		aci:FireServer(acg)
+		cc[acj] = os.clock()
+	end
+	local function ack(acl)
+		local acm = cc.boundaryCache
+		if acm and acm.interior == acl then
+			if not acm.boundaries or acm.boundaries.Parent then
+				return acm
+			end
+		end
+		local acn = acl and acl:FindFirstChild("\71\97\109\101")
+		local aco = acn and acn:FindFirstChild("\66\111\117\110\100\97\114\105\101\115")
+		local acp = {
+			interior = acl,
+			boundaries = aco,
 			walls = {},
 			minY = math.huge,
 			maxY = -math.huge,
@@ -3861,187 +3909,196 @@ do
 			maxZ = -math.huge,
 			hasBounds = (1 == 0),
 		}
-		if aca then
-			for _, acc in ipairs(aca:GetDescendants()) do
-				if 10 < 1 then
-					local _dc54604 = 255
-					local _dc90321 = 956
-				end
-				if acc:IsA("\66\97\115\101\80\97\114\116") then
-					local acd = acc.CFrame
-					local ace = acc.Size / bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)
-					table.insert(acb.walls, {
-						cf = acd,
-						half = ace,
+		if aco then
+			for _, acq in ipairs(aco:GetDescendants()) do
+				if acq:IsA("\66\97\115\101\80\97\114\116") then
+					local acr = acq.CFrame
+					local acs = acq.Size / (-450 + 452)
+					table.insert(acp.walls, {
+						cf = acr,
+						half = acs,
 					})
-					for _, acf in ipairs({
+					for _, act in ipairs({
 						-1,
 						1,
 					}) do
-						for _, acg in ipairs({
+						for _, acu in ipairs({
 							-1,
 							1,
 						}) do
-							for _, ach in ipairs({
+							for _, acv in ipairs({
 								-1,
 								1,
 							}) do
-								local aci = (acd * CFrame.new(ace.X * acf, ace.Y * acg, ace.Z * ach)).Position
-								acb.minX, acb.maxX = math.min(acb.minX, aci.X), math.max(acb.maxX, aci.X)
-								acb.minZ, acb.maxZ = math.min(acb.minZ, aci.Z), math.max(acb.maxZ, aci.Z)
-								acb.hasBounds = (1 == 1)
+								local acw = (acr * CFrame.new(acs.X * act, acs.Y * acu, acs.Z * acv)).Position
+								acp.minX, acp.maxX = math.min(acp.minX, acw.X), math.max(acp.maxX, acw.X)
+								acp.minZ, acp.maxZ = math.min(acp.minZ, acw.Z), math.max(acp.maxZ, acw.Z)
+								acp.hasBounds = (1 == 1)
 							end
 						end
 					end
-					acb.minY = math.min(acb.minY, acd.Position.Y - ace.Y)
-					acb.maxY = math.max(acb.maxY, acd.Position.Y + ace.Y)
+					acp.minY = math.min(acp.minY, acr.Position.Y - acs.Y)
+					acp.maxY = math.max(acp.maxY, acr.Position.Y + acs.Y)
 				end
 			end
 		end
-		cc.boundaryCache = acb
-		return acb
+		cc.boundaryCache = acp
+		return acp
 	end
-	local function acj(ack, acl)
-		local acm = abw(acl)
-		if not acm.boundaries then
-			return (not not true)
-		end
-		for _, acn in ipairs(acm.walls) do
-			local aco = acn.cf:PointToObjectSpace(ack)
-			local acp = acn.half
-			if math.abs(aco.X) <= acp.X + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) and math.abs(aco.Y) <= acp.Y + (-388 + 390) and math.abs(aco.Z) <= acp.Z + (711 - 709) then
-				return (1 == 0)
-			end
-		end
-		if acm.maxY > -math.huge and (ack.Y < acm.minY + 1 or ack.Y > acm.maxY - (-585 + 588)) then
-			return (1 == 0)
-		end
-		return (not not true)
-	end
-	local acq = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101")
-	local function acr(acs)
-		local act = cc.eventInteriorCache
-		if not act then
-			act = {}
-			cc.eventInteriorCache = act
-		end
-		local acu = act[acs]
-		if acu and acu.Parent then
-			return acu
-		end
-		local acv = workspace:FindFirstChild("\73\110\116\101\114\105\111\114\115")
-		if not acv then
-			act[acs] = nil
-			return nil
-		end
-		local acw = acv:FindFirstChild(acs)
-		if acw then
-			act[acs] = acw
-			return acw
-		end
-		for _, acx in ipairs(acv:GetChildren()) do
-			if acx.Name:sub(1, #acs + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)) == acs .. "\58\58" then
-				act[acs] = acx
-				return acx
-			end
-		end
-		act[acs] = nil
-		return nil
-	end
-	local acy = {}
-	local function acz(ada)
-		if 10 < 1 then
-			local _dc48560 = 307
-			local _dc90892 = "dc577"
-		end
-		if type(ada) ~= "\116\97\98\108\101" then
+	local function acx(acy, acz)
+		local ada = ack(acz)
+		if not ada.boundaries then
 			if 10 < 1 then
 				local _dc13368 = 247
 				local _dc66307 = 917
 			end
-			return
+			return (not not true)
 		end
-		for adb, adc in pairs(ada) do
+		for _, adb in ipairs(ada.walls) do
+			if 10 < 1 then
+				local _dc52767 = 113
+			end
+			local adc = adb.cf:PointToObjectSpace(acy)
+			local add = adb.half
+			if math.abs(adc.X) <= add.X + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) and math.abs(adc.Y) <= add.Y + (-282 + 284) and math.abs(adc.Z) <= add.Z + (239 - 237) then
+				return (not true)
+			end
+		end
+		if ada.maxY > -math.huge and (acy.Y < ada.minY + 1 or acy.Y > ada.maxY - (333 - 330)) then
+			if 10 < 1 then
+				local _dc13376 = 820
+			end
+			return (not not false)
+		end
+		return (not false)
+	end
+	local ade = game:GetService("\67\111\108\108\101\99\116\105\111\110\83\101\114\118\105\99\101")
+	local function adf(adg)
+		if 10 < 1 then
+			local _dc26097 = "dc522"
+		end
+		local adh = cc.eventInteriorCache
+		if not adh then
+			adh = {}
+			cc.eventInteriorCache = adh
+		end
+		local adi = adh[adg]
+		if adi and adi.Parent then
+			return adi
+		end
+		local adj = workspace:FindFirstChild("\73\110\116\101\114\105\111\114\115")
+		if not adj then
 			if 1 == 2 then
 				local _dc511 = 326
 				local _dc38661 = "dc528"
 			end
-			if type(adc) == "\116\97\98\108\101" then
-				if 10 < 1 then
-					local _dc13376 = 820
-				end
-				local add = adc.id or adc.entry_id or adc.key
-				if add == nil and (type(adb) == "\115\116\114\105\110\103" or type(adb) == "\110\117\109\98\101\114") then
-					add = adb
-				end
-				if add ~= nil then
-					if 10 < 1 then
-						local _dc52767 = 113
-					end
-					acy[tostring(add)] = nil
-				end
-			elseif type(adc) == "\115\116\114\105\110\103" or type(adc) == "\110\117\109\98\101\114" then
-				acy[tostring(adc)] = nil
-				if type(adb) == "\115\116\114\105\110\103" then
-					acy[adb] = nil
-				end
-			elseif adc == (not not true) then
-				acy[tostring(adb)] = nil
+			adh[adg] = nil
+			return nil
+		end
+		local adk = adj:FindFirstChild(adg)
+		if adk then
+			if 10 < 1 then
+				local _dc48560 = 307
+				local _dc90892 = "dc577"
 			end
+			adh[adg] = adk
+			return adk
 		end
-	end
-	local function ade()
-		if 10 < 1 then
-			local _dc26097 = "dc522"
-		end
-		if cc.propEntryWatch then
-			return
-		end
-		local adf = a:FindFirstChild("\65\80\73")
-		local adg = adf and adf:FindFirstChild("\77\105\110\105\103\97\109\101\65\80\73\47\77\101\115\115\97\103\101\67\108\105\101\110\116")
-		if not adg then
+		for _, adl in ipairs(adj:GetChildren()) do
 			if 10 < 1 then
 				local _dc63622 = 97
 				local _dc82683 = "dc683"
 			end
+			if adl.Name:sub(1, #adg + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)) == adg .. "\58\58" then
+				adh[adg] = adl
+				return adl
+			end
+		end
+		adh[adg] = nil
+		return nil
+	end
+	local adm = {}
+	local function adn(ado)
+		if type(ado) ~= "\116\97\98\108\101" then
+			if 10 < 1 then
+				local _dc86600 = "dc557"
+				local _dc55545 = "dc592"
+			end
+			return
+		end
+		for adp, adq in pairs(ado) do
+			if type(adq) == "\116\97\98\108\101" then
+				if 1 == 2 then
+					local _dc19472 = 368
+					local _dc30227 = 269
+				end
+				local adr = adq.id or adq.entry_id or adq.key
+				if adr == nil and (type(adp) == "\115\116\114\105\110\103" or type(adp) == "\110\117\109\98\101\114") then
+					if 5 ~= 5 then
+						local _dc28240 = 744
+					end
+					adr = adp
+				end
+				if adr ~= nil then
+					adm[tostring(adr)] = nil
+				end
+			elseif type(adq) == "\115\116\114\105\110\103" or type(adq) == "\110\117\109\98\101\114" then
+				adm[tostring(adq)] = nil
+				if type(adp) == "\115\116\114\105\110\103" then
+					if 10 < 1 then
+						local _dc79761 = 510
+					end
+					adm[adp] = nil
+				end
+			elseif adq == (1 == 1) then
+				adm[tostring(adp)] = nil
+			end
+		end
+	end
+	local function ads()
+		if cc.propEntryWatch then
+			return
+		end
+		local adt = a:FindFirstChild("\65\80\73")
+		local adu = adt and adt:FindFirstChild("\77\105\110\105\103\97\109\101\65\80\73\47\77\101\115\115\97\103\101\67\108\105\101\110\116")
+		if not adu then
 			return
 		end
 		cc.propEntryWatch = (not not true)
-		cc.propEntryConn = adg.OnClientEvent:Connect(function(adh, adi, adj)
-			if adh ~= "\112\114\111\112\104\117\110\116\95\50\48\50\54" or type(adj) ~= "\116\97\98\108\101" then
+		cc.propEntryConn = adu.OnClientEvent:Connect(function(adv, adw, adx)
+			if adv ~= "\112\114\111\112\104\117\110\116\95\50\48\50\54" or type(adx) ~= "\116\97\98\108\101" then
 				return
 			end
-			if adi == "\101\110\116\114\105\101\115\95\114\101\109\111\118\101\100" or adi == "\101\110\116\114\105\101\115\95\100\114\111\112\112\101\100" then
-				acz(adj.removed or adj.dropped or adj.entries or adj.ids or adj)
+			if adw == "\101\110\116\114\105\101\115\95\114\101\109\111\118\101\100" or adw == "\101\110\116\114\105\101\115\95\100\114\111\112\112\101\100" then
+				adn(adx.removed or adx.dropped or adx.entries or adx.ids or adx)
 				return
 			end
-			if adi ~= "\101\110\116\114\105\101\115" then
+			if adw ~= "\101\110\116\114\105\101\115" then
 				return
 			end
-			for _, adk in ipairs(adj.added or {}) do
-				if type(adk) == "\116\97\98\108\101" and adk.id ~= nil then
-					local adl = adk.player_key or adk.key
-					if adl ~= nil then
-						acy[tostring(adk.id)] = tostring(adl)
+			for _, ady in ipairs(adx.added or {}) do
+				if type(ady) == "\116\97\98\108\101" and ady.id ~= nil then
+					local adz = ady.player_key or ady.key
+					if adz ~= nil then
+						adm[tostring(ady.id)] = tostring(adz)
 					end
 				end
 			end
 		end)
-		fu(function()
+		ge(function()
 			if cc.propEntryConn then
 				pcall(function()
 					cc.propEntryConn:Disconnect()
 				end)
 				cc.propEntryConn = nil
 			end
-			cc.propEntryWatch = (not not false)
+			cc.propEntryWatch = (1 == 0)
 		end)
 	end
-	pcall(ade)
-	function abo()
+	pcall(ads)
+	function acc()
 		if 10 < 1 then
-			local _dc86600 = "dc557"
-			local _dc55545 = "dc592"
+			local _dc61274 = "dc109"
 		end
 		cc.prophuntHidePos = nil
 		cc.prophuntHideKey = nil
@@ -4064,759 +4121,760 @@ do
 		cc.hideRayInterior = nil
 		cc.seekerRayParams = nil
 		cc.seekerRayInterior = nil
-		table.clear(acy)
+		table.clear(adm)
 	end
-	local function adm()
+	local function aea()
 		if 1 == 2 then
-			local _dc19472 = 368
-			local _dc30227 = 269
+			local _dc29104 = 315
 		end
-		local adn = cc.propStateMod
-		if not adn then
-			local ado, adp = pcall(function()
+		local aeb = cc.propStateMod
+		if not aeb then
+			if 10 < 1 then
+				local _dc14831 = "dc748"
+				local _dc74806 = 205
+				local _dc8707 = "dc163"
+			end
+			local aec, aed = pcall(function()
 				return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntStateClient)
 			end)
-			if not ado or not adp then
-				if 5 ~= 5 then
-					local _dc28240 = 744
-				end
+			if not aec or not aed then
 				return nil, nil
 			end
-			adn = adp
-			cc.propStateMod = adp
+			aeb = aed
+			cc.propStateMod = aed
 		end
-		local adq, adr = pcall(adn.get)
-		return adq and adr or nil, adn
+		local aee, aef = pcall(aeb.get)
+		return aee and aef or nil, aeb
 	end
-	local ads = bit32.bxor(bit32.bxor(48, 1515870810), 1515870810)
-	local adt = (871 - 785)
-	local function adu(adv)
-		local adw = cc.mimicDebt
-		if not adw then
-			if 10 < 1 then
-				local _dc79761 = 510
-			end
-			adw = {
+	local aeg = (697 - 649)
+	local aeh = (786 - 700)
+	local function aei(aej)
+		local aek = cc.mimicDebt
+		if not aek then
+			aek = {
 				debt = 0,
-				at = adv,
+				at = aej,
 			}
-			cc.mimicDebt = adw
+			cc.mimicDebt = aek
 			return 0
 		end
-		if adv > adw.at then
-			adw.debt = math.max(0, adw.debt - (adv - adw.at) * ads)
-			adw.at = adv
-		end
-		return adw.debt
-	end
-	local function adx(ady, adz)
-		local aea = Vector3.new(adz.X - ady.X, 0, adz.Z - ady.Z)
-		if aea.Magnitude > ((0.05 * 5) / 5) then
-			return CFrame.lookAt(ady, ady + aea.Unit)
-		end
-		return CFrame.new(ady)
-	end
-	local function aeb(aec, aed, aee)
-		aee = aee or ((0.4 * 5) / 5)
-		local aef = os.clock()
-		local aeg = adu(aef)
-		local aeh = aec.Position
-		local aei = aed - aeh
-		local aej = aei.Magnitude
-		if aej <= aee then
-			return (not false)
-		end
-		local aek = math.min(aej, bit32.bxor(bit32.bxor(76, 1515870810), 1515870810))
-		local ael = adt - aeg
-		if ael < math.min(aek, bit32.bxor(bit32.bxor(18, 1515870810), 1515870810)) then
-			return (not true)
-		end
-		local aem = math.min(aek, ael)
-		local aen = if aem >= aej then aed else aeh + aei.Unit * aem
-		aec.CFrame = adx(aen, aed)
-		aec.AssemblyLinearVelocity = Vector3.zero
-		cc.mimicDebt.debt = aeg + aem
-		cc.eventActiveAt = aef
-		return aem >= aej - aee
-	end
-	local function aeo(aep, aeq)
-		if aep.Transparency >= 1 or aep:HasTag("\80\114\111\112\72\117\110\116\83\104\101\108\102") or aep:HasTag("\80\114\111\112\72\117\110\116\68\101\99\111\121") then
+		if aej > aek.at then
 			if 10 < 1 then
-				local _dc61274 = "dc109"
+				local _dc93555 = 513
 			end
+			aek.debt = math.max(0, aek.debt - (aej - aek.at) * aeg)
+			aek.at = aej
+		end
+		return aek.debt
+	end
+	local function ael(aem, aen)
+		if 5 ~= 5 then
+			local _dc17545 = "dc95"
+			local _dc83585 = "dc945"
+			local _dc97575 = "dc147"
+		end
+		local aeo = Vector3.new(aen.X - aem.X, 0, aen.Z - aem.Z)
+		if aeo.Magnitude > ((0.05 * 5) / 5) then
+			if 10 < 1 then
+				local _dc29776 = "dc582"
+				local _dc3090 = 329
+			end
+			return CFrame.lookAt(aem, aem + aeo.Unit)
+		end
+		return CFrame.new(aem)
+	end
+	local function aep(aeq, aer, aes)
+		if 5 ~= 5 then
+			local _dc157 = "dc934"
+			local _dc7537 = "dc493"
+		end
+		aes = aes or ((0.4 * 2) / 2)
+		local aet = os.clock()
+		local aeu = aei(aet)
+		local aev = aeq.Position
+		local aew = aer - aev
+		local aex = aew.Magnitude
+		if aex <= aes then
 			return (1 == 1)
 		end
-		local aer = aep
-		while aer and aer ~= aeq do
-			if 1 == 2 then
-				local _dc29104 = 315
-			end
-			if aer:HasTag("\80\114\111\112\72\117\110\116\68\101\99\111\121") then
-				return (not false)
-			end
-			if aer:IsA("\70\111\108\100\101\114") and (aer.Name == "\83\104\101\108\102\84\111\121\115" or aer.Name == "\80\114\111\112\83\108\111\116\115") then
-				if 10 < 1 then
-					local _dc14831 = "dc748"
-					local _dc74806 = 205
-					local _dc8707 = "dc163"
-				end
-				return (not false)
-			end
-			aer = aer.Parent
+		local aey = math.min(aex, bit32.bxor(bit32.bxor(76, 1515870810), 1515870810))
+		local aez = aeh - aeu
+		if aez < math.min(aey, bit32.bxor(bit32.bxor(18, 1515870810), 1515870810)) then
+			return (1 == 0)
 		end
-		return (not not false)
+		local afa = math.min(aey, aez)
+		local afb = if afa >= aex then aer else aev + aew.Unit * afa
+		aeq.CFrame = ael(afb, aer)
+		aeq.AssemblyLinearVelocity = Vector3.zero
+		cc.mimicDebt.debt = aeu + afa
+		cc.eventActiveAt = aet
+		return afa >= aex - aes
 	end
-	local function aes(aet, aeu, aev, aew)
-		local aex = aev
-		for _ = 1, 8 do
+	local function afc(afd, afe)
+		if 10 < 1 then
+			local _dc81082 = 745
+		end
+		if afd.Transparency >= 1 or afd:HasTag("\80\114\111\112\72\117\110\116\83\104\101\108\102") or afd:HasTag("\80\114\111\112\72\117\110\116\68\101\99\111\121") then
 			if 5 ~= 5 then
-				local _dc17545 = "dc95"
-				local _dc83585 = "dc945"
-				local _dc97575 = "dc147"
+				local _dc15600 = "dc461"
+				local _dc53607 = 507
+				local _dc56330 = "dc887"
 			end
-			local aey = aew - aex
-			if aey.Magnitude < ((0.05 * 10) / 10) then
-				if 10 < 1 then
-					local _dc93555 = 513
-				end
-				return (not not false)
-			end
-			local aez = workspace:Raycast(aex, aey, aeu)
-			if not aez then
-				return (not not false)
-			end
-			if not aeo(aez.Instance, aet) then
-				if 10 < 1 then
-					local _dc29776 = "dc582"
-					local _dc3090 = 329
-				end
+			return (not not true)
+		end
+		local aff = afd
+		while aff and aff ~= afe do
+			if aff:HasTag("\80\114\111\112\72\117\110\116\68\101\99\111\121") then
 				return (not not true)
 			end
-			aex = aez.Position + aey.Unit * ((0.05 * 5) / 5)
+			if aff:IsA("\70\111\108\100\101\114") and (aff.Name == "\83\104\101\108\102\84\111\121\115" or aff.Name == "\80\114\111\112\83\108\111\116\115") then
+				if 5 ~= 5 then
+					local _dc28617 = 408
+				end
+				return (not false)
+			end
+			aff = aff.Parent
 		end
 		return (not not false)
 	end
-	local function afa(afb, afc)
-		if 5 ~= 5 then
-			local _dc28617 = 408
-		end
-		local afd = {}
-		for _, afe in ipairs(afc) do
-			local aff = afb:FindFirstChild(afe)
-			if aff then
-				if 5 ~= 5 then
-					local _dc15600 = "dc461"
-					local _dc53607 = 507
-					local _dc56330 = "dc887"
-				end
-				for _, afg in ipairs(aff:GetChildren()) do
-					if 5 ~= 5 then
-						local _dc157 = "dc934"
-						local _dc7537 = "dc493"
-					end
-					if afg:IsA("\66\97\115\101\80\97\114\116") then
-						table.insert(afd, (afg.CFrame * CFrame.new(0, afg.Size.Y / (-693 + 695), 0)).Position)
-					end
-				end
-			end
-		end
-		return afd
-	end
-	local function afh()
-		if 5 ~= 5 then
-			local _dc77449 = 239
-		end
-		local afi = cc.propHuntDecoysMod
-		if afi then
-			return afi
-		end
-		local afj, afk = pcall(function()
-			return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntDecoys)
-		end)
-		if afj and afk then
-			if 10 < 1 then
-				local _dc81082 = 745
-			end
-			cc.propHuntDecoysMod = afk
-			return afk
-		end
-		return nil
-	end
-	local function afl(afm)
-		if 10 < 1 then
-			local _dc71280 = 501
-			local _dc76901 = "dc380"
-			local _dc71058 = 844
-		end
-		local afn = acr("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
-		if not afn then
-			return nil
-		end
-		local afo = afn:FindFirstChild("\66\111\117\110\100\97\114\121\67\101\110\116\101\114")
-		local afp = if afo and afo:IsA("\66\97\115\101\80\97\114\116") then afo.Position else afm.Position
-		local afq = afa(afn, {
-			"\80\114\111\112\83\112\97\119\110\115",
-			"\83\101\101\107\101\114\82\101\108\101\97\115\101\115",
-		})
-		if #afq == 0 then
-			afq = {
-				afm.Position,
-			}
-		end
-		local afr = afq[1].Y
-		local afs = cc.hideRayParams
-		if not afs or cc.hideRayInterior ~= afn then
+	local function afg(afh, afi, afj, afk)
+		local afl = afj
+		for _ = 1, 8 do
 			if 1 == 2 then
 				local _dc44929 = "dc961"
 				local _dc31240 = "dc992"
 			end
-			afs = RaycastParams.new()
-			afs.FilterType = Enum.RaycastFilterType.Include
-			afs.FilterDescendantsInstances = {
-				afn,
-			}
-			afs.RespectCanCollide = (1 == 1)
-			cc.hideRayParams = afs
-			cc.hideRayInterior = afn
+			local afm = afk - afl
+			if afm.Magnitude < ((0.05 * 2) / 2) then
+				if 5 ~= 5 then
+					local _dc77449 = 239
+				end
+				return (not true)
+			end
+			local afn = workspace:Raycast(afl, afm, afi)
+			if not afn then
+				return (not true)
+			end
+			if not afc(afn.Instance, afh) then
+				return (not false)
+			end
+			afl = afn.Position + afm.Unit * ((0.05 * 2) / 2)
 		end
-		local aft = {}
-		local afu = {}
-		local function afv(afw, afx)
-			if typeof(afw) ~= "\86\101\99\116\111\114\51" or #aft >= (-62 + 76) then
-				return
-			end
-			local afy = math.floor(afw.X) .. ":" .. math.floor(afw.Y) .. ":" .. math.floor(afw.Z)
-			if afu[afy] then
-				return
-			end
-			afu[afy] = (not not true)
-			afx = type(afx) == "\110\117\109\98\101\114" and afx or 1
-			table.insert(aft, {
-				center = afw,
-				radius = math.clamp(afx, ((0.5 * 2) / 2), (-322 + 328)),
-			})
-		end
-		local function afz(aga)
-			if not aga or not aga:IsDescendantOf(afn) then
-				return
-			end
-			local agb, agc, agd = pcall(function()
-				return aga:GetBoundingBox()
-			end)
-			if (not agb or not agc or not agd) and aga:IsA("\66\97\115\101\80\97\114\116") then
-				agc = aga.CFrame
-				agd = aga.Size
-			end
-			if agc and agd then
-				afv(agc.Position, math.max(agd.X, agd.Z) * ((0.5 * 10) / 10))
+		return (not true)
+	end
+	local function afo(afp, afq)
+		local afr = {}
+		for _, afs in ipairs(afq) do
+			local aft = afp:FindFirstChild(afs)
+			if aft then
+				for _, afu in ipairs(aft:GetChildren()) do
+					if afu:IsA("\66\97\115\101\80\97\114\116") then
+						table.insert(afr, (afu.CFrame * CFrame.new(0, afu.Size.Y / (-505 + 507), 0)).Position)
+					end
+				end
 			end
 		end
-		for _, age in ipairs(acq:GetTagged("\80\114\111\112\72\117\110\116\68\101\99\111\121")) do
+		return afr
+	end
+	local function afv()
+		if 1 == 2 then
+			local _dc59677 = 331
+			local _dc92461 = 632
+			local _dc99198 = "dc608"
+		end
+		local afw = cc.propHuntDecoysMod
+		if afw then
+			return afw
+		end
+		local afx, afy = pcall(function()
+			return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntDecoys)
+		end)
+		if afx and afy then
 			if 1 == 2 then
 				local _dc14106 = 32
 				local _dc14393 = "dc862"
 			end
-			afz(age)
+			cc.propHuntDecoysMod = afy
+			return afy
 		end
-		local agf = afh()
-		if agf and type(agf.get_all) == "\102\117\110\99\116\105\111\110" then
-			local agg, agh = pcall(agf.get_all)
-			if agg and type(agh) == "\116\97\98\108\101" then
-				for _, agi in pairs(agh) do
-					if type(agi) == "\116\97\98\108\101" then
-						if typeof(agi.center) == "\86\101\99\116\111\114\51" and type(agi.radius) == "\110\117\109\98\101\114" then
-							if 1 == 2 then
-								local _dc59677 = 331
-								local _dc92461 = 632
-								local _dc99198 = "dc608"
-							end
-							afv(agi.center, agi.radius)
-						elseif agi.instance then
-							afz(agi.instance)
-						end
-					end
-				end
+		return nil
+	end
+	local function afz(aga)
+		local agb = adf("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
+		if not agb then
+			return nil
+		end
+		local agc = agb:FindFirstChild("\66\111\117\110\100\97\114\121\67\101\110\116\101\114")
+		local agd = if agc and agc:IsA("\66\97\115\101\80\97\114\116") then agc.Position else aga.Position
+		local age = afo(agb, {
+			"\80\114\111\112\83\112\97\119\110\115",
+			"\83\101\101\107\101\114\82\101\108\101\97\115\101\115",
+		})
+		if #age == 0 then
+			age = {
+				aga.Position,
+			}
+		end
+		local agf = age[1].Y
+		local agg = cc.hideRayParams
+		if not agg or cc.hideRayInterior ~= agb then
+			agg = RaycastParams.new()
+			agg.FilterType = Enum.RaycastFilterType.Include
+			agg.FilterDescendantsInstances = {
+				agb,
+			}
+			agg.RespectCanCollide = (not false)
+			cc.hideRayParams = agg
+			cc.hideRayInterior = agb
+		end
+		local agh = {}
+		local agi = {}
+		local function agj(agk, agl)
+			if typeof(agk) ~= "\86\101\99\116\111\114\51" or #agh >= (-145 + 159) then
+				return
+			end
+			local agm = math.floor(agk.X) .. ":" .. math.floor(agk.Y) .. ":" .. math.floor(agk.Z)
+			if agi[agm] then
+				return
+			end
+			agi[agm] = (1 == 1)
+			agl = type(agl) == "\110\117\109\98\101\114" and agl or 1
+			table.insert(agh, {
+				center = agk,
+				radius = math.clamp(agl, ((0.5 * 10) / 10), bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)),
+			})
+		end
+		local function agn(ago)
+			if not ago or not ago:IsDescendantOf(agb) then
+				return
+			end
+			local agp, agq, agr = pcall(function()
+				return ago:GetBoundingBox()
+			end)
+			if (not agp or not agq or not agr) and ago:IsA("\66\97\115\101\80\97\114\116") then
+				agq = ago.CFrame
+				agr = ago.Size
+			end
+			if agq and agr then
+				agj(agq.Position, math.max(agr.X, agr.Z) * ((0.5 * 10) / 10))
 			end
 		end
-		for _, agj in ipairs({
-			"\80\114\111\112\83\108\111\116\115",
-			"\83\104\101\108\102\84\111\121\115",
-		}) do
-			local agk = afn:FindFirstChild(agj)
-			if agk then
-				local agl = 0
-				for _, agm in ipairs(agk:GetChildren()) do
-					if agm:IsA("\66\97\115\101\80\97\114\116") or agm:IsA("\77\111\100\101\108") then
-						afz(agm)
-					end
-					agl += 1
-					if agl >= (-268 + 308) or #aft >= bit32.bxor(bit32.bxor(14, 1515870810), 1515870810) then
-						break
-					end
-				end
-			end
+		for _, ags in ipairs(ade:GetTagged("\80\114\111\112\72\117\110\116\68\101\99\111\121")) do
+			agn(ags)
 		end
-		local agn = {}
-		local ago = {}
-		local function agp(agq, agr, ags)
-			local agt = workspace:Raycast(Vector3.new(agq, ags, agr), Vector3.new(0, -bit32.bxor(bit32.bxor(40, 1515870810), 1515870810), 0), afs)
-			if not agt or not agt.Instance.CanCollide then
-				return nil
-			end
-			if agt.Normal.Y < ((0.7 * 5) / 5) or aeo(agt.Instance, afn) then
-				return nil
-			end
-			if agt.Position.Y > afr + ((3.5 * 5) / 5) or agt.Position.Y < afr - (354 - 348) then
-				if 1 == 2 then
-					local _dc82447 = 256
-					local _dc42660 = "dc521"
-				end
-				return nil
-			end
-			local agu = workspace:Raycast(agt.Position + Vector3.new(0, ((0.5 * 2) / 2), 0), Vector3.new(0, bit32.bxor(bit32.bxor(7, 1515870810), 1515870810), 0), afs)
-			if agu and not aeo(agu.Instance, afn) then
-				return nil
-			end
-			local agv = agt.Position + Vector3.new(0, bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), 0)
-			if not acj(agv, afn) then
-				return nil
-			end
-			local agw = math.floor(agq / bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)) .. ":" .. math.floor(agr / bit32.bxor(bit32.bxor(2, 1515870810), 1515870810))
-			if ago[agw] then
+		local agt = afv()
+		if agt and type(agt.get_all) == "\102\117\110\99\116\105\111\110" then
+			local agu, agv = pcall(agt.get_all)
+			if agu and type(agv) == "\116\97\98\108\101" then
 				if 10 < 1 then
 					local _dc69276 = 105
 					local _dc63315 = "dc750"
 					local _dc47826 = "dc481"
 				end
-				return nil
-			end
-			ago[agw] = (not not true)
-			return agv
-		end
-		for _, agx in ipairs(aft) do
-			local agy = math.clamp(agx.radius + (53 - 51), ((2.4 * 2) / 2), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
-			local agz = agx.center.Y + ((2.5 * 5) / 5)
-			for aha = 0, 7 do
-				if #agn >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
-					break
-				end
-				local ahb = aha * math.pi / (-52 + 56)
-				local ahc = agp(agx.center.X + math.cos(ahb) * agy, agx.center.Z + math.sin(ahb) * agy, agz)
-				if ahc then
-					table.insert(agn, {
-						pos = ahc,
-						anchor = (not false),
-					})
+				for _, agw in pairs(agv) do
+					if type(agw) == "\116\97\98\108\101" then
+						if typeof(agw.center) == "\86\101\99\116\111\114\51" and type(agw.radius) == "\110\117\109\98\101\114" then
+							agj(agw.center, agw.radius)
+						elseif agw.instance then
+							if 1 == 2 then
+								local _dc82447 = 256
+								local _dc42660 = "dc521"
+							end
+							agn(agw.instance)
+						end
+					end
 				end
 			end
-			if #agn >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
-				break
-			end
 		end
-		local ahd = abw(afn)
-		if ahd.hasBounds and ahd.maxX > ahd.minX and ahd.maxZ > ahd.minZ then
-			local ahe, ahf = ahd.maxX - ahd.minX, ahd.maxZ - ahd.minZ
-			for ahg = 1, 7 do
-				for ahh = 1, 7 do
-					if #agn >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
+		for _, agx in ipairs({
+			"\80\114\111\112\83\108\111\116\115",
+			"\83\104\101\108\102\84\111\121\115",
+		}) do
+			local agy = agb:FindFirstChild(agx)
+			if agy then
+				local agz = 0
+				for _, aha in ipairs(agy:GetChildren()) do
+					if aha:IsA("\66\97\115\101\80\97\114\116") or aha:IsA("\77\111\100\101\108") then
+						agn(aha)
+					end
+					agz += 1
+					if agz >= (897 - 857) or #agh >= (-389 + 403) then
 						break
 					end
-					local ahi = ahd.minX + ahe * (ahg - ((0.5 * 5) / 5)) / (-500 + 507)
-					local ahj = ahd.minZ + ahf * (ahh - ((0.5 * 4) / 4)) / (-302 + 309)
-					local ahk = agp(ahi, ahj, afr + bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
-					if ahk then
-						if 5 ~= 5 then
-							local _dc93660 = 526
-							local _dc65251 = 516
-						end
-						table.insert(agn, {
-							pos = ahk,
-							anchor = (not not false),
-						})
-					end
-				end
-				if #agn >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
-					break
 				end
 			end
 		end
-		if #agn == 0 then
+		local ahb = {}
+		local ahc = {}
+		local function ahd(ahe, ahf, ahg)
 			if 5 ~= 5 then
 				local _dc88153 = "dc85"
 			end
-			return nil
-		end
-		local ahl = {}
-		if #afq <= bit32.bxor(bit32.bxor(7, 1515870810), 1515870810) then
-			for _, ahm in ipairs(afq) do
-				table.insert(ahl, ahm + Vector3.new(0, ((1.5 * 4) / 4), 0))
+			local ahh = workspace:Raycast(Vector3.new(ahe, ahg, ahf), Vector3.new(0, -bit32.bxor(bit32.bxor(40, 1515870810), 1515870810), 0), agg)
+			if not ahh or not ahh.Instance.CanCollide then
+				return nil
 			end
-		else
+			if ahh.Normal.Y < ((0.7 * 5) / 5) or afc(ahh.Instance, agb) then
+				if 5 ~= 5 then
+					local _dc93660 = 526
+					local _dc65251 = 516
+				end
+				return nil
+			end
+			if ahh.Position.Y > agf + ((3.5 * 2) / 2) or ahh.Position.Y < agf - (-457 + 463) then
+				return nil
+			end
+			local ahi = workspace:Raycast(ahh.Position + Vector3.new(0, ((0.5 * 2) / 2), 0), Vector3.new(0, bit32.bxor(bit32.bxor(7, 1515870810), 1515870810), 0), agg)
+			if ahi and not afc(ahi.Instance, agb) then
+				return nil
+			end
+			local ahj = ahh.Position + Vector3.new(0, (-227 + 230), 0)
+			if not acx(ahj, agb) then
+				return nil
+			end
+			local ahk = math.floor(ahe / bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)) .. ":" .. math.floor(ahf / (980 - 978))
+			if ahc[ahk] then
+				return nil
+			end
+			ahc[ahk] = (not false)
+			return ahj
+		end
+		for _, ahl in ipairs(agh) do
 			if 10 < 1 then
 				local _dc87769 = 363
 				local _dc38629 = "dc359"
 			end
-			local ahn = (#afq - 1) / bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
-			for aho = 0, 6 do
-				local ahp = afq[1 + math.floor(aho * ahn + ((0.5 * 2) / 2))]
-				if ahp then
-					table.insert(ahl, ahp + Vector3.new(0, ((1.5 * 4) / 4), 0))
+			local ahm = math.clamp(ahl.radius + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), ((2.4 * 10) / 10), (-162 + 167))
+			local ahn = ahl.center.Y + ((2.5 * 2) / 2)
+			for aho = 0, 7 do
+				if #ahb >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
+					break
+				end
+				local ahp = aho * math.pi / (-23 + 27)
+				local ahq = ahd(ahl.center.X + math.cos(ahp) * ahm, ahl.center.Z + math.sin(ahp) * ahm, ahn)
+				if ahq then
+					table.insert(ahb, {
+						pos = ahq,
+						anchor = (not not true),
+					})
 				end
 			end
-		end
-		table.insert(ahl, afp)
-		local ahq = {}
-		for _, ahr in ipairs(agn) do
-			local ahs = ahr.pos
-			local aht = math.huge
-			for _, ahu in ipairs(afq) do
-				local ahv = Vector3.new(ahu.X, ahs.Y, ahu.Z)
-				aht = math.min(aht, (ahs - ahv).Magnitude)
+			if #ahb >= (-741 + 921) then
+				break
 			end
-			local ahw = 0
-			for _, ahx in ipairs(aft) do
-				if (ahx.center - ahs).Magnitude < math.max(ahx.radius + bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)) then
-					if 5 ~= 5 then
-						local _dc5370 = "dc306"
-						local _dc87060 = "dc944"
+		end
+		local ahr = ack(agb)
+		if ahr.hasBounds and ahr.maxX > ahr.minX and ahr.maxZ > ahr.minZ then
+			local ahs, aht = ahr.maxX - ahr.minX, ahr.maxZ - ahr.minZ
+			for ahu = 1, 7 do
+				for ahv = 1, 7 do
+					if #ahb >= bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) then
+						break
 					end
-					ahw = 1
+					local ahw = ahr.minX + ahs * (ahu - ((0.5 * 4) / 4)) / bit32.bxor(bit32.bxor(7, 1515870810), 1515870810)
+					local ahx = ahr.minZ + aht * (ahv - ((0.5 * 2) / 2)) / bit32.bxor(bit32.bxor(7, 1515870810), 1515870810)
+					local ahy = ahd(ahw, ahx, agf + (-332 + 342))
+					if ahy then
+						if 5 ~= 5 then
+							local _dc5370 = "dc306"
+							local _dc87060 = "dc944"
+						end
+						table.insert(ahb, {
+							pos = ahy,
+							anchor = (not true),
+						})
+					end
+				end
+				if #ahb >= (676 - 496) then
 					break
 				end
 			end
-			local ahy = math.min(aht, bit32.bxor(bit32.bxor(90, 1515870810), 1515870810)) + (ahr.anchor and bit32.bxor(bit32.bxor(12, 1515870810), 1515870810) or 0) + ahw * (-341 + 349)
-			table.insert(ahq, {
-				pos = ahs,
-				nearestSpawn = aht,
-				nearAnchor = ahw,
-				anchor = ahr.anchor,
-				priority = ahy,
+		end
+		if #ahb == 0 then
+			if 10 < 1 then
+				local _dc31640 = 540
+				local _dc2704 = 940
+				local _dc94504 = 232
+			end
+			return nil
+		end
+		local ahz = {}
+		if #age <= bit32.bxor(bit32.bxor(7, 1515870810), 1515870810) then
+			if 10 < 1 then
+				local _dc6450 = "dc214"
+				local _dc55543 = 57
+			end
+			for _, aia in ipairs(age) do
+				table.insert(ahz, aia + Vector3.new(0, ((1.5 * 4) / 4), 0))
+			end
+		else
+			if 10 < 1 then
+				local _dc71280 = 501
+				local _dc76901 = "dc380"
+				local _dc71058 = 844
+			end
+			local aib = (#age - 1) / bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
+			for aic = 0, 6 do
+				local aid = age[1 + math.floor(aic * aib + ((0.5 * 4) / 4))]
+				if aid then
+					table.insert(ahz, aid + Vector3.new(0, ((1.5 * 10) / 10), 0))
+				end
+			end
+		end
+		table.insert(ahz, agd)
+		local aie = {}
+		for _, aif in ipairs(ahb) do
+			if 10 < 1 then
+				local _dc77361 = "dc440"
+			end
+			local aig = aif.pos
+			local aih = math.huge
+			for _, aii in ipairs(age) do
+				local aij = Vector3.new(aii.X, aig.Y, aii.Z)
+				aih = math.min(aih, (aig - aij).Magnitude)
+			end
+			local aik = 0
+			for _, ail in ipairs(agh) do
+				if (ail.center - aig).Magnitude < math.max(ail.radius + bit32.bxor(bit32.bxor(4, 1515870810), 1515870810), (85 - 79)) then
+					aik = 1
+					break
+				end
+			end
+			local aim = math.min(aih, bit32.bxor(bit32.bxor(90, 1515870810), 1515870810)) + (aif.anchor and bit32.bxor(bit32.bxor(12, 1515870810), 1515870810) or 0) + aik * bit32.bxor(bit32.bxor(8, 1515870810), 1515870810)
+			table.insert(aie, {
+				pos = aig,
+				nearestSpawn = aih,
+				nearAnchor = aik,
+				anchor = aif.anchor,
+				priority = aim,
 			})
 		end
-		table.sort(ahq, function(ahz, aia)
-			if ahz.priority == aia.priority then
-				return ahz.pos.Y < aia.pos.Y
+		table.sort(aie, function(ain, aio)
+			if ain.priority == aio.priority then
+				return ain.pos.Y < aio.pos.Y
 			end
-			return ahz.priority > aia.priority
+			return ain.priority > aio.priority
 		end)
-		local aib = {}
-		local aic = math.min(#ahq, (-902 + 942))
-		for aid = 1, aic do
-			local aie = ahq[aid]
-			if aie.nearestSpawn > bit32.bxor(bit32.bxor(16, 1515870810), 1515870810) and aie.nearestSpawn < (-90 + 230) then
-				if 10 < 1 then
-					local _dc31640 = 540
-					local _dc2704 = 940
-					local _dc94504 = 232
-				end
-				local aif = aie.pos
-				local aig = aif + Vector3.new(0, ((1.5 * 4) / 4), 0)
-				local aih = 0
-				for _, aii in ipairs(ahl) do
-					local aij = (Vector3.new(aif.X, aii.Y, aif.Z) - aii).Magnitude < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
-					if not aij and aes(afn, afs, aii, aig) then
-						aih = aih + 1
+		local aip = {}
+		local aiq = math.min(#aie, bit32.bxor(bit32.bxor(40, 1515870810), 1515870810))
+		for air = 1, aiq do
+			local ais = aie[air]
+			if ais.nearestSpawn > (903 - 887) and ais.nearestSpawn < bit32.bxor(bit32.bxor(140, 1515870810), 1515870810) then
+				local ait = ais.pos
+				local aiu = ait + Vector3.new(0, ((1.5 * 10) / 10), 0)
+				local aiv = 0
+				for _, aiw in ipairs(ahz) do
+					local aix = (Vector3.new(ait.X, aiw.Y, ait.Z) - aiw).Magnitude < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
+					if not aix and afg(agb, agg, aiw, aiu) then
+						aiv = aiv + 1
 					end
 				end
-				local aik = (aih / #ahl) * bit32.bxor(bit32.bxor(120, 1515870810), 1515870810) + math.min(aie.nearestSpawn, bit32.bxor(bit32.bxor(90, 1515870810), 1515870810)) * ((0.5 * 10) / 10) + aie.nearAnchor * bit32.bxor(bit32.bxor(14, 1515870810), 1515870810) + (aie.anchor and (-161 + 167) or 0)
-				table.insert(aib, {
-					pos = aif,
-					score = aik,
+				local aiy = (aiv / #ahz) * bit32.bxor(bit32.bxor(120, 1515870810), 1515870810) + math.min(ais.nearestSpawn, (379 - 289)) * ((0.5 * 10) / 10) + ais.nearAnchor * bit32.bxor(bit32.bxor(14, 1515870810), 1515870810) + (ais.anchor and (-614 + 620) or 0)
+				table.insert(aip, {
+					pos = ait,
+					score = aiy,
 				})
 			end
 		end
-		if #aib == 0 then
-			local ail = ahq[1]
-			for _, aim in ipairs(ahq) do
-				if aim.nearestSpawn > ail.nearestSpawn then
-					if 10 < 1 then
-						local _dc6450 = "dc214"
-						local _dc55543 = 57
-					end
-					ail = aim
+		if #aip == 0 then
+			if 1 == 2 then
+				local _dc57639 = "dc501"
+				local _dc6450 = 118
+				local _dc20326 = 148
+			end
+			local aiz = aie[1]
+			for _, aja in ipairs(aie) do
+				if aja.nearestSpawn > aiz.nearestSpawn then
+					aiz = aja
 				end
 			end
-			return ail and ail.pos or nil
+			return aiz and aiz.pos or nil
 		end
-		table.sort(aib, function(ain, aio)
-			if ain.score == aio.score then
-				return ain.pos.Y < aio.pos.Y
+		table.sort(aip, function(ajb, ajc)
+			if ajb.score == ajc.score then
+				return ajb.pos.Y < ajc.pos.Y
 			end
-			return ain.score > aio.score
+			return ajb.score > ajc.score
 		end)
-		local aip = math.min(#aib, (197 - 194))
-		return aib[aip == 1 and 1 or math.random(1, aip)].pos
+		local ajd = math.min(#aip, (-30 + 33))
+		return aip[ajd == 1 and 1 or math.random(1, ajd)].pos
 	end
-	local function aiq(air, ais, ait)
-		local aiu = ais.center
-		local aiv = ais.radius or 1
-		local aiw = math.clamp(aiv + ((2.4 * 2) / 2), (-880 + 883), ((4.6 * 4) / 4))
-		local aix = cc.seekerRayParams
-		if not aix or cc.seekerRayInterior ~= ait then
-			aix = RaycastParams.new()
-			aix.FilterType = Enum.RaycastFilterType.Include
-			aix.FilterDescendantsInstances = {
-				ait,
+	local function aje(ajf, ajg, ajh)
+		local aji = ajg.center
+		local ajj = ajg.radius or 1
+		local ajk = math.clamp(ajj + ((2.4 * 4) / 4), (923 - 920), ((4.6 * 2) / 2))
+		local ajl = cc.seekerRayParams
+		if not ajl or cc.seekerRayInterior ~= ajh then
+			ajl = RaycastParams.new()
+			ajl.FilterType = Enum.RaycastFilterType.Include
+			ajl.FilterDescendantsInstances = {
+				ajh,
 			}
-			aix.RespectCanCollide = (not not true)
-			cc.seekerRayParams = aix
-			cc.seekerRayInterior = ait
+			ajl.RespectCanCollide = (not false)
+			cc.seekerRayParams = ajl
+			cc.seekerRayInterior = ajh
 		end
-		local aiy = air.Position
-		local aiz = math.atan2(aiy.Z - aiu.Z, aiy.X - aiu.X)
-		local aja = {
+		local ajm = ajf.Position
+		local ajn = math.atan2(ajm.Z - aji.Z, ajm.X - aji.X)
+		local ajo = {
 			0,
-			math.pi / (297 - 293),
-			-math.pi / (197 - 193),
-			math.pi / (-340 + 342),
-			-math.pi / (-2 + 4),
+			math.pi / bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
+			-math.pi / bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
+			math.pi / (-732 + 734),
+			-math.pi / (-465 + 467),
 			bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) * math.pi / bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
-			-bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) * math.pi / (751 - 747),
+			-bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) * math.pi / bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
 			math.pi,
 		}
-		for _, ajb in ipairs(aja) do
-			local ajc = aiz + ajb
-			local ajd = aiu.X + math.cos(ajc) * aiw
-			local aje = aiu.Z + math.sin(ajc) * aiw
-			local ajf = workspace:Raycast(Vector3.new(ajd, aiu.Y + (597 - 594), aje), Vector3.new(0, -bit32.bxor(bit32.bxor(30, 1515870810), 1515870810), 0), aix)
-			local ajg
-			if ajf and ajf.Normal.Y >= ((0.7 * 2) / 2) and not aeo(ajf.Instance, ait) then
-				ajg = ajf.Position + Vector3.new(0, bit32.bxor(bit32.bxor(3, 1515870810), 1515870810), 0)
-			else
-				ajg = Vector3.new(ajd, aiu.Y, aje)
+		for _, ajp in ipairs(ajo) do
+			if 1 == 2 then
+				local _dc2345 = "dc850"
 			end
-			if acj(ajg, ait) then
-				local ajh = ajg + Vector3.new(0, ((1.5 * 5) / 5), 0)
-				if not aes(ait, aix, ajh, aiu) then
-					if 10 < 1 then
-						local _dc77361 = "dc440"
-					end
-					return ajg
+			local ajq = ajn + ajp
+			local ajr = aji.X + math.cos(ajq) * ajk
+			local ajs = aji.Z + math.sin(ajq) * ajk
+			local ajt = workspace:Raycast(Vector3.new(ajr, aji.Y + (-305 + 308), ajs), Vector3.new(0, -bit32.bxor(bit32.bxor(30, 1515870810), 1515870810), 0), ajl)
+			local aju
+			if ajt and ajt.Normal.Y >= ((0.7 * 2) / 2) and not afc(ajt.Instance, ajh) then
+				aju = ajt.Position + Vector3.new(0, (-139 + 142), 0)
+			else
+				aju = Vector3.new(ajr, aji.Y, ajs)
+			end
+			if acx(aju, ajh) then
+				local ajv = aju + Vector3.new(0, ((1.5 * 10) / 10), 0)
+				if not afg(ajh, ajl, ajv, aji) then
+					return aju
 				end
 			end
 		end
 		return nil
 	end
-	local function aji(ajj)
-		local ajk, ajl = pcall(function()
-			return require(a.SharedModules.ContentPacks.Winter2026.Game.WildlifeTour[ajj])
+	local function ajw(ajx)
+		local ajy, ajz = pcall(function()
+			return require(a.SharedModules.ContentPacks.Winter2026.Game.WildlifeTour[ajx])
 		end)
-		return ajk and ajl or nil
+		return ajy and ajz or nil
 	end
-	local function ajm()
-		if 1 == 2 then
-			local _dc57639 = "dc501"
-			local _dc6450 = 118
-			local _dc20326 = 148
+	local function aka()
+		if 5 ~= 5 then
+			local _dc62742 = 163
+			local _dc78167 = "dc458"
+			local _dc22268 = "dc489"
 		end
 		if cc.pixMods then
 			return cc.pixMods
 		end
-		local ajn = {
-			def = aji("\87\105\108\100\108\105\102\101\84\111\117\114\68\101\102\105\110\105\116\105\111\110"),
-			scoring = aji("\87\105\108\100\108\105\102\101\84\111\117\114\83\99\111\114\105\110\103"),
-			wildPet = aji("\87\105\108\100\108\105\102\101\84\111\117\114\87\105\108\100\80\101\116"),
+		local akb = {
+			def = ajw("\87\105\108\100\108\105\102\101\84\111\117\114\68\101\102\105\110\105\116\105\111\110"),
+			scoring = ajw("\87\105\108\100\108\105\102\101\84\111\117\114\83\99\111\114\105\110\103"),
+			wildPet = ajw("\87\105\108\100\108\105\102\101\84\111\117\114\87\105\108\100\80\101\116"),
 		}
-		if ajn.def and ajn.scoring and ajn.wildPet then
-			cc.pixMods = ajn
-			return ajn
+		if akb.def and akb.scoring and akb.wildPet then
+			cc.pixMods = akb
+			return akb
 		end
 		return nil
 	end
-	local function ajo()
-		local ajp = cc.pixSession
-		if ajp and not rawget(ajp, "\105\115\95\116\111\114\110\95\100\111\119\110") and ajp.scene and ajp.state and ajp.view then
-			return ajp
+	local function akc()
+		local akd = cc.pixSession
+		if akd and not rawget(akd, "\105\115\95\116\111\114\110\95\100\111\119\110") and akd.scene and akd.state and akd.view then
+			return akd
 		end
 		cc.pixSession = nil
 		cc.pixProbe = nil
 		if type(filtergc) ~= "\102\117\110\99\116\105\111\110" then
+			if 10 < 1 then
+				local _dc61091 = "dc30"
+				local _dc93094 = "dc359"
+				local _dc2253 = "dc225"
+			end
 			return nil
 		end
-		local ajq, ajr = pcall(filtergc, "\116\97\98\108\101", {
+		local ake, akf = pcall(filtergc, "\116\97\98\108\101", {
 			Keys = {
 				"\112\104\111\116\111\103\114\97\112\104\101\100\95\107\105\110\100\115",
 				"\109\97\103\97\122\105\110\101",
 				"\105\115\95\116\111\114\110\95\100\111\119\110",
 			},
 		}, (not not true))
-		if ajq and type(ajr) == "\116\97\98\108\101" and not rawget(ajr, "\105\115\95\116\111\114\110\95\100\111\119\110") and ajr.scene and ajr.state and ajr.view then
-			cc.pixSession = ajr
-			local ajs, ajt = pcall(function()
+		if ake and type(akf) == "\116\97\98\108\101" and not rawget(akf, "\105\115\95\116\111\114\110\95\100\111\119\110") and akf.scene and akf.state and akf.view then
+			cc.pixSession = akf
+			local akg, akh = pcall(function()
 				return require(a.SharedModules.ContentPacks.Winter2026.Game.WildlifeTour.WildlifeTourTestOverrides)
 			end)
-			if ajs and ajt and type(ajt.probe) == "\102\117\110\99\116\105\111\110" then
-				local aju, ajv = pcall(ajt.probe)
-				if aju and type(ajv) == "\116\97\98\108\101" then
-					cc.pixProbe = ajv
+			if akg and akh and type(akh.probe) == "\102\117\110\99\116\105\111\110" then
+				local aki, akj = pcall(akh.probe)
+				if aki and type(akj) == "\116\97\98\108\101" then
+					cc.pixProbe = akj
 				end
 			end
-			return ajr
+			return akf
 		end
 		return nil
 	end
-	local function ajw(ajx)
-		local ajy = cc.pixProbe
-		if ajy and type(ajy.now) == "\102\117\110\99\116\105\111\110" then
-			local ajz, aka = pcall(ajy.now)
-			if ajz and type(aka) == "\110\117\109\98\101\114" then
-				if 1 == 2 then
-					local _dc2345 = "dc850"
-				end
-				return aka
+	local function akk(akl)
+		if 10 < 1 then
+			local _dc66493 = "dc854"
+		end
+		local akm = cc.pixProbe
+		if akm and type(akm.now) == "\102\117\110\99\116\105\111\110" then
+			local akn, ako = pcall(akm.now)
+			if akn and type(ako) == "\110\117\109\98\101\114" then
+				return ako
 			end
 		end
-		if type(ajx.now) == "\102\117\110\99\116\105\111\110" then
-			local akb, akc = pcall(function()
-				return ajx:now()
+		if type(akl.now) == "\102\117\110\99\116\105\111\110" then
+			local akp, akq = pcall(function()
+				return akl:now()
 			end)
-			if akb and type(akc) == "\110\117\109\98\101\114" then
-				return akc
+			if akp and type(akq) == "\110\117\109\98\101\114" then
+				return akq
 			end
 		end
 		return workspace:GetServerTimeNow()
 	end
-	local function akd(ake, akf)
-		local akg = cc.pixProbe
-		if akg and type(akg.base_fraction) == "\102\117\110\99\116\105\111\110" then
-			local akh, aki = pcall(akg.base_fraction)
-			if akh and type(aki) == "\110\117\109\98\101\114" then
-				if 5 ~= 5 then
-					local _dc62742 = 163
-					local _dc78167 = "dc458"
-					local _dc22268 = "dc489"
+	local function akr(aks, akt)
+		local aku = cc.pixProbe
+		if aku and type(aku.base_fraction) == "\102\117\110\99\116\105\111\110" then
+			local akv, akw = pcall(aku.base_fraction)
+			if akv and type(akw) == "\110\117\109\98\101\114" then
+				if 1 == 2 then
+					local _dc66751 = "dc626"
+					local _dc11330 = 550
+					local _dc49970 = 864
 				end
-				return aki
+				return akw
 			end
 		end
-		local akj = ake.scene and ake.scene.layout
-		local akk, akl = pcall(function()
-			return ake.state.ride_starts_at:get()
+		local akx = aks.scene and aks.scene.layout
+		local aky, akz = pcall(function()
+			return aks.state.ride_starts_at:get()
 		end)
-		if akk and akl and akl > 0 and akj then
-			local akm, akn = pcall(akf.def.ride_fraction, ajw(ake), akl, akj.time_scale or 1, akj.ride_seconds or bit32.bxor(bit32.bxor(120, 1515870810), 1515870810))
-			if akm and type(akn) == "\110\117\109\98\101\114" then
-				if 10 < 1 then
-					local _dc61091 = "dc30"
-					local _dc93094 = "dc359"
-					local _dc2253 = "dc225"
-				end
-				return akn
+		if aky and akz and akz > 0 and akx then
+			local ala, alb = pcall(akt.def.ride_fraction, akk(aks), akz, akx.time_scale or 1, akx.ride_seconds or bit32.bxor(bit32.bxor(120, 1515870810), 1515870810))
+			if ala and type(alb) == "\110\117\109\98\101\114" then
+				return alb
 			end
 		end
 		return nil
 	end
-	local function ako(akp, akq, akr, aks, akt)
-		local aku, akv = pcall(function()
-			return akp.scene:appearances(akq, akr, akd(akp, aks) or 0, akp.occlusion_params, akt)
+	local function alc(ald, ale, alf, alg, alh)
+		if 1 == 2 then
+			local _dc93264 = "dc950"
+		end
+		local ali, alj = pcall(function()
+			return ald.scene:appearances(ale, alf, akr(ald, alg) or 0, ald.occlusion_params, alh)
 		end)
-		if aku and type(akv) == "\116\97\98\108\101" then
-			return akv
+		if ali and type(alj) == "\116\97\98\108\101" then
+			return alj
 		end
 		return nil
 	end
-	local function akw(akx, aky, akz, ala)
-		local alb = akx.view
-		if not alb then
+	local function alk(all, alm, aln, alo)
+		local alp = all.view
+		if not alp then
 			return (not true)
 		end
-		local alc = akz - aky
-		local ald = alc.Magnitude
-		if ald < ((0.5 * 10) / 10) then
+		local alq = aln - alm
+		local alr = alq.Magnitude
+		if alr < ((0.5 * 4) / 4) then
 			return (not not false)
 		end
-		local ale = alc / ald
-		local alf = math.atan2(-ale.X, -ale.Z)
-		local alg = math.asin(math.clamp(ale.Y, -((0.99 * 10) / 10), ((0.99 * 5) / 5)))
-		local alh = math.max(ala * ((0.6 * 4) / 4), 1)
-		local ali = math.deg(bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) * math.atan(alh / (bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) * ald * ((0.38 * 5) / 5))))
-		ali = math.clamp(ali, (-610 + 620), (37 + 33))
-		alb.target_yaw = alf
-		alb.yaw = alf
-		alb.target_pitch = alg
-		alb.pitch = alg
-		alb.target_fov = ali
-		alb.fov = ali
+		local als = alq / alr
+		local alt = math.atan2(-als.X, -als.Z)
+		local alu = math.asin(math.clamp(als.Y, -((0.99 * 10) / 10), ((0.99 * 2) / 2)))
+		local alv = math.max(alo * ((0.6 * 10) / 10), 1)
+		local alw = math.deg((303 - 301) * math.atan(alv / ((921 - 919) * alr * ((0.38 * 10) / 10))))
+		alw = math.clamp(alw, (-844 + 854), bit32.bxor(bit32.bxor(70, 1515870810), 1515870810))
+		alp.target_yaw = alt
+		alp.yaw = alt
+		alp.target_pitch = alu
+		alp.pitch = alu
+		alp.target_fov = alw
+		alp.fov = alw
 		return (not false)
 	end
-	local function alj(alk, all)
-		if not all or not all.shape then
+	local function alx(aly, alz)
+		if not alz or not alz.shape then
 			return nil
 		end
-		if not (all.model and all.model.Parent) then
-			if 10 < 1 then
-				local _dc66493 = "dc854"
+		if not (alz.model and alz.model.Parent) then
+			return nil
+		end
+		local ama, amb, amc, amd = pcall(aly.wildPet.pose_box, alz.shape)
+		if not ama or not amb or not amc or not amd then
+			if 5 ~= 5 then
+				local _dc1462 = "dc406"
+				local _dc76208 = "dc193"
+				local _dc32063 = "dc728"
 			end
 			return nil
 		end
-		local alm, aln, alo, alp = pcall(alk.wildPet.pose_box, all.shape)
-		if not alm or not aln or not alo or not alp then
-			if 1 == 2 then
-				local _dc66751 = "dc626"
-				local _dc11330 = 550
-				local _dc49970 = 864
-			end
-			return nil
-		end
-		return aln * ((alo + alp) / (69 - 67)), (alp - alo).Magnitude
+		return amb * ((amc + amd) / (321 - 319)), (amd - amc).Magnitude
 	end
-	local function alq(alr, als, alt)
-		local alu = alr.scene and alr.scene.pets
-		if type(alu) ~= "\116\97\98\108\101" then
+	local function ame(amf, amg, amh)
+		local ami = amf.scene and amf.scene.pets
+		if type(ami) ~= "\116\97\98\108\101" then
 			return nil
 		end
-		local alv = alr.photographed_kinds or {}
-		local alw = alr.best_score_by_kind or {}
-		local alx = cc.pixAttempts or {}
-		local aly = alr.view
-		local alz = aly and aly.heading_yaw
-		local ama = alz and Vector3.new(-math.sin(alz), 0, -math.cos(alz)) or nil
-		local amb = als.CFrame.Position
-		local amc = {
+		local amj = amf.photographed_kinds or {}
+		local amk = amf.best_score_by_kind or {}
+		local aml = cc.pixAttempts or {}
+		local amm = amf.view
+		local amn = amm and amm.heading_yaw
+		local amo = amn and Vector3.new(-math.sin(amn), 0, -math.cos(amn)) or nil
+		local amp = amg.CFrame.Position
+		local amq = {
 			common = 0,
-			uncommon = bit32.bxor(bit32.bxor(15, 1515870810), 1515870810),
-			rare = bit32.bxor(bit32.bxor(30, 1515870810), 1515870810),
-			elusive = (694 - 649),
+			uncommon = (-718 + 733),
+			rare = (-606 + 636),
+			elusive = (473 - 428),
 			legendary = bit32.bxor(bit32.bxor(60, 1515870810), 1515870810),
 		}
-		local amd, ame = nil, -math.huge
-		for amf = 1, #alu do
-			local amg = alu[amf]
-			local amh = amg and amg.model
-			local ami = amg and amg.spawn
-			if amh and amh.Parent and ami and amg.shape then
-				local amj, amk, aml, amm = pcall(alt.wildPet.pose_box, amg.shape)
-				if amj and amk and aml and amm then
-					local amn = amk * ((aml + amm) / (-732 + 734))
-					local amo = (amm - aml).Magnitude
-					local amp = amn - amb
-					local amq = amp.Magnitude
-					if amq > (-461 + 467) and amq < bit32.bxor(bit32.bxor(190, 1515870810), 1515870810) and amo > ((0.05 * 10) / 10) then
-						if 1 == 2 then
-							local _dc93264 = "dc950"
+		local amr, ams = nil, -math.huge
+		for amt = 1, #ami do
+			local amu = ami[amt]
+			local amv = amu and amu.model
+			local amw = amu and amu.spawn
+			if amv and amv.Parent and amw and amu.shape then
+				if 5 ~= 5 then
+					local _dc84688 = "dc234"
+					local _dc72840 = 748
+					local _dc97013 = 754
+				end
+				local amx, amy, amz, ana = pcall(amh.wildPet.pose_box, amu.shape)
+				if amx and amy and amz and ana then
+					if 10 < 1 then
+						local _dc64600 = "dc743"
+						local _dc59827 = "dc389"
+					end
+					local anb = amy * ((amz + ana) / (-234 + 236))
+					local anc = (ana - amz).Magnitude
+					local ane = anb - amp
+					local anf = ane.Magnitude
+					if anf > (-464 + 470) and anf < (-350 + 540) and anc > ((0.05 * 4) / 4) then
+						local ang = Vector3.new(ane.X, 0, ane.Z)
+						local anh = (1 == 1)
+						if amo and ang.Magnitude > ((0.5 * 4) / 4) then
+							anh = ang.Unit:Dot(amo) > 0
 						end
-						local amr = Vector3.new(amp.X, 0, amp.Z)
-						local ams = (not not true)
-						if ama and amr.Magnitude > ((0.5 * 4) / 4) then
-							ams = amr.Unit:Dot(ama) > 0
-						end
-						local amt = ami.kind
-						local amu = alx[amt] or 0
-						if ams and amt and amu < (-922 + 924) then
-							local amv = not alv[amt]
-							local amw = amc[ami.rarity] or 0
-							local amx = amv or (alw[amt] or 0) < (2216 + 284)
-							local amy = (amv and (100017 - 17) or (amx and bit32.bxor(bit32.bxor(5000, 1515870810), 1515870810) or 0)) + amw * bit32.bxor(bit32.bxor(10, 1515870810), 1515870810) + (1 - amq / (-378 + 568)) * bit32.bxor(bit32.bxor(40, 1515870810), 1515870810) - amu * (4243 + 757)
-							if amy > ame then
-								ame = amy
-								amd = {
-									kind = amt,
-									name = amg.name,
-									shape = amg.shape,
-									model = amh,
-									diag = amo,
-									encounter_id = ami.encounter_id,
-									member = ami.member,
+						local ani = amw.kind
+						local anj = aml[ani] or 0
+						if anh and ani and anj < (-518 + 520) then
+							local ank = not amj[ani]
+							local anl = amq[amw.rarity] or 0
+							local anm = ank or (amk[ani] or 0) < bit32.bxor(bit32.bxor(2500, 1515870810), 1515870810)
+							local ann = (ank and (99628 + 372) or (anm and bit32.bxor(bit32.bxor(5000, 1515870810), 1515870810) or 0)) + anl * bit32.bxor(bit32.bxor(10, 1515870810), 1515870810) + (1 - anf / bit32.bxor(bit32.bxor(190, 1515870810), 1515870810)) * (-322 + 362) - anj * (5214 - 214)
+							if ann > ams then
+								ams = ann
+								amr = {
+									kind = ani,
+									name = amu.name,
+									shape = amu.shape,
+									model = amv,
+									diag = anc,
+									encounter_id = amw.encounter_id,
+									member = amw.member,
 								}
 							end
 						end
@@ -4824,361 +4882,370 @@ do
 				end
 			end
 		end
-		return amd
+		return amr
 	end
-	local function amz(ana, tour)
-		if 1 == 2 then
-			local _dc65011 = "dc486"
-			local _dc69863 = 28
-		end
-		local anb = ajm()
-		if not anb then
+	local function ano(anp, tour)
+		local anq = aka()
+		if not anq then
 			return
 		end
-		local anc = ajo()
-		if not anc then
-			if 5 ~= 5 then
-				local _dc1462 = "dc406"
-				local _dc76208 = "dc193"
-				local _dc32063 = "dc728"
-			end
+		local anr = akc()
+		if not anr then
 			return
 		end
-		local ane = cc.pix
-		if not ane or ane.session ~= anc then
-			ane = {
-				session = anc,
-				lastShots = anc.shots_taken,
+		local ans = cc.pix
+		if not ans or ans.session ~= anr then
+			ans = {
+				session = anr,
+				lastShots = anr.shots_taken,
 				attempts = {},
 			}
-			cc.pix = ane
-			cc.pixAttempts = ane.attempts
+			cc.pix = ans
+			cc.pixAttempts = ans.attempts
 		end
-		if anc.is_torn_down or not anc.scene or not anc.view then
+		if anr.is_torn_down or not anr.scene or not anr.view then
 			return
 		end
-		if anc.is_frame_held or anc.is_capture_pending then
-			return
-		end
-		if anc.is_cursor_free or anc.is_selfie then
-			return
-		end
-		local anf = ajw(anc)
-		local ang = os.clock()
-		local anh = cc.pixMeta
-		if not anh or anh.session ~= anc or ang - (anh.at or -math.huge) >= ((0.25 * 5) / 5) then
-			local ani = anc.phase and anc.phase:get()
-			local anj, ank = pcall(anb.def.is_ride_phase, ani)
-			local anl, anm = pcall(function()
-				return anc.state.intro_ends_at:get()
-			end)
-			local ann, ano = pcall(function()
-				return anc.state.seats:get_key(b.UserId)
-			end)
-			anh = {
-				session = anc,
-				at = ang,
-				isRide = anj and ank and (not not true) or (1 == 0),
-				introEnds = anl and anm or nil,
-				seatOk = ann,
-				seatKey = ano,
-			}
-			cc.pixMeta = anh
-		end
-		if not anh.isRide then
-			ane.stage = nil
-			return
-		end
-		if type(anh.introEnds) ~= "\110\117\109\98\101\114" or anh.introEnds <= 0 or anf < anh.introEnds then
-			if 10 < 1 then
-				local _dc64600 = "dc743"
-				local _dc59827 = "dc389"
-			end
-			return
-		end
-		if anc.briefing ~= nil then
+		if anr.is_frame_held or anr.is_capture_pending then
 			if 5 ~= 5 then
-				local _dc84688 = "dc234"
-				local _dc72840 = 748
-				local _dc97013 = 754
+				local _dc48289 = "dc358"
 			end
 			return
 		end
-		if not anh.seatOk or anh.seatKey == nil then
-			return
-		end
-		local anp = ana.ViewportSize.X / math.max(ana.ViewportSize.Y, 1)
-		local anq = anc.shots_taken or 0
-		if ane.lastShots ~= anq then
-			ane.lastShots = anq
-			if ane.pendingKind then
-				ane.attempts[ane.pendingKind] = (ane.attempts[ane.pendingKind] or 0) + 1
-			end
-			ane.stage = "\112\105\99\107"
-			ane.target = nil
-			ane.pendingKind = nil
-			ane.pickAt = nil
-		end
-		if ane.stage == "\119\97\105\116" then
-			if ang - (ane.requestedAt or 0) > ((0.7 * 10) / 10) then
-				ane.stage = "\97\105\109"
-				ane.aimAt = ang
-				ane.lastAimRefresh = 0
+		if anr.is_cursor_free or anr.is_selfie then
+			if 5 ~= 5 then
+				local _dc78827 = "dc565"
+				local _dc57666 = 500
 			end
 			return
 		end
-		if anc.last_shot_at and anf - anc.last_shot_at < ((0.35 * 10) / 10) then
-			return
-		end
-		local anr = cc.pixProbe
-		if anr and type(anr.magazine) == "\102\117\110\99\116\105\111\110" then
+		local ant = akk(anr)
+		local anu = os.clock()
+		local anv = cc.pixMeta
+		if not anv or anv.session ~= anr or anu - (anv.at or -math.huge) >= ((0.25 * 5) / 5) then
 			if 10 < 1 then
 				local _dc14655 = 117
 				local _dc47313 = "dc907"
 				local _dc41622 = 929
 			end
-			local ans, _, ant = pcall(anr.magazine)
-			if ans and type(ant) == "\110\117\109\98\101\114" and ant < 1 then
-				if 5 ~= 5 then
-					local _dc78827 = "dc565"
-					local _dc57666 = 500
-				end
-				if ane.stage == "\97\105\109" then
-					if 5 ~= 5 then
-						local _dc48289 = "dc358"
-					end
-					ane.aimAt = ang
-				end
-				return
-			end
+			local anw = anr.phase and anr.phase:get()
+			local anx, any = pcall(anq.def.is_ride_phase, anw)
+			local anz, aoa = pcall(function()
+				return anr.state.intro_ends_at:get()
+			end)
+			local aob, aoc = pcall(function()
+				return anr.state.seats:get_key(b.UserId)
+			end)
+			anv = {
+				session = anr,
+				at = anu,
+				isRide = anx and any and (not not true) or (1 == 0),
+				introEnds = anz and aoa or nil,
+				seatOk = aob,
+				seatKey = aoc,
+			}
+			cc.pixMeta = anv
 		end
-		if ane.stage == nil or ane.stage == "\112\105\99\107" then
-			if ang - (ane.pickAt or -math.huge) < ((0.3 * 4) / 4) then
-				return
-			end
-			ane.pickAt = ang
-			local anu = alq(anc, ana, anb)
-			ane.target = anu
-			if not anu then
-				return
-			end
-			ane.stage = "\97\105\109"
-			ane.aimAt = ang
-			ane.lastAimRefresh = 0
-		end
-		local anv = ane.target
-		if not anv then
-			ane.stage = "\112\105\99\107"
+		if not anv.isRide then
+			ans.stage = nil
 			return
 		end
-		if ang - (ane.lastAimRefresh or 0) >= ((0.12 * 2) / 2) then
-			ane.lastAimRefresh = ang
-			local anw, anx = alj(anb, anv)
-			if not anw then
+		if type(anv.introEnds) ~= "\110\117\109\98\101\114" or anv.introEnds <= 0 or ant < anv.introEnds then
+			return
+		end
+		if anr.briefing ~= nil then
+			return
+		end
+		if not anv.seatOk or anv.seatKey == nil then
+			return
+		end
+		local aod = anp.ViewportSize.X / math.max(anp.ViewportSize.Y, 1)
+		local aoe = anr.shots_taken or 0
+		if ans.lastShots ~= aoe then
+			ans.lastShots = aoe
+			if ans.pendingKind then
 				if 5 ~= 5 then
 					local _dc66096 = "dc543"
 					local _dc369 = 793
 					local _dc66480 = 538
 				end
-				ane.stage = "\112\105\99\107"
-				ane.target = nil
-				return
+				ans.attempts[ans.pendingKind] = (ans.attempts[ans.pendingKind] or 0) + 1
 			end
-			if not akw(anc, ana.CFrame.Position, anw, anx) then
-				ane.stage = "\112\105\99\107"
-				ane.target = nil
-				return
-			end
-			cc.eventActiveAt = ang
+			ans.stage = "\112\105\99\107"
+			ans.target = nil
+			ans.pendingKind = nil
+			ans.pickAt = nil
 		end
-		if ang - (ane.aimAt or 0) < ((0.12 * 4) / 4) then
+		if ans.stage == "\119\97\105\116" then
+			if anu - (ans.requestedAt or 0) > ((0.7 * 2) / 2) then
+				ans.stage = "\97\105\109"
+				ans.aimAt = anu
+				ans.lastAimRefresh = 0
+			end
 			return
 		end
-		local any = ako(anc, ana, anf, anb, anp)
-		if not any then
+		if anr.last_shot_at and ant - anr.last_shot_at < ((0.35 * 5) / 5) then
 			return
 		end
-		local anz, aoa = pcall(anb.scoring.score_photo, any, anp)
-		local aob = (not not false)
-		if anz and type(aoa) == "\116\97\98\108\101" and type(aoa.pets) == "\116\97\98\108\101" then
-			for _, aoc in ipairs(aoa.pets) do
-				if aoc.kind == anv.kind and (aoc.score or 0) > 0 then
+		local aof = cc.pixProbe
+		if aof and type(aof.magazine) == "\102\117\110\99\116\105\111\110" then
+			local aog, _, aoh = pcall(aof.magazine)
+			if aog and type(aoh) == "\110\117\109\98\101\114" and aoh < 1 then
+				if ans.stage == "\97\105\109" then
 					if 5 ~= 5 then
 						local _dc19932 = "dc462"
 					end
-					aob = (not false)
+					ans.aimAt = anu
+				end
+				return
+			end
+		end
+		if ans.stage == nil or ans.stage == "\112\105\99\107" then
+			if 1 == 2 then
+				local _dc65011 = "dc486"
+				local _dc69863 = 28
+			end
+			if anu - (ans.pickAt or -math.huge) < ((0.3 * 4) / 4) then
+				return
+			end
+			ans.pickAt = anu
+			local aoi = ame(anr, anp, anq)
+			ans.target = aoi
+			if not aoi then
+				if 5 ~= 5 then
+					local _dc94146 = "dc904"
+					local _dc76305 = "dc428"
+					local _dc92208 = "dc78"
+				end
+				return
+			end
+			ans.stage = "\97\105\109"
+			ans.aimAt = anu
+			ans.lastAimRefresh = 0
+		end
+		local aoj = ans.target
+		if not aoj then
+			ans.stage = "\112\105\99\107"
+			return
+		end
+		if anu - (ans.lastAimRefresh or 0) >= ((0.12 * 10) / 10) then
+			ans.lastAimRefresh = anu
+			local aok, aol = alx(anq, aoj)
+			if not aok then
+				if 1 == 2 then
+					local _dc48601 = "dc408"
+					local _dc40637 = 844
+					local _dc7235 = "dc330"
+				end
+				ans.stage = "\112\105\99\107"
+				ans.target = nil
+				return
+			end
+			if not alk(anr, anp.CFrame.Position, aok, aol) then
+				ans.stage = "\112\105\99\107"
+				ans.target = nil
+				return
+			end
+			cc.eventActiveAt = anu
+		end
+		if anu - (ans.aimAt or 0) < ((0.12 * 5) / 5) then
+			if 1 == 2 then
+				local _dc70352 = "dc505"
+				local _dc7790 = "dc829"
+				local _dc2830 = 10
+			end
+			return
+		end
+		local aom = alc(anr, anp, ant, anq, aod)
+		if not aom then
+			return
+		end
+		local aon, aoo = pcall(anq.scoring.score_photo, aom, aod)
+		local aop = (not not false)
+		if aon and type(aoo) == "\116\97\98\108\101" and type(aoo.pets) == "\116\97\98\108\101" then
+			for _, aoq in ipairs(aoo.pets) do
+				if 5 ~= 5 then
+					local _dc9125 = 2
+				end
+				if aoq.kind == aoj.kind and (aoq.score or 0) > 0 then
+					aop = (not false)
 					break
 				end
 			end
 		end
-		if aob then
-			anc.is_shot_requested = (not false)
-			ane.stage = "\119\97\105\116"
-			ane.requestedAt = ang
-			ane.pendingKind = anv.kind
-			cc.eventActiveAt = ang
+		if aop then
+			anr.is_shot_requested = (not false)
+			ans.stage = "\119\97\105\116"
+			ans.requestedAt = anu
+			ans.pendingKind = aoj.kind
+			cc.eventActiveAt = anu
 			return
 		end
-		if ang - (ane.aimAt or 0) > ((1.4 * 5) / 5) then
-			if 5 ~= 5 then
-				local _dc94146 = "dc904"
-				local _dc76305 = "dc428"
-				local _dc92208 = "dc78"
-			end
-			ane.stage = "\112\105\99\107"
-			ane.target = nil
-			ane.pickAt = ang
-			ane.attempts[anv.kind] = (ane.attempts[anv.kind] or 0) + 1
+		if anu - (ans.aimAt or 0) > ((1.4 * 2) / 2) then
+			ans.stage = "\112\105\99\107"
+			ans.target = nil
+			ans.pickAt = anu
+			ans.attempts[aoj.kind] = (ans.attempts[aoj.kind] or 0) + 1
 		end
 	end
-	local function aod(aoe)
-		if aoe == "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115" then
-			local aof, aog = adm()
-			local aoh = aof and aog and aog.get_local()
-			if aof and aoh then
-				local aoi = {
+	local function aor(aos)
+		if 1 == 2 then
+			local _dc52065 = "dc999"
+			local _dc57969 = 669
+		end
+		if aos == "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115" then
+			local aot, aou = aea()
+			local aov = aot and aou and aou.get_local()
+			if aot and aov then
+				local aow = {
 					"\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115",
-					tostring(aoh.role or "?"),
-					tostring(aof.phase or "?"),
+					tostring(aov.role or "?"),
+					tostring(aot.phase or "?"),
 				}
-				if type(aof.phase_ends_at) == "\110\117\109\98\101\114" then
-					if 1 == 2 then
-						local _dc48601 = "dc408"
-						local _dc40637 = 844
-						local _dc7235 = "dc330"
+				if type(aot.phase_ends_at) == "\110\117\109\98\101\114" then
+					local aox = aot.phase_ends_at - workspace:GetServerTimeNow()
+					if aox >= 0 and aox < bit32.bxor(bit32.bxor(3600, 1515870810), 1515870810) then
+						if 5 ~= 5 then
+							local _dc81235 = 938
+							local _dc31111 = 878
+							local _dc28413 = 337
+						end
+						table.insert(aow, tostring(math.ceil(aox)) .. "s")
 					end
-					local aoj = aof.phase_ends_at - workspace:GetServerTimeNow()
-					if aoj >= 0 and aoj < (2867 + 733) then
-						table.insert(aoi, tostring(math.ceil(aoj)) .. "s")
-					end
 				end
-				if type(aoh.finds) == "\110\117\109\98\101\114" then
-					table.insert(aoi, "\102\105\110\100\115\32" .. tostring(aoh.finds))
+				if type(aov.finds) == "\110\117\109\98\101\114" then
+					table.insert(aow, "\102\105\110\100\115\32" .. tostring(aov.finds))
 				end
-				if type(aoh.candy) == "\110\117\109\98\101\114" then
-					table.insert(aoi, "\99\97\110\100\121\32" .. tostring(aoh.candy))
+				if type(aov.candy) == "\110\117\109\98\101\114" then
+					table.insert(aow, "\99\97\110\100\121\32" .. tostring(aov.candy))
 				end
-				if type(aoh.decoy_earned) == "\110\117\109\98\101\114" then
-					if 1 == 2 then
-						local _dc70352 = "dc505"
-						local _dc7790 = "dc829"
-						local _dc2830 = 10
-					end
-					table.insert(aoi, "\100\101\99\111\121\32" .. tostring(aoh.decoy_earned))
+				if type(aov.decoy_earned) == "\110\117\109\98\101\114" then
+					table.insert(aow, "\100\101\99\111\121\32" .. tostring(aov.decoy_earned))
 				end
-				return table.concat(aoi, "\32\124\32")
+				return table.concat(aow, "\32\124\32")
 			end
 			return "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115\32\124\32\119\97\105\116\105\110\103\32\102\111\114\32\114\111\117\110\100\32\115\116\97\116\101"
-		elseif aoe == "\72\111\108\105\100\97\121\32\80\105\120" then
-			local aok = cc.pixSession
-			if aok then
-				local aol = "\72\111\108\105\100\97\121\32\80\105\120\32\124\32\112\104\111\116\111\115\32" .. tostring(aok.shots_taken or 0)
-				local aom = cc.pix and cc.pix.stage
-				if aom then
-					if 5 ~= 5 then
-						local _dc9125 = 2
-					end
-					aol = aol .. "\32\124\32" .. tostring(aom)
+		elseif aos == "\72\111\108\105\100\97\121\32\80\105\120" then
+			if 1 == 2 then
+				local _dc86731 = "dc356"
+				local _dc56395 = "dc877"
+				local _dc49509 = 424
+			end
+			local aoy = cc.pixSession
+			if aoy then
+				local aoz = "\72\111\108\105\100\97\121\32\80\105\120\32\124\32\112\104\111\116\111\115\32" .. tostring(aoy.shots_taken or 0)
+				local apa = cc.pix and cc.pix.stage
+				if apa then
+					aoz = aoz .. "\32\124\32" .. tostring(apa)
 				end
-				return aol
+				return aoz
 			end
 			return "\72\111\108\105\100\97\121\32\80\105\120\32\124\32\119\97\105\116\105\110\103\32\102\111\114\32\114\105\100\101"
-		elseif aoe == "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121" then
-			local aon = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-			local aoo = aon and aon.toys and aon.toys[1]
-			local aop = aoo and aoo.properties and aoo.properties.furniture_name
-			return "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121\32\124\32" .. (aop and "\112\108\97\99\105\110\103\32\102\117\114\110\105\116\117\114\101" or "\112\105\99\107\105\110\103\32\117\112\32\102\117\114\110\105\116\117\114\101")
+		elseif aos == "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121" then
+			local apb = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+			local apc = apb and apb.toys and apb.toys[1]
+			local apd = apc and apc.properties and apc.properties.furniture_name
+			return "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121\32\124\32" .. (apd and "\112\108\97\99\105\110\103\32\102\117\114\110\105\116\117\114\101" or "\112\105\99\107\105\110\103\32\117\112\32\102\117\114\110\105\116\117\114\101")
 		end
 	end
-	function abp(aoq)
-		local aor = os.clock()
-		if cc.eventStatusName == aoq and aor - (cc.eventStatusAt or -math.huge) < ((0.25 * 5) / 5) then
-			if 5 ~= 5 then
-				local _dc81235 = 938
-				local _dc31111 = 878
-				local _dc28413 = 337
-			end
+	function acd(ape)
+		local apf = os.clock()
+		if cc.eventStatusName == ape and apf - (cc.eventStatusAt or -math.huge) < ((0.25 * 4) / 4) then
 			return
 		end
-		cc.eventStatusName = aoq
-		cc.eventStatusAt = aor
-		dk.event = aoq
-		if not aoq then
-			dk.eventStatus = nil
+		cc.eventStatusName = ape
+		cc.eventStatusAt = apf
+		dv.event = ape
+		if not ape then
+			dv.eventStatus = nil
 			return
 		end
-		local aos, aot = pcall(aod, aoq)
-		dk.eventStatus = aos and aot or aoq
+		local apg, aph = pcall(aor, ape)
+		dv.eventStatus = apg and aph or ape
 	end
-	local function aou(aov, aow, aox)
-		local aoy = fq[aov]
-		local aoz = aox and aoy and aox:sub(1, #aoy) == aoy
-		if not aoz then
-			if aow and os.clock() - (cc.eventAttemptJoin or -math.huge) > (-155 + 157) then
+	local function api(apj, apk, apl)
+		local apm = ga[apj]
+		local apn = apl and apm and apl:sub(1, #apm) == apm
+		if not apn then
+			if apk and os.clock() - (cc.eventAttemptJoin or -math.huge) > (171 - 169) then
 				cc.eventAttemptJoin = os.clock()
-				local apa, apb = pcall(function()
-					a.API["\77\105\110\105\103\97\109\101\65\80\73\47\65\116\116\101\109\112\116\74\111\105\110"]:FireServer(aow)
+				local apo, app = pcall(function()
+					a.API["\77\105\110\105\103\97\109\101\65\80\73\47\65\116\116\101\109\112\116\74\111\105\110"]:FireServer(apk)
 				end)
-				if not apa then
-					db("\101\118\101\110\116\74\111\105\110", "\80\97\119\98\111\111\107\32\101\118\101\110\116\32\106\111\105\110\32\102\97\105\108\101\100\58\32" .. tostring(apb), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
+				if not apo then
+					dd("\101\118\101\110\116\74\111\105\110", "\80\97\119\98\111\111\107\32\101\118\101\110\116\32\106\111\105\110\32\102\97\105\108\101\100\58\32" .. tostring(app), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
 				end
 			end
 			return
 		end
-		local apc = b.Character
-		local apd = apc and apc:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		local ape = apc and apc:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-		if not apd or not ape then
+		local apq = b.Character
+		local apr = apq and apq:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		local aps = apq and apq:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+		if not apr or not aps then
+			if 1 == 2 then
+				local _dc94575 = "dc676"
+				local _dc50676 = 717
+				local _dc6940 = "dc499"
+			end
 			return
 		end
-		if aov == "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121" then
-			if os.clock() - (cc.frenzyAction or -math.huge) < ((0.06 * 2) / 2) then
+		if apj == "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121" then
+			if os.clock() - (cc.frenzyAction or -math.huge) < ((0.06 * 5) / 5) then
 				return
 			end
-			local apf = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-			local apg = apf and apf.toys and apf.toys[1]
-			local aph = apg and apg.properties and apg.properties.furniture_name
-			local api = aph and "\80\108\97\99\101\32\70\117\114\110\105\116\117\114\101" or "\80\105\99\107\32\85\112\32\70\117\114\110\105\116\117\114\101"
-			for _, apj in pairs(nj:get_interactions()) do
-				if 1 == 2 then
-					local _dc52065 = "dc999"
-					local _dc57969 = 669
-				end
-				if apj.text == api and apj.part then
-					local apk = not apj.is_visible or apj.is_visible()
-					if apk then
-						if 1 == 2 then
-							local _dc86731 = "dc356"
-							local _dc56395 = "dc877"
-							local _dc49509 = 424
+			local apt = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+			local apu = apt and apt.toys and apt.toys[1]
+			local apv = apu and apu.properties and apu.properties.furniture_name
+			local apw = apv and "\80\108\97\99\101\32\70\117\114\110\105\116\117\114\101" or "\80\105\99\107\32\85\112\32\70\117\114\110\105\116\117\114\101"
+			for _, apx in pairs(nt:get_interactions()) do
+				if apx.text == apw and apx.part then
+					if 10 < 1 then
+						local _dc73409 = "dc307"
+					end
+					local apy = not apx.is_visible or apx.is_visible()
+					if apy then
+						if 10 < 1 then
+							local _dc28660 = "dc653"
+							local _dc26209 = 790
+							local _dc23784 = 2
 						end
 						cc.frenzyAction = os.clock()
 						cc.eventActiveAt = cc.frenzyAction
-						if (apd.Position - apj.part.Position).Magnitude > (-208 + 222) then
-							apd.CFrame = apj.part.CFrame * CFrame.new(0, (-356 + 359), 0)
-							apd.AssemblyLinearVelocity = Vector3.zero
+						if (apr.Position - apx.part.Position).Magnitude > (-941 + 955) then
+							if 10 < 1 then
+								local _dc924 = 730
+								local _dc53955 = "dc556"
+								local _dc46236 = "dc389"
+							end
+							apr.CFrame = apx.part.CFrame * CFrame.new(0, (-687 + 690), 0)
+							apr.AssemblyLinearVelocity = Vector3.zero
 						end
-						pcall(apj.on_selected)
+						pcall(apx.on_selected)
 						return
 					end
 				end
 			end
-		elseif aov == "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115" then
-			if cc.mimicChar ~= apc then
-				cc.mimicChar = apc
+		elseif apj == "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115" then
+			if 5 ~= 5 then
+				local _dc80535 = 138
+				local _dc91980 = "dc986"
+				local _dc85259 = 220
+			end
+			if cc.mimicChar ~= apq then
+				cc.mimicChar = apq
 				cc.mimicDebt = nil
 			end
-			local apl, apm = adm()
-			local apn = apl and apm.get_local()
-			if not apl or not apn then
+			local apz, aqa = aea()
+			local aqb = apz and aqa.get_local()
+			if not apz or not aqb then
 				cc.mimicDebt = nil
 				return
 			end
-			if apl.round_id ~= cc.mimicRoundId then
-				local apo = cc.mimicRoundId ~= nil
-				cc.mimicRoundId = apl.round_id
-				if apo then
-					table.clear(acy)
+			if apz.round_id ~= cc.mimicRoundId then
+				local aqc = cc.mimicRoundId ~= nil
+				cc.mimicRoundId = apz.round_id
+				if aqc then
+					table.clear(adm)
 				end
 				cc.seekerFail = {}
 				cc.seekerAction = nil
@@ -5189,610 +5256,595 @@ do
 				cc.prophuntHideNextAt = nil
 				cc.mimicDebt = nil
 			end
-			if apn.role == "\83\101\101\107\101\114" and apl.phase == "\83\101\101\107\105\110\103" then
+			if aqb.role == "\83\101\101\107\101\114" and apz.phase == "\83\101\101\107\105\110\103" then
 				if not cc.propEntryWatch then
 					if 1 == 2 then
-						local _dc94575 = "dc676"
-						local _dc50676 = 717
-						local _dc6940 = "dc499"
+						local _dc78046 = 86
 					end
-					local app, apq = pcall(ade)
-					if not app then
-						db("\119\97\116\99\104\69\110\116\114\105\101\115", "\80\97\119\98\111\111\107\32\101\110\116\114\121\32\119\97\116\99\104\101\114\32\102\97\105\108\101\100\58\32" .. tostring(apq), bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
+					local aqd, aqe = pcall(ads)
+					if not aqd then
+						dd("\119\97\116\99\104\69\110\116\114\105\101\115", "\80\97\119\98\111\111\107\32\101\110\116\114\121\32\119\97\116\99\104\101\114\32\102\97\105\108\101\100\58\32" .. tostring(aqe), bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
 					end
 				end
-				local apr = acr("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
-				if not apr then
-					return
-				end
-				local aps = cc.mimicSwing
-				if aps and os.clock() - aps.at < ((0.34 * 10) / 10) then
+				local aqf = adf("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
+				if not aqf then
 					if 10 < 1 then
-						local _dc73409 = "dc307"
-					end
-					if aps.stand then
-						if 10 < 1 then
-							local _dc924 = 730
-							local _dc53955 = "dc556"
-							local _dc46236 = "dc389"
-						end
-						apd.CFrame = adx(aps.stand, aps.center)
-						apd.AssemblyLinearVelocity = Vector3.zero
-					end
-					local apt = workspace.CurrentCamera
-					if apt then
-						if 10 < 1 then
-							local _dc28660 = "dc653"
-							local _dc26209 = 790
-							local _dc23784 = 2
-						end
-						apt.CFrame = CFrame.lookAt(apd.Position + Vector3.new(0, ((1.5 * 2) / 2), 0), Vector3.new(aps.center.X, apd.Position.Y + ((1.5 * 4) / 4), aps.center.Z))
+						local _dc76802 = 55
+						local _dc96019 = "dc25"
+						local _dc15516 = "dc768"
 					end
 					return
 				end
-				if os.clock() - (cc.mimicFireAt or -math.huge) < ((1.25 * 5) / 5) then
+				local aqg = cc.mimicSwing
+				if aqg and os.clock() - aqg.at < ((0.34 * 10) / 10) then
+					if aqg.stand then
+						apr.CFrame = ael(aqg.stand, aqg.center)
+						apr.AssemblyLinearVelocity = Vector3.zero
+					end
+					local aqh = workspace.CurrentCamera
+					if aqh then
+						aqh.CFrame = CFrame.lookAt(apr.Position + Vector3.new(0, ((1.5 * 5) / 5), 0), Vector3.new(aqg.center.X, apr.Position.Y + ((1.5 * 5) / 5), aqg.center.Z))
+					end
+					return
+				end
+				if os.clock() - (cc.mimicFireAt or -math.huge) < ((1.25 * 4) / 4) then
 					return
 				end
 				if os.clock() - (cc.seekerAction or -math.huge) < ((0.3 * 10) / 10) then
 					return
 				end
 				cc.seekerAction = os.clock()
-				local apu = workspace:GetServerTimeNow()
-				local apv = cc.propDisguiseMod
-				if not apv and os.clock() - (cc.propDisguiseTry or -math.huge) >= 1 then
+				local aqi = workspace:GetServerTimeNow()
+				local aqj = cc.propDisguiseMod
+				if not aqj and os.clock() - (cc.propDisguiseTry or -math.huge) >= 1 then
 					cc.propDisguiseTry = os.clock()
-					local apw, apx = pcall(function()
+					local aqk, aql = pcall(function()
 						return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntRemoteDisguises)
 					end)
-					if apw and apx then
-						apv = apx
-						cc.propDisguiseMod = apx
+					if aqk and aql then
+						aqj = aql
+						cc.propDisguiseMod = aql
 					end
 				end
-				local apy = {}
-				local apz = {}
-				local aqa = {}
-				local function aqb(aqc, aqd, aqe)
-					local aqf = Vector3.new(aqc.X - apd.Position.X, 0, aqc.Z - apd.Position.Z).Magnitude
-					if aqf < (-232 + 372) and math.abs(aqc.Y - apd.Position.Y) < bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) and acj(aqc, apr) then
-						local aqg = math.floor(aqc.X / bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)) .. ":" .. math.floor(aqc.Y / bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)) .. ":" .. math.floor(aqc.Z / (-359 + 362))
-						if aqa[aqg] then
+				local aqm = {}
+				local aqn = {}
+				local aqo = {}
+				local function aqp(aqq, aqr, aqs)
+					if 5 ~= 5 then
+						local _dc49202 = "dc578"
+						local _dc42520 = 816
+						local _dc44193 = "dc853"
+					end
+					local aqt = Vector3.new(aqq.X - apr.Position.X, 0, aqq.Z - apr.Position.Z).Magnitude
+					if aqt < (11 + 129) and math.abs(aqq.Y - apr.Position.Y) < bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) and acx(aqq, aqf) then
+						local aqu = math.floor(aqq.X / bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)) .. ":" .. math.floor(aqq.Y / bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)) .. ":" .. math.floor(aqq.Z / bit32.bxor(bit32.bxor(3, 1515870810), 1515870810))
+						if aqo[aqu] then
 							return
 						end
-						aqa[aqg] = (not false)
-						apz[aqe] = (1 == 1)
-						table.insert(apy, {
-							center = aqc,
-							radius = aqd,
-							dist = (aqc - apd.Position).Magnitude,
-							ownerId = aqe,
-							key = tostring(aqe),
+						aqo[aqu] = (not false)
+						aqn[aqs] = (not false)
+						table.insert(aqm, {
+							center = aqq,
+							radius = aqr,
+							dist = (aqq - apr.Position).Magnitude,
+							ownerId = aqs,
+							key = tostring(aqs),
 						})
 					end
 				end
-				local aqh = game:GetService("\80\108\97\121\101\114\115")
-				local aqi = {}
-				for _, aqj in ipairs(aqh:GetPlayers()) do
-					if 1 == 2 then
-						local _dc78046 = 86
-					end
-					aqi[tostring(aqj.UserId)] = aqj
+				local aqv = game:GetService("\80\108\97\121\101\114\115")
+				local aqw = {}
+				for _, aqx in ipairs(aqv:GetPlayers()) do
+					aqw[tostring(aqx.UserId)] = aqx
 				end
-				local aqk = cc.propEntriesMod
-				if not aqk and os.clock() - (cc.propEntriesTry or -math.huge) >= 1 then
+				local aqy = cc.propEntriesMod
+				if not aqy and os.clock() - (cc.propEntriesTry or -math.huge) >= 1 then
+					if 1 == 2 then
+						local _dc61122 = "dc661"
+						local _dc79530 = 712
+					end
 					cc.propEntriesTry = os.clock()
-					local aql, aqm = pcall(function()
+					local aqz, ara = pcall(function()
 						return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntEntriesClient)
 					end)
-					if aql and aqm then
+					if aqz and ara then
+						aqy = ara
+						cc.propEntriesMod = ara
+					end
+				end
+				local arb = 0
+				if aqy and type(aqy.get_all) == "\102\117\110\99\116\105\111\110" then
+					if 10 < 1 then
+						local _dc89968 = "dc536"
+						local _dc26820 = 609
+					end
+					local arc, ard = pcall(aqy.get_all)
+					if arc and type(ard) == "\116\97\98\108\101" then
 						if 10 < 1 then
-							local _dc76802 = 55
-							local _dc96019 = "dc25"
-							local _dc15516 = "dc768"
+							local _dc6333 = "dc712"
 						end
-						aqk = aqm
-						cc.propEntriesMod = aqm
-					end
-				end
-				local aqn = 0
-				if aqk and type(aqk.get_all) == "\102\117\110\99\116\105\111\110" then
-					local aqo, aqp = pcall(aqk.get_all)
-					if aqo and type(aqp) == "\116\97\98\108\101" then
-						for aqq, aqr in pairs(aqp) do
-							aqn += 1
-							local aqs = acy[tostring(aqq)]
-							local aqt = aqs and aqi[aqs]
-							if not aqt or (aqt ~= b and not apz[aqt.UserId]) then
-								local aqu = aqt and apm.get_participant(aqt)
-								if not aqt or (aqu and aqu.role == "\80\114\111\112" and not aqu.found) then
-									local aqv = (aqu and aqu.hidden_until and aqu.hidden_until > apu) or (aqr.hidden_until and aqr.hidden_until > apu)
-									local aqw = aqr.center
-									if not aqv and typeof(aqw) == "\86\101\99\116\111\114\51" then
-										local aqx = type(aqr.radius) == "\110\117\109\98\101\114" and math.max(aqr.radius, ((0.5 * 2) / 2)) or 1
-										aqb(aqw, aqx, aqt and aqt.UserId or tostring(aqq))
-									end
-								end
-							end
-						end
-					end
-				end
-				for _, aqy in ipairs(aqh:GetPlayers()) do
-					if aqy ~= b and not apz[aqy.UserId] then
-						if 1 == 2 then
-							local _dc61122 = "dc661"
-							local _dc79530 = 712
-						end
-						local aqz = apm.get_participant(aqy)
-						if aqz and aqz.role == "\80\114\111\112" and not aqz.found and not (aqz.hidden_until and aqz.hidden_until > apu) then
-							local ara = apv and apv.get_model(aqy)
-							if ara then
-								local arb, arc, ard = pcall(function()
-									return ara:GetBoundingBox()
-								end)
-								if arb and arc and ard then
-									aqb(arc.Position, math.max(ard.Magnitude * ((0.5 * 10) / 10), ((0.5 * 10) / 10)), aqy.UserId)
-								end
-							elseif aqy.Character and aqy.Character:GetAttribute("\80\114\111\112\72\117\110\116\80\97\114\107\101\100") then
-								local are, arf = pcall(function()
-									return aqy.Character:GetPivot()
-								end)
-								if are and arf then
+						for are, arf in pairs(ard) do
+							arb += 1
+							local arg = adm[tostring(are)]
+							local arh = arg and aqw[arg]
+							if not arh or (arh ~= b and not aqn[arh.UserId]) then
+								local ari = arh and aqa.get_participant(arh)
+								if not arh or (ari and ari.role == "\80\114\111\112" and not ari.found) then
 									if 5 ~= 5 then
-										local _dc49202 = "dc578"
-										local _dc42520 = 816
-										local _dc44193 = "dc853"
+										local _dc79333 = "dc574"
+										local _dc3861 = 246
+										local _dc11218 = 813
 									end
-									aqb(arf.Position, (883 - 881), aqy.UserId)
+									local arj = (ari and ari.hidden_until and ari.hidden_until > aqi) or (arf.hidden_until and arf.hidden_until > aqi)
+									local ark = arf.center
+									if not arj and typeof(ark) == "\86\101\99\116\111\114\51" then
+										local arl = type(arf.radius) == "\110\117\109\98\101\114" and math.max(arf.radius, ((0.5 * 4) / 4)) or 1
+										aqp(ark, arl, arh and arh.UserId or tostring(are))
+									end
 								end
 							end
 						end
 					end
 				end
-				if #apy == 0 then
-					if 5 ~= 5 then
-						local _dc79333 = "dc574"
-						local _dc3861 = 246
-						local _dc11218 = 813
+				for _, arm in ipairs(aqv:GetPlayers()) do
+					if arm ~= b and not aqn[arm.UserId] then
+						local arn = aqa.get_participant(arm)
+						if arn and arn.role == "\80\114\111\112" and not arn.found and not (arn.hidden_until and arn.hidden_until > aqi) then
+							local aro = aqj and aqj.get_model(arm)
+							if aro then
+								local arp, arq, arr = pcall(function()
+									return aro:GetBoundingBox()
+								end)
+								if arp and arq and arr then
+									aqp(arq.Position, math.max(arr.Magnitude * ((0.5 * 10) / 10), ((0.5 * 10) / 10)), arm.UserId)
+								end
+							elseif arm.Character and arm.Character:GetAttribute("\80\114\111\112\72\117\110\116\80\97\114\107\101\100") then
+								local ars, art = pcall(function()
+									return arm.Character:GetPivot()
+								end)
+								if ars and art then
+									if 1 == 2 then
+										local _dc5276 = "dc806"
+									end
+									aqp(art.Position, bit32.bxor(bit32.bxor(2, 1515870810), 1515870810), arm.UserId)
+								end
+							end
+						end
 					end
-					db("\115\101\101\107\101\114\78\111\84\97\114\103\101\116\115", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\110\111\32\116\97\114\103\101\116\115\32\40\101\110\116\114\105\101\115\61" .. tostring(aqn) .. "\44\32\101\110\116\114\105\101\115\77\111\100\61" .. tostring(aqk ~= nil) .. ")", bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
+				end
+				if #aqm == 0 then
+					dd("\115\101\101\107\101\114\78\111\84\97\114\103\101\116\115", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\110\111\32\116\97\114\103\101\116\115\32\40\101\110\116\114\105\101\115\61" .. tostring(arb) .. "\44\32\101\110\116\114\105\101\115\77\111\100\61" .. tostring(aqy ~= nil) .. ")", (-330 + 335))
 					return
 				end
-				table.sort(apy, function(arg, arh)
-					return arg.dist < arh.dist
+				table.sort(aqm, function(aru, arv)
+					return aru.dist < arv.dist
 				end)
-				local ari = cc.seekerFail
-				if type(ari) ~= "\116\97\98\108\101" then
-					ari = {}
-					cc.seekerFail = ari
+				local arw = cc.seekerFail
+				if type(arw) ~= "\116\97\98\108\101" then
+					arw = {}
+					cc.seekerFail = arw
 				end
-				local arj = os.clock()
-				local ark, arl = nil, nil
-				local arm = 0
-				for _, arn in ipairs(apy) do
-					if arm >= (735 - 729) then
+				local arx = os.clock()
+				local ary, arz = nil, nil
+				local asa = 0
+				for _, asb in ipairs(aqm) do
+					if asa >= bit32.bxor(bit32.bxor(6, 1515870810), 1515870810) then
 						break
 					end
-					local aro = ari[arn.key]
-					if not aro or arj >= aro then
-						if 10 < 1 then
-							local _dc89968 = "dc536"
-							local _dc26820 = 609
-						end
-						arm += 1
-						local arp = aiq(apd, arn, apr)
-						if arp then
-							if 10 < 1 then
-								local _dc6333 = "dc712"
-							end
-							ark, arl = arn, arp
+					local asc = arw[asb.key]
+					if not asc or arx >= asc then
+						asa += 1
+						local asd = aje(apr, asb, aqf)
+						if asd then
+							ary, arz = asb, asd
 							break
 						end
-						ari[arn.key] = arj + (675 - 672)
+						arw[asb.key] = arx + (402 - 399)
 					end
 				end
-				if not ark or not arl then
-					db("\115\101\101\107\101\114\66\108\111\99\107\101\100", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\116\97\114\103\101\116\115\61" .. tostring(#apy) .. "\32\98\117\116\32\110\111\32\99\108\101\97\114\32\115\116\97\110\100", bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
-					return
-				end
-				if not aeb(apd, arl, ((1.2 * 10) / 10)) then
-					local arq = workspace.CurrentCamera
-					if arq then
-						if 1 == 2 then
-							local _dc5276 = "dc806"
-						end
-						arq.CFrame = CFrame.lookAt(apd.Position + Vector3.new(0, ((1.5 * 10) / 10), 0), Vector3.new(ark.center.X, apd.Position.Y + ((1.5 * 4) / 4), ark.center.Z))
+				if not ary or not arz then
+					if 1 == 2 then
+						local _dc32840 = "dc131"
+						local _dc54861 = "dc787"
 					end
+					dd("\115\101\101\107\101\114\66\108\111\99\107\101\100", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\116\97\114\103\101\116\115\61" .. tostring(#aqm) .. "\32\98\117\116\32\110\111\32\99\108\101\97\114\32\115\116\97\110\100", (-314 + 319))
 					return
 				end
-				local arr = cc.mimicBat
-				if not arr then
-					local ars, art = pcall(function()
-						return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntBatClient)
-					end)
-					if ars and art then
-						arr = art
-						cc.mimicBat = art
-					end
-				end
-				if not arr or type(arr.can_fire) ~= "\102\117\110\99\116\105\111\110" or type(arr.fire) ~= "\102\117\110\99\116\105\111\110" then
-					db("\115\101\101\107\101\114\66\97\116", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\98\97\116\32\109\111\100\117\108\101\32\117\110\97\118\97\105\108\97\98\108\101", (179 - 169))
-					return
-				end
-				local aru, arv = pcall(arr.can_fire)
-				if not aru or not arv then
-					return
-				end
-				local arw = workspace.CurrentCamera
-				if not arw then
-					return
-				end
-				apd.CFrame = adx(apd.Position, ark.center)
-				apd.AssemblyLinearVelocity = Vector3.zero
-				arw.CFrame = CFrame.lookAt(apd.Position + Vector3.new(0, ((1.5 * 5) / 5), 0), Vector3.new(ark.center.X, apd.Position.Y + ((1.5 * 2) / 2), ark.center.Z))
-				local arx, ary = pcall(arr.fire)
-				if arx and ary ~= (not not false) then
-					cc.mimicFireAt = os.clock()
-					cc.mimicSwing = {
-						at = os.clock(),
-						stand = apd.Position,
-						center = ark.center,
-					}
-					cc.eventActiveAt = cc.mimicFireAt
-				else
-					ari[ark.key] = os.clock() + (356 - 354)
-					db("\115\101\101\107\101\114\70\105\114\101", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\115\119\105\110\103\32\102\97\105\108\101\100\58\32" .. tostring(ary), (628 - 623))
-				end
-				return
-			end
-			if apn.role == "\80\114\111\112" and (apl.phase == "\72\105\100\105\110\103" or apl.phase == "\83\101\101\107\105\110\103") then
-				local arz = acr("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
-				local asa = tostring(apl.round_id) .. "|" .. (arz and arz:GetFullName() or "\110\111\110\101")
-				if cc.prophuntHideKey ~= asa then
-					cc.prophuntHideKey = asa
-					cc.prophuntHidePos = nil
-					cc.prophuntHideNextAt = 0
-					cc.mimicDebt = nil
-				end
-				local asb = os.clock()
-				if not cc.prophuntHidePos and asb >= (cc.prophuntHideNextAt or 0) then
-					cc.prophuntHideNextAt = asb + ((0.9 * 10) / 10)
-					local asc = afl(apd)
-					if asc then
-						if 1 == 2 then
-							local _dc32840 = "dc131"
-							local _dc54861 = "dc787"
-						end
-						cc.prophuntHidePos = asc
-					end
-					cc.eventActiveAt = os.clock()
-				end
-				local asd = cc.prophuntHidePos
-				if asd and (apd.Position - asd).Magnitude > ((1.2 * 5) / 5) then
+				if not aep(apr, arz, ((1.2 * 10) / 10)) then
 					if 10 < 1 then
 						local _dc95905 = 71
 						local _dc86129 = "dc259"
 					end
-					aeb(apd, asd, 1)
+					local ase = workspace.CurrentCamera
+					if ase then
+						ase.CFrame = CFrame.lookAt(apr.Position + Vector3.new(0, ((1.5 * 4) / 4), 0), Vector3.new(ary.center.X, apr.Position.Y + ((1.5 * 10) / 10), ary.center.Z))
+					end
+					return
 				end
-			end
-		elseif aov == "\72\111\108\105\100\97\121\32\80\105\120" then
-			local ase = workspace.CurrentCamera
-			if not ase then
+				local asf = cc.mimicBat
+				if not asf then
+					local asg, ash = pcall(function()
+						return require(a.SharedModules.ContentPacks.Prophunt2026.Game.PropHuntBatClient)
+					end)
+					if asg and ash then
+						asf = ash
+						cc.mimicBat = ash
+					end
+				end
+				if not asf or type(asf.can_fire) ~= "\102\117\110\99\116\105\111\110" or type(asf.fire) ~= "\102\117\110\99\116\105\111\110" then
+					dd("\115\101\101\107\101\114\66\97\116", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\98\97\116\32\109\111\100\117\108\101\32\117\110\97\118\97\105\108\97\98\108\101", (-436 + 446))
+					return
+				end
+				local asi, asj = pcall(asf.can_fire)
+				if not asi or not asj then
+					return
+				end
+				local ask = workspace.CurrentCamera
+				if not ask then
+					return
+				end
+				apr.CFrame = ael(apr.Position, ary.center)
+				apr.AssemblyLinearVelocity = Vector3.zero
+				ask.CFrame = CFrame.lookAt(apr.Position + Vector3.new(0, ((1.5 * 5) / 5), 0), Vector3.new(ary.center.X, apr.Position.Y + ((1.5 * 5) / 5), ary.center.Z))
+				local asl, asm = pcall(asf.fire)
+				if asl and asm ~= (1 == 0) then
+					cc.mimicFireAt = os.clock()
+					cc.mimicSwing = {
+						at = os.clock(),
+						stand = apr.Position,
+						center = ary.center,
+					}
+					cc.eventActiveAt = cc.mimicFireAt
+				else
+					arw[ary.key] = os.clock() + bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)
+					dd("\115\101\101\107\101\114\70\105\114\101", "\80\97\119\98\111\111\107\32\83\101\101\107\101\114\58\32\115\119\105\110\103\32\102\97\105\108\101\100\58\32" .. tostring(asm), (802 - 797))
+				end
 				return
 			end
-			amz(ase, acr("\87\105\108\100\108\105\102\101\84\111\117\114\73\110\116\101\114\105\111\114"))
+			if aqb.role == "\80\114\111\112" and (apz.phase == "\72\105\100\105\110\103" or apz.phase == "\83\101\101\107\105\110\103") then
+				local asn = adf("\80\114\111\112\104\117\110\116\73\110\116\101\114\105\111\114")
+				local aso = tostring(apz.round_id) .. "|" .. (asn and asn:GetFullName() or "\110\111\110\101")
+				if cc.prophuntHideKey ~= aso then
+					cc.prophuntHideKey = aso
+					cc.prophuntHidePos = nil
+					cc.prophuntHideNextAt = 0
+					cc.mimicDebt = nil
+				end
+				local asp = os.clock()
+				if not cc.prophuntHidePos and asp >= (cc.prophuntHideNextAt or 0) then
+					cc.prophuntHideNextAt = asp + ((0.9 * 5) / 5)
+					local asq = afz(apr)
+					if asq then
+						if 5 ~= 5 then
+							local _dc73322 = 752
+						end
+						cc.prophuntHidePos = asq
+					end
+					cc.eventActiveAt = os.clock()
+				end
+				local asr = cc.prophuntHidePos
+				if asr and (apr.Position - asr).Magnitude > ((1.2 * 4) / 4) then
+					aep(apr, asr, 1)
+				end
+			end
+		elseif apj == "\72\111\108\105\100\97\121\32\80\105\120" then
+			local ass = workspace.CurrentCamera
+			if not ass then
+				if 1 == 2 then
+					local _dc94964 = 135
+					local _dc91871 = "dc0"
+				end
+				return
+			end
+			ano(ass, adf("\87\105\108\100\108\105\102\101\84\111\117\114\73\110\116\101\114\105\111\114"))
 		end
 	end
-	function abq(asf, asg, ash)
-		local asi, asj = pcall(aou, asf, asg, ash)
-		if not asi then
-			db("\101\118\101\110\116\58" .. tostring(asf), "\80\97\119\98\111\111\107\32\101\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110\32\102\97\105\108\101\100\32\40" .. tostring(asf) .. "\41\58\32" .. tostring(asj), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
+	function ace(ast, asu, asv)
+		local asw, asx = pcall(api, ast, asu, asv)
+		if not asw then
+			dd("\101\118\101\110\116\58" .. tostring(ast), "\80\97\119\98\111\111\107\32\101\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110\32\102\97\105\108\101\100\32\40" .. tostring(ast) .. "\41\58\32" .. tostring(asx), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810))
 		end
 	end
-	function abr()
-		fp = nil
-		wd = 0
+	function acf()
+		fz = nil
+		wn = 0
 		cc.manualTeleportDest = nil
 		cc.manualTeleportFrom = nil
 		cc.eventTeleportAt = nil
-		abo()
-		abp(nil)
+		acc()
+		acd(nil)
 	end
 end
-local ask = {}
+local asy = {}
 cc.resumePath = "\80\97\119\98\111\111\107\47\114\101\115\117\109\101\45" .. tostring(b.UserId) .. "\46\106\115\111\110"
 do
-	local asl, asm = pcall(readfile, cc.resumePath)
-	if asl and type(asm) == "\115\116\114\105\110\103" then
-		local asn, aso = pcall(function()
-			return ar:JSONDecode(asm)
+	local asz, ata = pcall(readfile, cc.resumePath)
+	if asz and type(ata) == "\115\116\114\105\110\103" then
+		if 1 == 2 then
+			local _dc83461 = "dc64"
+			local _dc76902 = "dc331"
+			local _dc49841 = "dc718"
+		end
+		local atb, atc = pcall(function()
+			return ar:JSONDecode(ata)
 		end)
-		if asn and type(aso) == "\116\97\98\108\101" then
-			local asp = os.time() - (tonumber(aso.savedAt) or 0)
-			if asp >= 0 and asp <= bit32.bxor(bit32.bxor(21600, 1515870810), 1515870810) then
-				if 5 ~= 5 then
-					local _dc73322 = 752
-				end
-				dk.resume = {
+		if atb and type(atc) == "\116\97\98\108\101" then
+			local atd = os.time() - (tonumber(atc.savedAt) or 0)
+			if atd >= 0 and atd <= bit32.bxor(bit32.bxor(21600, 1515870810), 1515870810) then
+				dv.resume = {
 					restored = (not false),
-					savedAt = aso.savedAt,
-					destination = aso.destination,
-					activity = aso.activeActivity,
-					detail = "\83\110\97\112\115\104\111\116\32\114\101\115\116\111\114\101\100\32\40" .. tostring(math.floor(asp)) .. "\115\32\111\108\100" .. (aso.destination and ("\44\32" .. tostring(aso.destination)) or "") .. ")",
+					savedAt = atc.savedAt,
+					destination = atc.destination,
+					activity = atc.activeActivity,
+					detail = "\83\110\97\112\115\104\111\116\32\114\101\115\116\111\114\101\100\32\40" .. tostring(math.floor(atd)) .. "\115\32\111\108\100" .. (atc.destination and ("\44\32" .. tostring(atc.destination)) or "") .. ")",
 				}
 			end
 		end
 	end
 end
-function ask.saveResume(asq)
-	local asr = ei.get_current_location()
-	local ass = asr and asr.destination_id or nil
-	local ast = {
+function asy.saveResume(ate)
+	local atf = es.get_current_location()
+	local atg = atf and atf.destination_id or nil
+	local ath = {
 		version = 1,
 		savedAt = os.time(),
 		placeId = game.PlaceId,
 		jobId = game.JobId,
-		destination = ass,
-		activeActivity = ej,
+		destination = atg,
+		activeActivity = et,
 		petCaring = bz,
 		babyCare = ca,
-		autoRejoin = ex.rejoin:Get(),
-		event = fp and fp.name or nil,
+		autoRejoin = fh.rejoin:Get(),
+		event = fz and fz.name or nil,
 	}
-	local asu = tostring(ast.destination) .. "|" .. tostring(ast.activeActivity) .. "|" .. tostring(ast.petCaring) .. "|" .. tostring(ast.babyCare) .. "|" .. tostring(ast.event)
-	local asv = os.time()
-	if not asq and asu == cc.resumeSig and asv - (cc.resumeSavedAt or 0) < bit32.bxor(bit32.bxor(45, 1515870810), 1515870810) then
-		if 5 ~= 5 then
-			local _dc80535 = 138
-			local _dc91980 = "dc986"
-			local _dc85259 = 220
-		end
+	local ati = tostring(ath.destination) .. "|" .. tostring(ath.activeActivity) .. "|" .. tostring(ath.petCaring) .. "|" .. tostring(ath.babyCare) .. "|" .. tostring(ath.event)
+	local atj = os.time()
+	if not ate and ati == cc.resumeSig and atj - (cc.resumeSavedAt or 0) < (-11 + 56) then
 		return
 	end
-	local asw, asx = pcall(function()
-		writefile(cc.resumePath, ar:JSONEncode(ast))
+	local atk, atl = pcall(function()
+		writefile(cc.resumePath, ar:JSONEncode(ath))
 	end)
-	if asw then
+	if atk then
 		if 1 == 2 then
-			local _dc94964 = 135
-			local _dc91871 = "dc0"
+			local _dc91643 = 97
 		end
-		cc.resumeSig = asu
-		cc.resumeSavedAt = asv
-		dk.resume = {
-			restored = (not not true),
-			savedAt = ast.savedAt,
-			destination = ast.destination,
-			activity = ast.activeActivity,
-			detail = "\83\110\97\112\115\104\111\116\32\115\97\118\101\100\32" .. os.date("\37\72\58\37\77\58\37\83") .. (ast.destination and ("\32\124\32" .. tostring(ast.destination)) or ""),
+		cc.resumeSig = ati
+		cc.resumeSavedAt = atj
+		dv.resume = {
+			restored = (1 == 1),
+			savedAt = ath.savedAt,
+			destination = ath.destination,
+			activity = ath.activeActivity,
+			detail = "\83\110\97\112\115\104\111\116\32\115\97\118\101\100\32" .. os.date("\37\72\58\37\77\58\37\83") .. (ath.destination and ("\32\124\32" .. tostring(ath.destination)) or ""),
 		}
 	else
-		db("\114\101\115\117\109\101\58\115\97\118\101", "\80\97\119\98\111\111\107\32\114\101\115\117\109\101\32\115\97\118\101\32\102\97\105\108\101\100\58\32" .. tostring(asx), (-109 + 129))
+		if 5 ~= 5 then
+			local _dc23178 = "dc625"
+			local _dc34578 = 547
+		end
+		dd("\114\101\115\117\109\101\58\115\97\118\101", "\80\97\119\98\111\111\107\32\114\101\115\117\109\101\32\115\97\118\101\32\102\97\105\108\101\100\58\32" .. tostring(atl), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
 	end
 end
-function ask.findApiRemote(asy)
-	local asz = a:FindFirstChild("\65\80\73")
-	return asz and asz:FindFirstChild(asy)
+function asy.findApiRemote(atm)
+	local atn = a:FindFirstChild("\65\80\73")
+	return atn and atn:FindFirstChild(atm)
 end
-function ask.claimRewards()
-	if 10 < 1 then
-		local _dc93804 = 371
-		local _dc73546 = 721
-	end
-	local ata = os.clock()
-	if ata - (cc.rewardsTickAt or -math.huge) < 1 then
+function asy.claimRewards()
+	local ato = os.clock()
+	if ato - (cc.rewardsTickAt or -math.huge) < 1 then
 		return
 	end
-	cc.rewardsTickAt = ata
-	local atb = ex.rewards:Get()
-	local atc = eo:Get()
-	if not atb and not atc then
-		dk.rewards = {
+	cc.rewardsTickAt = ato
+	local atp = fh.rewards:Get()
+	local atq = ey:Get()
+	if not atp and not atq then
+		if 10 < 1 then
+			local _dc49526 = 653
+			local _dc1127 = "dc784"
+			local _dc3434 = "dc167"
+		end
+		dv.rewards = {
 			status = "\79\102\102",
 			claimed = cc.rewardsClaimedTotal or 0,
 			detail = "\65\117\116\111\32\100\97\105\108\121\47\101\118\101\110\116\32\114\101\119\97\114\100\115\32\111\102\102",
 		}
 		return
 	end
-	local atd = 0
-	local ate = {}
-	local function atf(atg)
-		if #ate < bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) and atg then
-			table.insert(ate, atg)
+	local atr = 0
+	local ats = {}
+	local function att(atu)
+		if 10 < 1 then
+			local _dc46231 = "dc367"
+			local _dc26825 = 649
+		end
+		if #ats < bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) and atu then
+			table.insert(ats, atu)
 		end
 	end
-	if atb then
-		if 5 ~= 5 then
-			local _dc5822 = "dc236"
+	if atp then
+		if 1 == 2 then
+			local _dc86361 = "dc161"
 		end
-		if ata - (cc.rewardLogin or -math.huge) > bit32.bxor(bit32.bxor(120, 1515870810), 1515870810) then
-			if 1 == 2 then
-				local _dc83461 = "dc64"
-				local _dc76902 = "dc331"
-				local _dc49841 = "dc718"
-			end
-			cc.rewardLogin = ata
-			local ath, ati = pcall(function()
-				local atj = ask.findApiRemote("\76\111\111\116\66\111\120\65\80\73\47\67\108\97\105\109\76\111\103\105\110\72\97\110\100\111\117\116\115")
-				if atj and atj.FireServer then
-					atj:FireServer()
+		if ato - (cc.rewardLogin or -math.huge) > bit32.bxor(bit32.bxor(120, 1515870810), 1515870810) then
+			cc.rewardLogin = ato
+			local atv, atw = pcall(function()
+				local atx = asy.findApiRemote("\76\111\111\116\66\111\120\65\80\73\47\67\108\97\105\109\76\111\103\105\110\72\97\110\100\111\117\116\115")
+				if atx and atx.FireServer then
+					atx:FireServer()
 				end
 			end)
-			if not ath then
-				db("\114\101\119\97\114\100\115\58\108\111\103\105\110", "\80\97\119\98\111\111\107\32\100\97\105\108\121\32\108\111\103\105\110\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(ati), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
+			if not atv then
+				dd("\114\101\119\97\114\100\115\58\108\111\103\105\110", "\80\97\119\98\111\111\107\32\100\97\105\108\121\32\108\111\103\105\110\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(atw), (156 - 136))
 			end
 		end
-		local atk = d.get("\109\97\105\108\98\111\120\95\109\97\110\97\103\101\114")
-		local atl = atk and atk.deliveries
-		if atl and next(atl) ~= nil and ata - (cc.rewardDeliveries or -math.huge) > bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) then
-			if 1 == 2 then
-				local _dc91643 = 97
-			end
-			cc.rewardDeliveries = ata
-			local atm, atn = pcall(function()
-				local ato = ask.findApiRemote("\72\111\117\115\105\110\103\65\80\73\47\67\108\97\105\109\65\108\108\68\101\108\105\118\101\114\105\101\115")
-				if ato and ato.FireServer then
-					ato:FireServer()
+		local aty = d.get("\109\97\105\108\98\111\120\95\109\97\110\97\103\101\114")
+		local atz = aty and aty.deliveries
+		if atz and next(atz) ~= nil and ato - (cc.rewardDeliveries or -math.huge) > bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) then
+			cc.rewardDeliveries = ato
+			local aua, aub = pcall(function()
+				local auc = asy.findApiRemote("\72\111\117\115\105\110\103\65\80\73\47\67\108\97\105\109\65\108\108\68\101\108\105\118\101\114\105\101\115")
+				if auc and auc.FireServer then
+					auc:FireServer()
 				end
 			end)
-			if atm then
-				atd += 1
-				atf("\100\101\108\105\118\101\114\105\101\115")
+			if aua then
+				atr += 1
+				att("\100\101\108\105\118\101\114\105\101\115")
 			else
-				db("\114\101\119\97\114\100\115\58\100\101\108\105\118\101\114\105\101\115", "\80\97\119\98\111\111\107\32\100\101\108\105\118\101\114\121\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(atn), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
+				dd("\114\101\119\97\114\100\115\58\100\101\108\105\118\101\114\105\101\115", "\80\97\119\98\111\111\107\32\100\101\108\105\118\101\114\121\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(aub), (850 - 830))
 			end
 		end
-		local atp = d.get("\97\99\104\105\101\118\101\109\101\110\116\115\95\109\97\110\97\103\101\114")
-		local atq = cc.achievementRewardsDB
-		if atq == nil then
+		local aud = d.get("\97\99\104\105\101\118\101\109\101\110\116\115\95\109\97\110\97\103\101\114")
+		local aue = cc.achievementRewardsDB
+		if aue == nil then
+			local auf, aug = pcall(require, a.new.modules.Achievements.AchievementRewardsDB)
+			aue = auf and aug or (not not false)
+			cc.achievementRewardsDB = aue
+		end
+		local auh = aud and aud.completed or {}
+		local aui = aud and aud.claimed_rewards or {}
+		for auj, auk in pairs(auh) do
 			if 5 ~= 5 then
-				local _dc23178 = "dc625"
-				local _dc34578 = 547
+				local _dc5822 = "dc236"
 			end
-			local atr, ats = pcall(require, a.new.modules.Achievements.AchievementRewardsDB)
-			atq = atr and ats or (not true)
-			cc.achievementRewardsDB = atq
-		end
-		local att = atp and atp.completed or {}
-		local atu = atp and atp.claimed_rewards or {}
-		for atv, atw in pairs(att) do
-			if type(atv) == "\115\116\114\105\110\103" and atw and atq and atq[atv] and not atu[atv] then
-				if 10 < 1 then
-					local _dc49526 = 653
-					local _dc1127 = "dc784"
-					local _dc3434 = "dc167"
-				end
-				local atx = "\114\101\119\97\114\100\58\97\99\104\58" .. atv
-				if ata - (cc[atx] or -math.huge) > (-432 + 462) then
-					cc[atx] = ata
-					local aty, atz = pcall(function()
-						local aua = ask.findApiRemote("\65\99\104\105\101\118\101\109\101\110\116\115\65\80\73\47\67\108\97\105\109\82\101\119\97\114\100")
-						if aua and aua.FireServer then
-							aua:FireServer(atv)
+			if type(auj) == "\115\116\114\105\110\103" and auk and aue and aue[auj] and not aui[auj] then
+				local aul = "\114\101\119\97\114\100\58\97\99\104\58" .. auj
+				if ato - (cc[aul] or -math.huge) > (399 - 369) then
+					if 1 == 2 then
+						local _dc59142 = 27
+						local _dc87378 = 131
+					end
+					cc[aul] = ato
+					local aum, aun = pcall(function()
+						local auo = asy.findApiRemote("\65\99\104\105\101\118\101\109\101\110\116\115\65\80\73\47\67\108\97\105\109\82\101\119\97\114\100")
+						if auo and auo.FireServer then
+							auo:FireServer(auj)
 						end
 					end)
-					if aty then
-						atd += 1
-						atf("\97\99\104\105\101\118\101\109\101\110\116\115")
-					else
-						db("\114\101\119\97\114\100\115\58\97\99\104", "\80\97\119\98\111\111\107\32\97\99\104\105\101\118\101\109\101\110\116\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(atz), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
-					end
-				end
-			end
-		end
-		local aub = d.get("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\50\48\50\54\95\100\105\115\99\111\118\101\114\121\95\108\111\103\95\109\97\110\97\103\101\114")
-		if aub and aub.best_score_by_kind and ata - (cc.wildlifeClaimAt or -math.huge) > bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
-			local auc = cc.wildlifeLogManager
-			if auc == nil then
-				if 10 < 1 then
-					local _dc46231 = "dc367"
-					local _dc26825 = 649
-				end
-				local aud, aue = pcall(require, a.SharedModules.ContentPacks.Winter2026.Managers.WildlifeTourDiscoveryLogManager)
-				auc = aud and aue or (not not false)
-				cc.wildlifeLogManager = auc
-			end
-			if auc and type(auc.owed_rewards) == "\102\117\110\99\116\105\111\110" then
-				if 1 == 2 then
-					local _dc59142 = 27
-					local _dc87378 = 131
-				end
-				local auf = {}
-				for aug in pairs(aub.best_score_by_kind) do
-					if ata - (cc["\114\101\119\97\114\100\58\119\116\58" .. tostring(aug)] or -math.huge) > bit32.bxor(bit32.bxor(60, 1515870810), 1515870810) then
-						local auh, aui = pcall(auc.owed_rewards, aub, aug)
-						if auh and (tonumber(aui) or 0) > 0 then
-							table.insert(auf, aug)
-							if #auf >= (-305 + 335) then
-								break
-							end
-						end
-					end
-				end
-				if #auf > 0 then
-					cc.wildlifeClaimAt = ata
-					local auj, auk = pcall(function()
-						local aul = ask.findApiRemote("\87\105\110\116\101\114\50\48\50\54\65\80\73\47\67\108\97\105\109\87\105\108\100\108\105\102\101\84\111\117\114\76\111\103\82\101\119\97\114\100\115")
-						if aul and aul.InvokeServer then
-							return aul:InvokeServer(auf)
-						end
-					end)
-					for _, aum in ipairs(auf) do
-						cc["\114\101\119\97\114\100\58\119\116\58" .. tostring(aum)] = ata
-					end
-					if auj then
-						atd += #auf
-						atf(tostring(#auf) .. "\32\119\105\108\100\108\105\102\101\32\108\111\103")
-					else
+					if aum then
 						if 1 == 2 then
 							local _dc60261 = "dc547"
 							local _dc33628 = "dc417"
 							local _dc60637 = 72
 						end
-						db("\114\101\119\97\114\100\115\58\119\105\108\100\108\105\102\101", "\80\97\119\98\111\111\107\32\87\105\108\100\108\105\102\101\32\84\111\117\114\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(auk), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
+						atr += 1
+						att("\97\99\104\105\101\118\101\109\101\110\116\115")
+					else
+						dd("\114\101\119\97\114\100\115\58\97\99\104", "\80\97\119\98\111\111\107\32\97\99\104\105\101\118\101\109\101\110\116\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(aun), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
 					end
 				end
 			end
 		end
-	end
-	if (atc or atb) and ata - (cc.eventRewards or -math.huge) > (459 - 399) then
-		if 10 < 1 then
-			local _dc93162 = "dc635"
-		end
-		cc.eventRewards = ata
-		local aun = d.get("\119\105\110\116\101\114\95\50\48\50\54\95\97\100\118\101\110\116\95\109\97\110\97\103\101\114")
-		if aun and aun.replicated_rewards then
-			local auo = aun.rewards_claimed or {}
-			for aup = 1, math.min(tonumber(os.date("\37\100")) or 1, #aun.replicated_rewards) do
-				if not table.find(auo, aup) then
-					if 1 == 2 then
-						local _dc74659 = 845
+		local aup = d.get("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\50\48\50\54\95\100\105\115\99\111\118\101\114\121\95\108\111\103\95\109\97\110\97\103\101\114")
+		if aup and aup.best_score_by_kind and ato - (cc.wildlifeClaimAt or -math.huge) > bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
+			local auq = cc.wildlifeLogManager
+			if auq == nil then
+				if 10 < 1 then
+					local _dc17896 = "dc799"
+					local _dc43677 = "dc18"
+				end
+				local aur, aus = pcall(require, a.SharedModules.ContentPacks.Winter2026.Managers.WildlifeTourDiscoveryLogManager)
+				auq = aur and aus or (not true)
+				cc.wildlifeLogManager = auq
+			end
+			if auq and type(auq.owed_rewards) == "\102\117\110\99\116\105\111\110" then
+				local aut = {}
+				for auu in pairs(aup.best_score_by_kind) do
+					if 10 < 1 then
+						local _dc93162 = "dc635"
 					end
-					local auq, aur = pcall(function()
-						local aus = ask.findApiRemote("\87\105\110\116\101\114\69\118\101\110\116\65\80\73\47\65\100\118\101\110\116\67\97\108\101\110\100\97\114\84\114\121\84\97\107\101\82\101\119\97\114\100")
-						if aus and aus.InvokeServer then
-							aus:InvokeServer(aup)
+					if ato - (cc["\114\101\119\97\114\100\58\119\116\58" .. tostring(auu)] or -math.huge) > (-329 + 389) then
+						local auv, auw = pcall(auq.owed_rewards, aup, auu)
+						if auv and (tonumber(auw) or 0) > 0 then
+							table.insert(aut, auu)
+							if #aut >= (-601 + 631) then
+								if 1 == 2 then
+									local _dc74659 = 845
+								end
+								break
+							end
+						end
+					end
+				end
+				if #aut > 0 then
+					cc.wildlifeClaimAt = ato
+					local aux, auy = pcall(function()
+						local auz = asy.findApiRemote("\87\105\110\116\101\114\50\48\50\54\65\80\73\47\67\108\97\105\109\87\105\108\100\108\105\102\101\84\111\117\114\76\111\103\82\101\119\97\114\100\115")
+						if auz and auz.InvokeServer then
+							return auz:InvokeServer(aut)
 						end
 					end)
-					if not auq then
+					for _, ava in ipairs(aut) do
+						cc["\114\101\119\97\114\100\58\119\116\58" .. tostring(ava)] = ato
+					end
+					if aux then
 						if 10 < 1 then
-							local _dc17896 = "dc799"
-							local _dc43677 = "dc18"
+							local _dc93804 = 371
+							local _dc73546 = 721
 						end
-						db("\114\101\119\97\114\100\115\58\97\100\118\101\110\116", "\80\97\119\98\111\111\107\32\65\100\118\101\110\116\32\114\101\119\97\114\100\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(aur), (-299 + 319))
+						atr += #aut
+						att(tostring(#aut) .. "\32\119\105\108\100\108\105\102\101\32\108\111\103")
+					else
+						if 10 < 1 then
+							local _dc76453 = "dc770"
+						end
+						dd("\114\101\119\97\114\100\115\58\119\105\108\100\108\105\102\101", "\80\97\119\98\111\111\107\32\87\105\108\100\108\105\102\101\32\84\111\117\114\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(auy), (385 - 365))
 					end
 				end
 			end
-			atf("\97\100\118\101\110\116")
 		end
 	end
-	cc.rewardsClaimedTotal = (cc.rewardsClaimedTotal or 0) + atd
-	if atd > 0 then
-		cc.rewardsLastClaimAt = ata
-		ee("\82\101\119\97\114\100\115\32\99\108\97\105\109\101\100", "\67\108\97\105\109\101\100\32" .. tostring(atd) .. "\32\114\101\119\97\114\100\40\115\41\58\32" .. (#ate > 0 and table.concat(ate, "\44\32") or "\100\97\105\108\121\47\101\118\101\110\116"), (2277901 + 849))
+	if (atq or atp) and ato - (cc.eventRewards or -math.huge) > (-596 + 656) then
+		cc.eventRewards = ato
+		local avb = d.get("\119\105\110\116\101\114\95\50\48\50\54\95\97\100\118\101\110\116\95\109\97\110\97\103\101\114")
+		if avb and avb.replicated_rewards then
+			local avc = avb.rewards_claimed or {}
+			for avd = 1, math.min(tonumber(os.date("\37\100")) or 1, #avb.replicated_rewards) do
+				if 10 < 1 then
+					local _dc88861 = "dc337"
+					local _dc53544 = "dc659"
+					local _dc37199 = 966
+				end
+				if not table.find(avc, avd) then
+					local ave, avf = pcall(function()
+						local avg = asy.findApiRemote("\87\105\110\116\101\114\69\118\101\110\116\65\80\73\47\65\100\118\101\110\116\67\97\108\101\110\100\97\114\84\114\121\84\97\107\101\82\101\119\97\114\100")
+						if avg and avg.InvokeServer then
+							avg:InvokeServer(avd)
+						end
+					end)
+					if not ave then
+						dd("\114\101\119\97\114\100\115\58\97\100\118\101\110\116", "\80\97\119\98\111\111\107\32\65\100\118\101\110\116\32\114\101\119\97\114\100\32\99\108\97\105\109\32\102\97\105\108\101\100\58\32" .. tostring(avf), bit32.bxor(bit32.bxor(20, 1515870810), 1515870810))
+					end
+				end
+			end
+			att("\97\100\118\101\110\116")
+		end
 	end
-	dk.rewards = {
-		status = atd > 0 and "\67\108\97\105\109\101\100" or "\77\111\110\105\116\111\114\105\110\103",
+	cc.rewardsClaimedTotal = (cc.rewardsClaimedTotal or 0) + atr
+	if atr > 0 then
+		cc.rewardsLastClaimAt = ato
+		eo("\82\101\119\97\114\100\115\32\99\108\97\105\109\101\100", "\67\108\97\105\109\101\100\32" .. tostring(atr) .. "\32\114\101\119\97\114\100\40\115\41\58\32" .. (#ats > 0 and table.concat(ats, "\44\32") or "\100\97\105\108\121\47\101\118\101\110\116"), (2278557 + 193))
+	end
+	dv.rewards = {
+		status = atr > 0 and "\67\108\97\105\109\101\100" or "\77\111\110\105\116\111\114\105\110\103",
 		claimed = cc.rewardsClaimedTotal or 0,
-		detail = #ate > 0 and table.concat(ate, "\44\32") or "\78\111\32\110\101\119\32\114\101\119\97\114\100\115",
+		detail = #ats > 0 and table.concat(ats, "\44\32") or "\78\111\32\110\101\119\32\114\101\119\97\114\100\115",
 		lastAt = cc.rewardsLastClaimAt,
 	}
 end
-function ask.validWebhookUrl(aut)
-	local auu = tostring(aut or ""):gsub("\94\37\115\43", ""):gsub("\37\115\43\36", "")
-	if auu == "" then
-		if 10 < 1 then
-			local _dc76453 = "dc770"
-		end
+function asy.validWebhookUrl(avh)
+	local avi = tostring(avh or ""):gsub("\94\37\115\43", ""):gsub("\37\115\43\36", "")
+	if avi == "" then
 		return nil, "\78\111\32\119\101\98\104\111\111\107\32\85\82\76\32\99\111\110\102\105\103\117\114\101\100"
 	end
-	if #auu > (649 - 49) or not (auu:find("\94\104\116\116\112\115\58\47\47\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or auu:find("\94\104\116\116\112\115\58\47\47\100\105\115\99\111\114\100\97\112\112\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or auu:find("\94\104\116\116\112\115\58\47\47\112\116\98\37\46\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or auu:find("\94\104\116\116\112\115\58\47\47\99\97\110\97\114\121\37\46\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47")) then
+	if #avi > (1131 - 531) or not (avi:find("\94\104\116\116\112\115\58\47\47\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or avi:find("\94\104\116\116\112\115\58\47\47\100\105\115\99\111\114\100\97\112\112\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or avi:find("\94\104\116\116\112\115\58\47\47\112\116\98\37\46\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47") or avi:find("\94\104\116\116\112\115\58\47\47\99\97\110\97\114\121\37\46\100\105\115\99\111\114\100\37\46\99\111\109\47\97\112\105\47\119\101\98\104\111\111\107\115\47")) then
 		return nil, "\73\110\118\97\108\105\100\32\68\105\115\99\111\114\100\32\119\101\98\104\111\111\107\32\85\82\76"
 	end
-	return auu
+	return avi
 end
-function ask.needText(auv)
-	local auw = {
+function asy.needText(avj)
+	local avk = {
 		hungry = "\240\159\141\150",
 		thirsty = "\240\159\146\167",
 		sleepy = "\240\159\152\180",
@@ -5811,248 +5863,254 @@ function ask.needText(auv)
 		snowman = "\226\155\132",
 		mystery = "\226\157\147",
 	}
-	local aux = {}
-	for auy in pairs(auv or {}) do
-		table.insert(aux, tostring(auy))
+	local avl = {}
+	for avm in pairs(avj or {}) do
+		table.insert(avl, tostring(avm))
 	end
-	table.sort(aux)
-	if #aux == 0 then
-		if 1 == 2 then
-			local _dc86361 = "dc161"
-		end
+	table.sort(avl)
+	if #avl == 0 then
 		return "\226\156\133\32\72\97\112\112\121"
 	end
-	local auz = {}
-	for _, ava in ipairs(aux) do
-		local avb = math.floor(dp(auv[ava]) * (-346 + 446))
-		local avc = auw[string.lower(ava)] or "\226\128\162"
-		table.insert(auz, avc .. " " .. dl(ava) .. " " .. tostring(avb) .. "%")
+	local avn = {}
+	for _, avo in ipairs(avl) do
+		local avp = math.floor(dz(avj[avo]) * bit32.bxor(bit32.bxor(100, 1515870810), 1515870810))
+		local avq = avk[string.lower(avo)] or "\226\128\162"
+		table.insert(avn, avq .. " " .. dw(avo) .. " " .. tostring(avp) .. "%")
 	end
-	return table.concat(auz, "\n")
+	return table.concat(avn, "\n")
 end
-function ask.buildEmbed(avd)
-	if 1 == 2 then
-		local _dc42623 = "dc80"
-		local _dc76680 = 282
-		local _dc26011 = "dc757"
-	end
-	local ave = dk.watchdog or {}
-	local avf = dk.rejoin or {}
-	local avg = dk.rewards or {}
-	local avh = dk.resume or {}
-	local avi = fy:Get()
-	local avj = fz:Get()
-	local avk = b.DisplayName .. "\32\40\64" .. b.Name .. ")"
-	local avl
-	if avi then
-		if 10 < 1 then
-			local _dc88861 = "dc337"
-			local _dc53544 = "dc659"
-			local _dc37199 = 966
+function asy.buildEmbed(avr)
+	local avs = dv.watchdog or {}
+	local avt = dv.rejoin or {}
+	local avu = dv.rewards or {}
+	local avv = dv.resume or {}
+	local avw = gi:Get()
+	local avx = gj:Get()
+	local avy = b.DisplayName .. "\32\40\64" .. b.Name .. ")"
+	local avz
+	if avw then
+		avz = "\240\159\159\162\32\42\42\79\78\42\42" .. (dv.petName and ("\32\226\128\162\32" .. tostring(dv.petName)) or "") .. "\n" .. asy.needText(dv.petNeeds)
+	elseif fc:Get() then
+		if 1 == 2 then
+			local _dc42623 = "dc80"
+			local _dc76680 = 282
+			local _dc26011 = "dc757"
 		end
-		avl = "\240\159\159\162\32\42\42\79\78\42\42" .. (dk.petName and ("\32\226\128\162\32" .. tostring(dk.petName)) or "") .. "\n" .. ask.needText(dk.petNeeds)
-	elseif es:Get() then
-		avl = "\240\159\165\154\32\42\42\80\65\85\83\69\68\42\42\32\226\128\162\32\69\103\103\32\97\117\116\111\109\97\116\105\111\110"
+		avz = "\240\159\165\154\32\42\42\80\65\85\83\69\68\42\42\32\226\128\162\32\69\103\103\32\97\117\116\111\109\97\116\105\111\110"
 	else
-		avl = "\240\159\148\180\32\42\42\79\70\70\42\42"
+		if 10 < 1 then
+			local _dc2290 = 667
+			local _dc93042 = "dc789"
+			local _dc22365 = "dc950"
+		end
+		avz = "\240\159\148\180\32\42\42\79\70\70\42\42"
 	end
-	local avm = avj and ("\240\159\159\162\32\42\42\79\78\42\42\10" .. ask.needText(dk.babyNeeds)) or "\240\159\148\180\32\42\42\79\70\70\42\42"
-	local avn = tostring(dk.actionDetail or "")
-	if #avn > bit32.bxor(bit32.bxor(70, 1515870810), 1515870810) then
-		avn = avn:sub(1, bit32.bxor(bit32.bxor(67, 1515870810), 1515870810)) .. "\46\46\46"
+	local awa = avx and ("\240\159\159\162\32\42\42\79\78\42\42\10" .. asy.needText(dv.babyNeeds)) or "\240\159\148\180\32\42\42\79\70\70\42\42"
+	local awb = tostring(dv.actionDetail or "")
+	if #awb > bit32.bxor(bit32.bxor(70, 1515870810), 1515870810) then
+		if 1 == 2 then
+			local _dc10148 = 533
+			local _dc14365 = 362
+		end
+		awb = awb:sub(1, (-321 + 388)) .. "\46\46\46"
 	end
-	local avo = (dk.activity and ("\240\159\142\175\32" .. tostring(dk.activity)) or "\240\159\146\164\32\73\100\108\101") .. "\32\226\128\162\32" .. tostring(dk.actionStatus or "\73\100\108\101") .. (avn ~= "" and ("\10\240\159\147\157\32" .. avn) or "")
-	local avp = ave.state == "\72\101\97\108\116\104\121" and "\226\156\133" or (ave.state == "\82\101\99\111\118\101\114\105\110\103" and "\226\154\160\239\184\143" or "\240\159\155\161\239\184\143")
-	local avq = avf.state == "\65\114\109\101\100" and "\226\156\133" or (avf.state == "\70\97\105\108\101\100" and "\226\154\160\239\184\143" or "\240\159\148\129")
-	local avr = avp .. "\32\87\97\116\99\104\100\111\103\58\32" .. tostring(ave.state or "\83\116\97\114\116\105\110\103") .. "\32\40" .. tostring(ave.recoveries or 0) .. "\41\10" .. avq .. "\32\82\101\106\111\105\110\58\32" .. tostring(avf.state or "\65\114\109\101\100") .. "\32\226\128\162\32" .. (avh.restored and "\226\153\187\239\184\143\32\82\101\115\117\109\101\100" or "\240\159\148\132\32\78\111\114\109\97\108")
-	local avs = (avg.claimed or 0) > 0 and "\240\159\142\129" or "\226\143\179"
-	local avt = avs .. " " .. tostring(avg.claimed or 0) .. "\32\99\108\97\105\109\101\100\32\226\128\162\32" .. tostring(avg.status or "\87\97\105\116\105\110\103")
-	local avu = {
+	local awc = (dv.activity and ("\240\159\142\175\32" .. tostring(dv.activity)) or "\240\159\146\164\32\73\100\108\101") .. "\32\226\128\162\32" .. tostring(dv.actionStatus or "\73\100\108\101") .. (awb ~= "" and ("\10\240\159\147\157\32" .. awb) or "")
+	local awd = avs.state == "\72\101\97\108\116\104\121" and "\226\156\133" or (avs.state == "\82\101\99\111\118\101\114\105\110\103" and "\226\154\160\239\184\143" or "\240\159\155\161\239\184\143")
+	local awe = avt.state == "\65\114\109\101\100" and "\226\156\133" or (avt.state == "\70\97\105\108\101\100" and "\226\154\160\239\184\143" or "\240\159\148\129")
+	local awf = awd .. "\32\87\97\116\99\104\100\111\103\58\32" .. tostring(avs.state or "\83\116\97\114\116\105\110\103") .. "\32\40" .. tostring(avs.recoveries or 0) .. "\41\10" .. awe .. "\32\82\101\106\111\105\110\58\32" .. tostring(avt.state or "\65\114\109\101\100") .. "\32\226\128\162\32" .. (avv.restored and "\226\153\187\239\184\143\32\82\101\115\117\109\101\100" or "\240\159\148\132\32\78\111\114\109\97\108")
+	local awg = (avu.claimed or 0) > 0 and "\240\159\142\129" or "\226\143\179"
+	local awh = awg .. " " .. tostring(avu.claimed or 0) .. "\32\99\108\97\105\109\101\100\32\226\128\162\32" .. tostring(avu.status or "\87\97\105\116\105\110\103")
+	local awi = {
 		{
 			name = "\240\159\144\190\32\80\101\116",
-			value = avl,
+			value = avz,
 			inline = (not false),
 		},
 		{
 			name = "\240\159\145\182\32\66\97\98\121",
-			value = avm,
-			inline = (not not true),
+			value = awa,
+			inline = (not false),
 		},
 		{
 			name = "\240\159\147\139\32\84\97\115\107",
-			value = avo,
-			inline = (1 == 0),
+			value = awc,
+			inline = (not not false),
 		},
 		{
 			name = "\240\159\155\161\239\184\143\32\83\121\115\116\101\109",
-			value = avr,
+			value = awf,
 			inline = (not not true),
 		},
 		{
 			name = "\240\159\142\129\32\82\101\119\97\114\100\115",
-			value = avt,
-			inline = (1 == 1),
+			value = awh,
+			inline = (not not true),
 		},
 	}
-	local avv = {}
-	if dk.money then
-		table.insert(avv, "\240\159\146\176\32" .. string.format("\37\100", math.floor(dk.money)) .. "\32\66\117\99\107\115")
+	local awj = {}
+	if dv.money then
+		if 10 < 1 then
+			local _dc73937 = "dc996"
+			local _dc78623 = 758
+			local _dc59442 = "dc416"
+		end
+		table.insert(awj, "\240\159\146\176\32" .. string.format("\37\100", math.floor(dv.money)) .. "\32\66\117\99\107\115")
 	end
-	if dk.eggName then
-		table.insert(avv, "\240\159\165\154\32" .. tostring(dk.eggName) .. " " .. tostring(dk.eggXp or 0) .. "/" .. tostring(dk.eggTarget or 0) .. "\32\88\80")
+	if dv.eggName then
+		table.insert(awj, "\240\159\165\154\32" .. tostring(dv.eggName) .. " " .. tostring(dv.eggXp or 0) .. "/" .. tostring(dv.eggTarget or 0) .. "\32\88\80")
 	end
-	if #avv > 0 then
-		table.insert(avu, {
+	if #awj > 0 then
+		table.insert(awi, {
 			name = "\240\159\147\166\32\80\114\111\103\114\101\115\115",
-			value = table.concat(avv, "\n"),
-			inline = (not not false),
+			value = table.concat(awj, "\n"),
+			inline = (1 == 0),
 		})
 	end
-	local avw = bit32.bxor(bit32.bxor(9133302, 1515870810), 1515870810)
-	if avd and avd.color then
-		avw = avd.color
-	elseif ave.state == "\82\101\99\111\118\101\114\105\110\103" or avf.state == "\70\97\105\108\101\100" or dk.actionRetries >= bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) then
-		avw = bit32.bxor(bit32.bxor(15158332, 1515870810), 1515870810)
-	elseif avi or avj then
-		avw = (2279231 - 481)
-	end
-	local avx
-	if avd then
-		local avy = tostring(avd.title or "\77\111\110\105\116\111\114")
-		local avz = tostring(avd.detail or "")
-		if #avz > bit32.bxor(bit32.bxor(140, 1515870810), 1515870810) then
-			avz = avz:sub(1, bit32.bxor(bit32.bxor(137, 1515870810), 1515870810)) .. "\46\46\46"
+	local awk = (9132716 + 586)
+	if avr and avr.color then
+		awk = avr.color
+	elseif avs.state == "\82\101\99\111\118\101\114\105\110\103" or avt.state == "\70\97\105\108\101\100" or dv.actionRetries >= (47 - 43) then
+		awk = (15159247 - 915)
+	elseif avw or avx then
+		if 10 < 1 then
+			local _dc6993 = 744
+			local _dc81199 = 368
 		end
-		local awa = string.lower(avy)
-		local awb = awa:find("\114\101\119\97\114\100") and "\240\159\142\129" or awa:find("\114\101\106\111\105\110") and "\240\159\148\129" or awa:find("\119\97\116\99\104\100\111\103") and "\240\159\155\161\239\184\143" or awa:find("\97\99\116\105\111\110") and "\226\154\153\239\184\143" or awa:find("\109\97\110\117\97\108") and "\240\159\147\161" or "\240\159\148\148"
-		avx = awb .. "\32\42\42" .. avy .. "\42\42" .. (avz ~= "" and ("\n" .. avz) or "")
+		awk = (2279357 - 607)
+	end
+	local awl
+	if avr then
+		local awm = tostring(avr.title or "\77\111\110\105\116\111\114")
+		local awn = tostring(avr.detail or "")
+		if #awn > (-516 + 656) then
+			if 10 < 1 then
+				local _dc1613 = "dc792"
+				local _dc24530 = 14
+			end
+			awn = awn:sub(1, (195 - 58)) .. "\46\46\46"
+		end
+		local awo = string.lower(awm)
+		local awp = awo:find("\114\101\119\97\114\100") and "\240\159\142\129" or awo:find("\114\101\106\111\105\110") and "\240\159\148\129" or awo:find("\119\97\116\99\104\100\111\103") and "\240\159\155\161\239\184\143" or awo:find("\97\99\116\105\111\110") and "\226\154\153\239\184\143" or awo:find("\109\97\110\117\97\108") and "\240\159\147\161" or "\240\159\148\148"
+		awl = awp .. "\32\42\42" .. awm .. "\42\42" .. (awn ~= "" and ("\n" .. awn) or "")
 	else
-		avx = "\240\159\147\161\32\42\42\76\105\118\101\32\97\99\99\111\117\110\116\32\109\111\110\105\116\111\114\42\42"
+		awl = "\240\159\147\161\32\42\42\76\105\118\101\32\97\99\99\111\117\110\116\32\109\111\110\105\116\111\114\42\42"
 	end
 	return {
-		title = "\240\159\142\174\32\86\76\79\78\69\32\226\128\162\32" .. avk,
-		description = avx .. "\10\240\159\145\164\32" .. avk .. "\32\226\128\162\32\240\159\134\148\32" .. tostring(b.UserId),
-		color = avw,
-		fields = avu,
+		title = "\240\159\142\174\32\86\76\79\78\69\32\226\128\162\32" .. avy,
+		description = awl .. "\10\240\159\145\164\32" .. avy .. "\32\226\128\162\32\240\159\134\148\32" .. tostring(b.UserId),
+		color = awk,
+		fields = awi,
 		footer = {
 			text = "\240\159\149\146\32" .. os.date("\37\72\58\37\77\58\37\83") .. "\32\226\128\162\32\86\76\79\78\69",
 		},
 		timestamp = os.date("\33\37\89\45\37\109\45\37\100\84\37\72\58\37\77\58\37\83\90"),
 	}
 end
-function ask.webhookMessagePath()
-	if 10 < 1 then
-		local _dc2290 = 667
-		local _dc93042 = "dc789"
-		local _dc22365 = "dc950"
-	end
+function asy.webhookMessagePath()
 	return "\80\97\119\98\111\111\107\47\119\101\98\104\111\111\107\45\109\101\115\115\97\103\101\45" .. tostring(b.UserId) .. "\46\106\115\111\110"
 end
-function ask.webhookMessageKey(awc)
-	if 1 == 2 then
-		local _dc10148 = 533
-		local _dc14365 = 362
-	end
-	return tostring(awc:match("\47\97\112\105\47\119\101\98\104\111\111\107\115\47\40\37\100\43\41") or "\119\101\98\104\111\111\107")
+function asy.webhookMessageKey(awq)
+	return tostring(awq:match("\47\97\112\105\47\119\101\98\104\111\111\107\115\47\40\37\100\43\41") or "\119\101\98\104\111\111\107")
 end
-function ask.loadWebhookMessage()
+function asy.loadWebhookMessage()
+	if 5 ~= 5 then
+		local _dc72481 = "dc902"
+		local _dc52882 = 12
+		local _dc83568 = "dc544"
+	end
 	if type(cc.webhookMessage) == "\116\97\98\108\101" then
-		if 10 < 1 then
-			local _dc73937 = "dc996"
-			local _dc78623 = 758
-			local _dc59442 = "dc416"
-		end
 		return cc.webhookMessage.key, cc.webhookMessage.id
 	end
-	local awd, awe = nil, nil
-	local awf, awg = pcall(readfile, ask.webhookMessagePath())
-	if awf and type(awg) == "\115\116\114\105\110\103" then
-		local awh, awi = pcall(function()
-			return ar:JSONDecode(awg)
+	local awr, aws = nil, nil
+	local awt, awu = pcall(readfile, asy.webhookMessagePath())
+	if awt and type(awu) == "\115\116\114\105\110\103" then
+		local awv, aww = pcall(function()
+			return ar:JSONDecode(awu)
 		end)
-		if awh and type(awi) == "\116\97\98\108\101" then
-			awd = type(awi.Key) == "\115\116\114\105\110\103" and awi.Key or nil
-			awe = type(awi.MessageId) == "\115\116\114\105\110\103" and awi.MessageId ~= "" and awi.MessageId or nil
+		if awv and type(aww) == "\116\97\98\108\101" then
+			awr = type(aww.Key) == "\115\116\114\105\110\103" and aww.Key or nil
+			aws = type(aww.MessageId) == "\115\116\114\105\110\103" and aww.MessageId ~= "" and aww.MessageId or nil
 		end
 	end
 	cc.webhookMessage = {
-		key = awd,
-		id = awe,
+		key = awr,
+		id = aws,
 	}
-	return awd, awe
+	return awr, aws
 end
-function ask.saveWebhookMessage(awj, awk)
+function asy.saveWebhookMessage(awx, awy)
 	cc.webhookMessage = {
-		key = awj,
-		id = awk,
+		key = awx,
+		id = awy,
 	}
-	pcall(writefile, ask.webhookMessagePath(), ar:JSONEncode({
-		Key = awj or "",
-		MessageId = awk or "",
+	pcall(writefile, asy.webhookMessagePath(), ar:JSONEncode({
+		Key = awx or "",
+		MessageId = awy or "",
 	}))
 end
-function ask.webhookWaitUrl(awl)
-	if 10 < 1 then
-		local _dc6993 = 744
-		local _dc81199 = 368
-	end
-	return awl .. (awl:find("?", 1, (1 == 1)) and "&" or "?") .. "\119\97\105\116\61\116\114\117\101"
+function asy.webhookWaitUrl(awz)
+	return awz .. (awz:find("?", 1, (not not true)) and "&" or "?") .. "\119\97\105\116\61\116\114\117\101"
 end
-function ask.responseMessageId(awm)
-	if type(awm) ~= "\116\97\98\108\101" then
-		if 10 < 1 then
-			local _dc1613 = "dc792"
-			local _dc24530 = 14
+function asy.responseMessageId(axa)
+	if 5 ~= 5 then
+		local _dc23378 = 237
+	end
+	if type(axa) ~= "\116\97\98\108\101" then
+		if 5 ~= 5 then
+			local _dc29422 = 327
 		end
 		return nil
 	end
-	local awn = awm.Body or awm.body
-	if type(awn) == "\116\97\98\108\101" then
-		return awn.id and tostring(awn.id) or nil
+	local axb = axa.Body or axa.body
+	if type(axb) == "\116\97\98\108\101" then
+		return axb.id and tostring(axb.id) or nil
 	end
-	if type(awn) ~= "\115\116\114\105\110\103" or awn == "" then
+	if type(axb) ~= "\115\116\114\105\110\103" or axb == "" then
+		if 10 < 1 then
+			local _dc34663 = "dc849"
+			local _dc66212 = 290
+		end
 		return nil
 	end
-	local awo, awp = pcall(function()
-		return ar:JSONDecode(awn)
+	local axc, axd = pcall(function()
+		return ar:JSONDecode(axb)
 	end)
-	if awo and type(awp) == "\116\97\98\108\101" and awp.id then
-		return tostring(awp.id)
+	if axc and type(axd) == "\116\97\98\108\101" and axd.id then
+		return tostring(axd.id)
 	end
 	return nil
 end
-function ask.webhookRetryDelay(awq, awr)
-	local aws
-	if type(awq) == "\116\97\98\108\101" then
-		local awt = awq.Body or awq.body
-		if type(awt) == "\115\116\114\105\110\103" and awt ~= "" then
-			local awu, awv = pcall(function()
-				return ar:JSONDecode(awt)
+function asy.webhookRetryDelay(axe, axf)
+	local axg
+	if type(axe) == "\116\97\98\108\101" then
+		local axh = axe.Body or axe.body
+		if type(axh) == "\115\116\114\105\110\103" and axh ~= "" then
+			local axi, axj = pcall(function()
+				return ar:JSONDecode(axh)
 			end)
-			if awu and type(awv) == "\116\97\98\108\101" then
-				local aww = tonumber(awv.retry_after)
-				if aww and aww > 0 then
-					aws = aww
+			if axi and type(axj) == "\116\97\98\108\101" then
+				local axk = tonumber(axj.retry_after)
+				if axk and axk > 0 then
+					if 10 < 1 then
+						local _dc54438 = 996
+					end
+					axg = axk
 				end
 			end
 		end
-		if not aws then
-			if 5 ~= 5 then
-				local _dc29422 = 327
-			end
-			local awx = awq.Headers or awq.headers
-			if type(awx) == "\116\97\98\108\101" then
-				for awy, awz in pairs(awx) do
-					local axa = tostring(awy):lower()
-					if axa == "\114\101\116\114\121\45\97\102\116\101\114" or axa == "\120\45\114\97\116\101\108\105\109\105\116\45\114\101\115\101\116\45\97\102\116\101\114" then
-						if 5 ~= 5 then
-							local _dc72481 = "dc902"
-							local _dc52882 = 12
-							local _dc83568 = "dc544"
-						end
-						local axb = tonumber(awz)
-						if axb and axb > 0 then
-							aws = axb
+		if not axg then
+			local axl = axe.Headers or axe.headers
+			if type(axl) == "\116\97\98\108\101" then
+				if 10 < 1 then
+					local _dc16561 = "dc82"
+					local _dc51281 = "dc971"
+				end
+				for axm, axn in pairs(axl) do
+					local axo = tostring(axm):lower()
+					if axo == "\114\101\116\114\121\45\97\102\116\101\114" or axo == "\120\45\114\97\116\101\108\105\109\105\116\45\114\101\115\101\116\45\97\102\116\101\114" then
+						local axp = tonumber(axn)
+						if axp and axp > 0 then
+							axg = axp
 							break
 						end
 					end
@@ -6060,173 +6118,179 @@ function ask.webhookRetryDelay(awq, awr)
 			end
 		end
 	end
-	if awr == (304 + 125) then
-		if 10 < 1 then
-			local _dc34663 = "dc849"
-			local _dc66212 = 290
-		end
-		return math.clamp(aws or bit32.bxor(bit32.bxor(45, 1515870810), 1515870810), 1, bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))
-	end
-	return math.clamp(aws or bit32.bxor(bit32.bxor(30, 1515870810), 1515870810), (141 - 136), bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))
-end
-function ask.sendWebhook(axc)
-	if 10 < 1 then
-		local _dc16561 = "dc82"
-		local _dc51281 = "dc971"
-	end
-	local axd = (dk.webhook and dk.webhook.sent) or 0
-	local axe = (dk.webhook and dk.webhook.updates) or 0
-	if not ex.webhook:Get() then
+	if axf == (356 + 73) then
 		if 5 ~= 5 then
-			local _dc23378 = 237
+			local _dc92000 = "dc910"
+			local _dc56152 = 115
 		end
-		dk.webhook = {
+		return math.clamp(axg or bit32.bxor(bit32.bxor(45, 1515870810), 1515870810), 1, bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))
+	end
+	return math.clamp(axg or (874 - 844), (-942 + 947), bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))
+end
+function asy.sendWebhook(axq)
+	local axr = (dv.webhook and dv.webhook.sent) or 0
+	local axs = (dv.webhook and dv.webhook.updates) or 0
+	if not fh.webhook:Get() then
+		if 5 ~= 5 then
+			local _dc65909 = "dc719"
+		end
+		dv.webhook = {
 			state = "\68\105\115\97\98\108\101\100",
 			detail = "\87\101\98\104\111\111\107\32\99\104\101\99\107\98\111\120\32\105\115\32\111\102\102",
-			sent = axd,
-			updates = axe,
-		}
-		return (not true)
-	end
-	if cc.webhookSending then
-		if axc then
-			if 10 < 1 then
-				local _dc54438 = 996
-			end
-			cc.pendingMonitorEvent = axc
-		end
-		return (not not false)
-	end
-	local axf, axg = ask.validWebhookUrl(ex.webhookUrl:Get())
-	if not axf then
-		dk.webhook = {
-			state = "\78\111\116\32\99\111\110\102\105\103\117\114\101\100",
-			detail = axg,
-			sent = axd,
-			updates = axe,
-		}
-		return (not not false)
-	end
-	local axh = os.clock()
-	if axh < (cc.webhookRetryAt or -math.huge) then
-		return (not not false)
-	end
-	local axi = type(request) == "\102\117\110\99\116\105\111\110" and request or (type(http_request) == "\102\117\110\99\116\105\111\110" and http_request or nil)
-	if not axi then
-		dk.webhook = {
-			state = "\69\114\114\111\114",
-			detail = "\69\120\101\99\117\116\111\114\32\72\84\84\80\32\114\101\113\117\101\115\116\32\117\110\97\118\97\105\108\97\98\108\101",
-			sent = axd,
-			updates = axe,
+			sent = axr,
+			updates = axs,
 		}
 		return (1 == 0)
 	end
-	local axj = ask.buildEmbed(axc)
-	local axk
-	local axl, axm = pcall(function()
+	if cc.webhookSending then
+		if axq then
+			if 1 == 2 then
+				local _dc5334 = "dc114"
+				local _dc66827 = 544
+			end
+			cc.pendingMonitorEvent = axq
+		end
+		return (not not false)
+	end
+	local axt, axu = asy.validWebhookUrl(fh.webhookUrl:Get())
+	if not axt then
+		dv.webhook = {
+			state = "\78\111\116\32\99\111\110\102\105\103\117\114\101\100",
+			detail = axu,
+			sent = axr,
+			updates = axs,
+		}
+		return (not true)
+	end
+	local axv = os.clock()
+	if axv < (cc.webhookRetryAt or -math.huge) then
+		return (not not false)
+	end
+	local axw = type(request) == "\102\117\110\99\116\105\111\110" and request or (type(http_request) == "\102\117\110\99\116\105\111\110" and http_request or nil)
+	if not axw then
+		if 10 < 1 then
+			local _dc98664 = 157
+			local _dc82890 = 309
+			local _dc56636 = 190
+		end
+		dv.webhook = {
+			state = "\69\114\114\111\114",
+			detail = "\69\120\101\99\117\116\111\114\32\72\84\84\80\32\114\101\113\117\101\115\116\32\117\110\97\118\97\105\108\97\98\108\101",
+			sent = axr,
+			updates = axs,
+		}
+		return (1 == 0)
+	end
+	local axx = asy.buildEmbed(axq)
+	local axy
+	local axz, aya = pcall(function()
 		return ar:JSONEncode({
 			username = "\86\76\79\78\69\32\77\111\110\105\116\111\114",
 			embeds = {
-				axj,
+				axx,
 			},
 			allowed_mentions = {
 				parse = {},
 			},
 		})
 	end)
-	if not axl then
-		dk.webhook = {
+	if not axz then
+		if 1 == 2 then
+			local _dc1813 = 852
+			local _dc6259 = 853
+		end
+		dv.webhook = {
 			state = "\69\114\114\111\114",
 			detail = "\70\97\105\108\101\100\32\116\111\32\101\110\99\111\100\101\32\112\97\121\108\111\97\100",
-			sent = axd,
-			updates = axe,
+			sent = axr,
+			updates = axs,
 		}
 		return (not true)
 	end
-	axk = axm
-	local axn = string.gsub(axf, "\47\43\36", "")
-	local axo = ask.webhookMessageKey(axn)
-	local axp, axq = ask.loadWebhookMessage()
-	local axr = axp == axo and type(axq) == "\115\116\114\105\110\103" and axq ~= "" and axq or nil
-	cc.webhookSending = (not not true)
-	dk.webhook = {
+	axy = aya
+	local ayb = string.gsub(axt, "\47\43\36", "")
+	local ayc = asy.webhookMessageKey(ayb)
+	local ayd, aye = asy.loadWebhookMessage()
+	local ayf = ayd == ayc and type(aye) == "\115\116\114\105\110\103" and aye ~= "" and aye or nil
+	cc.webhookSending = (1 == 1)
+	dv.webhook = {
 		state = "\83\101\110\100\105\110\103",
-		detail = axc and axc.title or "\78\101\101\100\115\32\109\111\110\105\116\111\114",
-		sent = axd,
-		updates = axe,
+		detail = axq and axq.title or "\78\101\101\100\115\32\109\111\110\105\116\111\114",
+		sent = axr,
+		updates = axs,
 	}
 	task.spawn(function()
-		local function axs(axt, axu)
-			local axv, axw = pcall(function()
-				return axi({
-					Url = axu,
-					Method = axt,
+		local function ayg(ayh, ayi)
+			local ayj, ayk = pcall(function()
+				return axw({
+					Url = ayi,
+					Method = ayh,
 					Headers = {
 						["\67\111\110\116\101\110\116\45\84\121\112\101"] = "\97\112\112\108\105\99\97\116\105\111\110\47\106\115\111\110",
 					},
-					Body = axk,
+					Body = axy,
 				})
 			end)
-			return axv, axw
+			return ayj, ayk
 		end
-		local axx = axr ~= nil
-		local axy, axz = axs(axx and "\80\65\84\67\72" or "\80\79\83\84", axx and (axn .. "\47\109\101\115\115\97\103\101\115\47" .. axr) or ask.webhookWaitUrl(axn))
-		local aya = axy and type(axz) == "\116\97\98\108\101" and tonumber(axz.StatusCode) or nil
-		if axy and axx and aya == bit32.bxor(bit32.bxor(404, 1515870810), 1515870810) then
-			ask.saveWebhookMessage(axo, nil)
-			axx = (not not false)
-			axy, axz = axs("\80\79\83\84", ask.webhookWaitUrl(axn))
+		local ayl = ayf ~= nil
+		local aym, ayn = ayg(ayl and "\80\65\84\67\72" or "\80\79\83\84", ayl and (ayb .. "\47\109\101\115\115\97\103\101\115\47" .. ayf) or asy.webhookWaitUrl(ayb))
+		local ayo = aym and type(ayn) == "\116\97\98\108\101" and tonumber(ayn.StatusCode) or nil
+		if aym and ayl and ayo == bit32.bxor(bit32.bxor(404, 1515870810), 1515870810) then
+			asy.saveWebhookMessage(ayc, nil)
+			ayl = (1 == 0)
+			aym, ayn = ayg("\80\79\83\84", asy.webhookWaitUrl(ayb))
 		end
-		cc.webhookSending = (not true)
-		if not axy then
-			local ayb = string.sub(tostring(axz), 1, (-269 + 389))
-			dk.webhook = {
+		cc.webhookSending = (not not false)
+		if not aym then
+			local ayp = string.sub(tostring(ayn), 1, bit32.bxor(bit32.bxor(120, 1515870810), 1515870810))
+			dv.webhook = {
 				state = "\69\114\114\111\114",
-				detail = ayb,
-				sent = axd,
-				updates = axe,
+				detail = ayp,
+				sent = axr,
+				updates = axs,
 			}
 			cc.webhookFailures = (cc.webhookFailures or 0) + 1
-			cc.webhookRetryAt = os.clock() + ask.webhookRetryDelay(axz, nil)
-			db("\119\101\98\104\111\111\107\58\115\101\110\100", "\80\97\119\98\111\111\107\32\68\105\115\99\111\114\100\32\119\101\98\104\111\111\107\32\102\97\105\108\101\100\58\32" .. ayb, (-616 + 631))
+			cc.webhookRetryAt = os.clock() + asy.webhookRetryDelay(ayn, nil)
+			dd("\119\101\98\104\111\111\107\58\115\101\110\100", "\80\97\119\98\111\111\107\32\68\105\115\99\111\114\100\32\119\101\98\104\111\111\107\32\102\97\105\108\101\100\58\32" .. ayp, (-99 + 114))
 			return
 		end
-		aya = type(axz) == "\116\97\98\108\101" and tonumber(axz.StatusCode) or nil
-		local ayc = type(axz) == "\116\97\98\108\101" and axz.Success or nil
-		if ayc == (1 == 0) or (aya and (aya < (-475 + 675) or aya >= bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))) then
-			local ayd = "\72\84\84\80\32" .. tostring(aya or "\101\114\114\111\114")
-			dk.webhook = {
+		ayo = type(ayn) == "\116\97\98\108\101" and tonumber(ayn.StatusCode) or nil
+		local ayq = type(ayn) == "\116\97\98\108\101" and ayn.Success or nil
+		if ayq == (not true) or (ayo and (ayo < (-277 + 477) or ayo >= bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))) then
+			local ayr = "\72\84\84\80\32" .. tostring(ayo or "\101\114\114\111\114")
+			dv.webhook = {
 				state = "\69\114\114\111\114",
-				detail = ayd,
-				sent = axd,
-				updates = axe,
+				detail = ayr,
+				sent = axr,
+				updates = axs,
 			}
-			local aye = (cc.webhookFailures or 0) + 1
-			cc.webhookFailures = aye
-			local ayf = ask.webhookRetryDelay(axz, aya)
-			if aya == (-362 + 791) then
-				local ayg = math.min((34 + 11) * bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) ^ (aye - 1), bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))
-				ayf = math.max(ayf, ayg) + math.random() * bit32.bxor(bit32.bxor(5, 1515870810), 1515870810)
+			local ays = (cc.webhookFailures or 0) + 1
+			cc.webhookFailures = ays
+			local ayt = asy.webhookRetryDelay(ayn, ayo)
+			if ayo == bit32.bxor(bit32.bxor(429, 1515870810), 1515870810) then
+				local ayu = math.min((-746 + 791) * bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) ^ (ays - 1), (1109 - 809))
+				ayt = math.max(ayt, ayu) + math.random() * bit32.bxor(bit32.bxor(5, 1515870810), 1515870810)
 			end
-			cc.webhookRetryAt = os.clock() + ayf
-			db("\119\101\98\104\111\111\107\58\115\101\110\100", "\80\97\119\98\111\111\107\32\68\105\115\99\111\114\100\32\119\101\98\104\111\111\107\32\102\97\105\108\101\100\58\32" .. ayd, bit32.bxor(bit32.bxor(15, 1515870810), 1515870810))
+			cc.webhookRetryAt = os.clock() + ayt
+			dd("\119\101\98\104\111\111\107\58\115\101\110\100", "\80\97\119\98\111\111\107\32\68\105\115\99\111\114\100\32\119\101\98\104\111\111\107\32\102\97\105\108\101\100\58\32" .. ayr, (703 - 688))
 			return
 		end
-		if not axx then
-			local ayh = ask.responseMessageId(axz)
-			if ayh then
-				ask.saveWebhookMessage(axo, ayh)
+		if not ayl then
+			local ayv = asy.responseMessageId(ayn)
+			if ayv then
+				asy.saveWebhookMessage(ayc, ayv)
 			end
 		end
 		cc.webhookLastSent = os.clock()
 		cc.webhookRetryAt = nil
 		cc.webhookFailures = nil
 		cc.monitorDirty = (not true)
-		dk.webhook = {
-			state = axx and "\69\100\105\116\101\100" or "\83\101\110\116",
-			detail = os.date("\37\72\58\37\77\58\37\83") .. "\32\124\32" .. (axc and axc.title or "\78\101\101\100\115\32\109\111\110\105\116\111\114"),
-			sent = axd + (axx and 0 or 1),
-			updates = axe + (axx and 1 or 0),
+		dv.webhook = {
+			state = ayl and "\69\100\105\116\101\100" or "\83\101\110\116",
+			detail = os.date("\37\72\58\37\77\58\37\83") .. "\32\124\32" .. (axq and axq.title or "\78\101\101\100\115\32\109\111\110\105\116\111\114"),
+			sent = axr + (ayl and 0 or 1),
+			updates = axs + (ayl and 1 or 0),
 			lastSent = cc.webhookLastSent,
 		}
 		if cc.webhookPending then
@@ -6234,111 +6298,103 @@ function ask.sendWebhook(axc)
 			cc.monitorDirty = (not false)
 		end
 	end)
-	return (1 == 1)
+	return (not not true)
 end
-function ask.tick(ayi)
-	local ayj = cc.monitorNowRequest
-	if ayj then
-		cc.monitorNowRequest = (not true)
+function asy.tick(ayw)
+	local ayx = cc.monitorNowRequest
+	if ayx then
+		cc.monitorNowRequest = (not not false)
 		cc.webhookRetryAt = nil
 		cc.webhookFailures = nil
-		ee("\77\97\110\117\97\108\32\109\111\110\105\116\111\114\32\117\112\100\97\116\101", "\82\101\113\117\101\115\116\101\100\32\102\114\111\109\32\86\76\79\78\69", bit32.bxor(bit32.bxor(9133302, 1515870810), 1515870810))
+		eo("\77\97\110\117\97\108\32\109\111\110\105\116\111\114\32\117\112\100\97\116\101", "\82\101\113\117\101\115\116\101\100\32\102\114\111\109\32\86\76\79\78\69", bit32.bxor(bit32.bxor(9133302, 1515870810), 1515870810))
 	end
-	if not ex.webhook:Get() then
-		dk.webhook = {
+	if not fh.webhook:Get() then
+		if 1 == 2 then
+			local _dc6979 = 176
+		end
+		dv.webhook = {
 			state = "\68\105\115\97\98\108\101\100",
 			detail = "\87\101\98\104\111\111\107\32\99\104\101\99\107\98\111\120\32\105\115\32\111\102\102",
-			sent = (dk.webhook and dk.webhook.sent) or 0,
-			updates = (dk.webhook and dk.webhook.updates) or 0,
+			sent = (dv.webhook and dv.webhook.sent) or 0,
+			updates = (dv.webhook and dv.webhook.updates) or 0,
 		}
 		cc.pendingMonitorEvent = nil
-		cc.monitorDirty = (not not false)
+		cc.monitorDirty = (not true)
 		return
 	end
-	local ayk, ayl = ask.validWebhookUrl(ex.webhookUrl:Get())
-	if not ayk then
-		if 5 ~= 5 then
-			local _dc92000 = "dc910"
-			local _dc56152 = 115
-		end
-		dk.webhook = {
+	local ayy, ayz = asy.validWebhookUrl(fh.webhookUrl:Get())
+	if not ayy then
+		dv.webhook = {
 			state = "\78\111\116\32\99\111\110\102\105\103\117\114\101\100",
-			detail = ayl,
-			sent = (dk.webhook and dk.webhook.sent) or 0,
-			updates = (dk.webhook and dk.webhook.updates) or 0,
+			detail = ayz,
+			sent = (dv.webhook and dv.webhook.sent) or 0,
+			updates = (dv.webhook and dv.webhook.updates) or 0,
 		}
 		cc.pendingMonitorEvent = nil
 		return
 	end
 	if cc.webhookSending then
-		return
-	end
-	if ayi < (cc.webhookRetryAt or -math.huge) then
-		if 5 ~= 5 then
-			local _dc65909 = "dc719"
+		if 10 < 1 then
+			local _dc35723 = 805
 		end
 		return
 	end
-	local aym = dk.watchdog or {}
-	local ayn = dk.rejoin or {}
-	local ayo = dk.rewards or {}
-	local ayp = table.concat({
-		tostring(dk.petName),
-		tostring(fy:Get()),
-		tostring(fz:Get()),
-		tostring(es:Get()),
-		ea(dk.petNeeds),
-		ea(dk.babyNeeds),
-		tostring(dk.activity),
-		tostring(dk.actionStatus),
-		tostring(dk.actionDetail),
-		tostring(dk.actionRetries),
-		tostring(aym.state),
-		tostring(aym.detail),
-		tostring(aym.recoveries),
-		tostring(ayn.state),
-		tostring(ayn.detail),
-		tostring(ayo.status),
-		tostring(ayo.claimed),
+	if ayw < (cc.webhookRetryAt or -math.huge) then
+		return
+	end
+	local aza = dv.watchdog or {}
+	local azb = dv.rejoin or {}
+	local azc = dv.rewards or {}
+	local azd = table.concat({
+		tostring(dv.petName),
+		tostring(gi:Get()),
+		tostring(gj:Get()),
+		tostring(fc:Get()),
+		ek(dv.petNeeds),
+		ek(dv.babyNeeds),
+		tostring(dv.activity),
+		tostring(dv.actionStatus),
+		tostring(dv.actionDetail),
+		tostring(dv.actionRetries),
+		tostring(aza.state),
+		tostring(aza.detail),
+		tostring(aza.recoveries),
+		tostring(azb.state),
+		tostring(azb.detail),
+		tostring(azc.status),
+		tostring(azc.claimed),
 	}, "|")
-	local ayq = ayp ~= cc.monitorSignature
-	if ayq then
+	local aze = azd ~= cc.monitorSignature
+	if aze then
 		if 1 == 2 then
-			local _dc5334 = "dc114"
-			local _dc66827 = 544
+			local _dc68153 = "dc518"
 		end
-		cc.monitorSignature = ayp
+		cc.monitorSignature = azd
 		cc.monitorDirty = (not not true)
 	end
-	local ayr = cc.pendingMonitorEvent
-	if ayr then
-		if ayi - (cc.webhookLastSent or -math.huge) < bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) and not ayj then
-			cc.webhookPending = (1 == 1)
+	local azf = cc.pendingMonitorEvent
+	if azf then
+		if ayw - (cc.webhookLastSent or -math.huge) < bit32.bxor(bit32.bxor(4, 1515870810), 1515870810) and not ayx then
+			cc.webhookPending = (not not true)
 			return
 		end
 		cc.pendingMonitorEvent = nil
-		ask.sendWebhook(ayr)
+		asy.sendWebhook(azf)
 		return
 	end
-	local ays = ayi - (cc.webhookLastSent or -math.huge)
-	if ayq and ays >= (-574 + 586) then
-		ask.sendWebhook(nil)
-	elseif ays >= (88 - 43) then
+	local azg = ayw - (cc.webhookLastSent or -math.huge)
+	if aze and azg >= bit32.bxor(bit32.bxor(12, 1515870810), 1515870810) then
 		if 10 < 1 then
-			local _dc98664 = 157
-			local _dc82890 = 309
-			local _dc56636 = 190
+			local _dc9995 = "dc624"
 		end
-		ask.sendWebhook(nil)
-	elseif ayq then
-		if 1 == 2 then
-			local _dc1813 = 852
-			local _dc6259 = 853
-		end
+		asy.sendWebhook(nil)
+	elseif azg >= (1008 - 963) then
+		asy.sendWebhook(nil)
+	elseif aze then
 		cc.webhookPending = (1 == 1)
 	end
 end
-local ayt = cc.watchdogRuntime or {
+local azh = cc.watchdogRuntime or {
 	recoveries = 0,
 	lastRecoveryAt = 0,
 	rootMissingSince = nil,
@@ -6347,21 +6403,25 @@ local ayt = cc.watchdogRuntime or {
 	lastNeedSig = "",
 	lastPos = nil,
 }
-cc.watchdogRuntime = ayt
-function ask.softRecover(ayu)
-	if 10 < 1 then
-		local _dc35723 = 805
+cc.watchdogRuntime = azh
+function asy.softRecover(azi)
+	if 5 ~= 5 then
+		local _dc97080 = "dc68"
+		local _dc27420 = 568
 	end
-	local ayv = os.clock()
-	if ayv - (ayt.lastRecoveryAt or -math.huge) < bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
+	local azj = os.clock()
+	if azj - (azh.lastRecoveryAt or -math.huge) < (808 - 800) then
+		if 5 ~= 5 then
+			local _dc34244 = 126
+		end
 		return (not true)
 	end
-	ayt.lastRecoveryAt = ayv
-	ayt.recoveries += 1
-	pcall(oq)
-	ej = nil
-	of = nil
-	oj = nil
+	azh.lastRecoveryAt = azj
+	azh.recoveries += 1
+	pcall(pc)
+	et = nil
+	oq = nil
+	ow = nil
 	cc.sickPart = nil
 	cc.sickAt = 0
 	cc.sickFeedAt = nil
@@ -6374,164 +6434,156 @@ function ask.softRecover(ayu)
 	cc.babyFurnitureNeed = nil
 	cc.babyFurniturePart = nil
 	cc.babyFurnitureAt = 0
-	table.clear(nm)
-	table.clear(tw.cooldownUntil)
-	table.clear(tw.retries)
-	table.clear(tw.careTrack)
-	tw.kind = nil
-	tw.signature = nil
-	tw.lastResult = "\82\101\99\111\118\101\114\101\100"
-	tw.lastDetail = "\87\97\116\99\104\100\111\103\58\32" .. tostring(ayu)
-	dk.actionStatus = "\87\97\116\99\104\100\111\103"
-	dk.actionDetail = tostring(ayu)
-	dk.actionRetries = 0
-	cc.actionProgressAt = ayv
-	if not cc.inEventArena and not ei.entering then
-		local ayw = ei.get_current_location()
-		local ayx = b.Character and b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		local ayy = ayx and ayx.Position and ayx.Position.X == ayx.Position.X and ayx.Position.Y == ayx.Position.Y
-		if not ayw or not ayy or ayw.destination_id ~= "\104\111\117\115\105\110\103" or (ayw.destination_id == "\77\97\105\110\77\97\112" and ayx.Position.Y < -(687 - 607)) then
-			if 1 == 2 then
-				local _dc6979 = 176
-			end
-			nn("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
+	table.clear(nw)
+	table.clear(ug.cooldownUntil)
+	table.clear(ug.retries)
+	table.clear(ug.careTrack)
+	ug.kind = nil
+	ug.signature = nil
+	ug.lastResult = "\82\101\99\111\118\101\114\101\100"
+	ug.lastDetail = "\87\97\116\99\104\100\111\103\58\32" .. tostring(azi)
+	dv.actionStatus = "\87\97\116\99\104\100\111\103"
+	dv.actionDetail = tostring(azi)
+	dv.actionRetries = 0
+	cc.actionProgressAt = azj
+	if not cc.inEventArena and not es.entering then
+		local azk = es.get_current_location()
+		local azl = b.Character and b.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		local azm = azl and azl.Position and azl.Position.X == azl.Position.X and azl.Position.Y == azl.Position.Y
+		if not azk or not azm or azk.destination_id ~= "\104\111\117\115\105\110\103" or (azk.destination_id == "\77\97\105\110\77\97\112" and azl.Position.Y < -(998 - 918)) then
+			nx("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
 				house_owner = b,
 			}, "\119\97\116\99\104\100\111\103\45\104\111\109\101")
 		end
 	end
-	dk.watchdog = {
+	dv.watchdog = {
 		state = "\82\101\99\111\118\101\114\105\110\103",
-		detail = tostring(ayu),
-		recoveries = ayt.recoveries,
-		lastAt = ayv,
+		detail = tostring(azi),
+		recoveries = azh.recoveries,
+		lastAt = azj,
 	}
-	cc.diag.warn("\80\97\119\98\111\111\107\32\119\97\116\99\104\100\111\103\32\114\101\99\111\118\101\114\121\58\32" .. tostring(ayu))
-	ee("\87\97\116\99\104\100\111\103\32\114\101\99\111\118\101\114\121", tostring(ayu) .. "\32\40\116\111\116\97\108\32" .. tostring(ayt.recoveries) .. ")", (15907788 + 656))
+	cc.diag.warn("\80\97\119\98\111\111\107\32\119\97\116\99\104\100\111\103\32\114\101\99\111\118\101\114\121\58\32" .. tostring(azi))
+	eo("\87\97\116\99\104\100\111\103\32\114\101\99\111\118\101\114\121", tostring(azi) .. "\32\40\116\111\116\97\108\32" .. tostring(azh.recoveries) .. ")", (15909244 - 800))
 	return (1 == 1)
 end
-function ask.watchdogTick(location, ayz)
-	if 5 ~= 5 then
-		local _dc1893 = "dc38"
-		local _dc80021 = "dc234"
-	end
-	local aza = os.clock()
-	if not ex.watchdog:Get() then
-		dk.watchdog = {
+function asy.watchdogTick(location, azn)
+	local azo = os.clock()
+	if not fh.watchdog:Get() then
+		dv.watchdog = {
 			state = "\79\102\102",
 			detail = "\87\97\116\99\104\100\111\103\32\99\104\101\99\107\98\111\120\32\105\115\32\111\102\102",
-			recoveries = ayt.recoveries,
+			recoveries = azh.recoveries,
 		}
 		return
 	end
-	if not ex.rejoin:Get() then
-		if not dk.rejoin or dk.rejoin.state ~= "\79\102\102" then
-			if 1 == 2 then
-				local _dc68153 = "dc518"
-			end
-			dk.rejoin = {
+	if not fh.rejoin:Get() then
+		if 5 ~= 5 then
+			local _dc48193 = 150
+		end
+		if not dv.rejoin or dv.rejoin.state ~= "\79\102\102" then
+			dv.rejoin = {
 				state = "\79\102\102",
 				detail = "\65\117\116\111\45\114\101\106\111\105\110\32\99\104\101\99\107\98\111\120\32\105\115\32\111\102\102",
 				attempts = cc.rejoinAttempts or 0,
 			}
 		end
-	elseif not dk.rejoin or dk.rejoin.state == "\79\102\102" then
-		dk.rejoin = {
+	elseif not dv.rejoin or dv.rejoin.state == "\79\102\102" then
+		if 5 ~= 5 then
+			local _dc1893 = "dc38"
+			local _dc80021 = "dc234"
+		end
+		dv.rejoin = {
 			state = "\65\114\109\101\100",
 			detail = "\65\100\111\112\116\32\77\101\32\98\108\111\99\107\115\32\99\108\105\101\110\116\32\116\101\108\101\112\111\114\116\115",
 			attempts = cc.rejoinAttempts or 0,
 		}
 	end
-	local azb = b.Character
-	local azc = azb and azb:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-	local azd = azb and azb:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-	local aze = azc and azc.Position and azc.Position.X == azc.Position.X and azc.Position.Y == azc.Position.Y and azc.Position.Z == azc.Position.Z
-	if not aze or not azd then
-		if 10 < 1 then
-			local _dc9995 = "dc624"
-		end
-		ayt.rootMissingSince = ayt.rootMissingSince or aza
-		ayt.lastProgressAt = aza
-		dk.watchdog = {
+	local azp = b.Character
+	local azq = azp and azp:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+	local azr = azp and azp:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+	local azs = azq and azq.Position and azq.Position.X == azq.Position.X and azq.Position.Y == azq.Position.Y and azq.Position.Z == azq.Position.Z
+	if not azs or not azr then
+		azh.rootMissingSince = azh.rootMissingSince or azo
+		azh.lastProgressAt = azo
+		dv.watchdog = {
 			state = "\87\97\105\116\105\110\103",
 			detail = "\87\97\105\116\105\110\103\32\102\111\114\32\99\104\97\114\97\99\116\101\114",
-			recoveries = ayt.recoveries,
+			recoveries = azh.recoveries,
 		}
 		return
 	end
-	ayt.rootMissingSince = nil
-	if azd.Health <= 0 then
-		ayt.deadSince = ayt.deadSince or aza
-		ayt.lastProgressAt = aza
-		if aza - ayt.deadSince > (817 - 792) then
-			ayt.deadSince = aza
-			ask.softRecover("\67\104\97\114\97\99\116\101\114\32\115\116\117\99\107\32\100\111\119\110")
+	azh.rootMissingSince = nil
+	if azr.Health <= 0 then
+		azh.deadSince = azh.deadSince or azo
+		azh.lastProgressAt = azo
+		if azo - azh.deadSince > bit32.bxor(bit32.bxor(25, 1515870810), 1515870810) then
+			if 5 ~= 5 then
+				local _dc65267 = "dc670"
+				local _dc98000 = "dc724"
+			end
+			azh.deadSince = azo
+			asy.softRecover("\67\104\97\114\97\99\116\101\114\32\115\116\117\99\107\32\100\111\119\110")
 		end
-		dk.watchdog = {
+		dv.watchdog = {
 			state = "\87\97\105\116\105\110\103",
 			detail = "\82\101\115\112\97\119\110\105\110\103",
-			recoveries = ayt.recoveries,
+			recoveries = azh.recoveries,
 		}
 		return
 	end
-	ayt.deadSince = nil
+	azh.deadSince = nil
 	if cc.watchdogRecoverRequest then
-		if 5 ~= 5 then
-			local _dc34244 = 126
-		end
-		local azf = cc.watchdogRecoverRequest
+		local azt = cc.watchdogRecoverRequest
 		cc.watchdogRecoverRequest = nil
-		if aza - azf.at < (-68 + 73) then
-			ask.softRecover(azf.reason)
+		if azo - azt.at < (-28 + 33) then
+			asy.softRecover(azt.reason)
 			return
 		end
 	end
-	local azg = next(dk.petNeeds or {}) ~= nil or next(dk.babyNeeds or {}) ~= nil
-	local azh = azg or ej ~= nil
-	local azi = cc.inEventArena or fp ~= nil
-	local azj = ea(dk.petNeeds) .. "|" .. ea(dk.babyNeeds) .. "|" .. tostring(ej) .. "|" .. tostring(ayz)
-	if azj ~= ayt.lastNeedSig then
-		ayt.lastNeedSig = azj
-		ayt.lastProgressAt = aza
+	local azu = next(dv.petNeeds or {}) ~= nil or next(dv.babyNeeds or {}) ~= nil
+	local azv = azu or et ~= nil
+	local azw = cc.inEventArena or fz ~= nil
+	local azx = ek(dv.petNeeds) .. "|" .. ek(dv.babyNeeds) .. "|" .. tostring(et) .. "|" .. tostring(azn)
+	if azx ~= azh.lastNeedSig then
+		azh.lastNeedSig = azx
+		azh.lastProgressAt = azo
 	end
-	if cc.actionProgressAt and cc.actionProgressAt > ayt.lastProgressAt then
-		ayt.lastProgressAt = cc.actionProgressAt
+	if cc.actionProgressAt and cc.actionProgressAt > azh.lastProgressAt then
+		azh.lastProgressAt = cc.actionProgressAt
 	end
-	if ayt.lastPos and (azc.Position - ayt.lastPos).Magnitude > ((0.5 * 5) / 5) then
+	if azh.lastPos and (azq.Position - azh.lastPos).Magnitude > ((0.5 * 4) / 4) then
 		if 5 ~= 5 then
-			local _dc97080 = "dc68"
-			local _dc27420 = 568
+			local _dc90267 = 565
 		end
-		ayt.lastProgressAt = aza
+		azh.lastProgressAt = azo
 	end
-	ayt.lastPos = azc.Position
-	if azh and not azi and not ei.entering and not ek then
-		local azk = aza - ayt.lastProgressAt
-		if azk > (919 - 844) then
-			ayt.lastProgressAt = aza
-			ask.softRecover("\65\117\116\111\109\97\116\105\111\110\32\115\116\97\108\108\101\100\32\102\111\114\32" .. tostring(math.floor(azk)) .. "s")
+	azh.lastPos = azq.Position
+	if azv and not azw and not es.entering and not eu then
+		local azy = azo - azh.lastProgressAt
+		if azy > (166 - 91) then
+			azh.lastProgressAt = azo
+			asy.softRecover("\65\117\116\111\109\97\116\105\111\110\32\115\116\97\108\108\101\100\32\102\111\114\32" .. tostring(math.floor(azy)) .. "s")
 			return
 		end
 	else
-		if 5 ~= 5 then
-			local _dc48193 = 150
-		end
-		ayt.lastProgressAt = aza
+		azh.lastProgressAt = azo
 	end
-	dk.watchdog = {
+	dv.watchdog = {
 		state = "\72\101\97\108\116\104\121",
-		detail = azh and ("\77\111\110\105\116\111\114\105\110\103\32" .. (ej or "\110\101\101\100\115")) or "\73\100\108\101\32\45\32\110\111\32\97\99\116\105\118\101\32\110\101\101\100\115",
-		recoveries = ayt.recoveries,
-		lastAt = ayt.lastRecoveryAt > 0 and ayt.lastRecoveryAt or nil,
+		detail = azv and ("\77\111\110\105\116\111\114\105\110\103\32" .. (et or "\110\101\101\100\115")) or "\73\100\108\101\32\45\32\110\111\32\97\99\116\105\118\101\32\110\101\101\100\115",
+		recoveries = azh.recoveries,
+		lastAt = azh.lastRecoveryAt > 0 and azh.lastRecoveryAt or nil,
 	}
 end
 cc.featureApi = (function()
-	local azl = cc
-	local azm = game:GetService("\80\108\97\121\101\114\115")
-	local azn = ex.family
-	azl.shopProcessed = azl.shopProcessed or {}
-	azl.shopResults = azl.shopResults or {}
-	azl.shopOrders = azl.shopOrders or {}
-	azl.panelRuntime = azl.panelRuntime or {
+	local azz = cc
+	local baa = game:GetService("\80\108\97\121\101\114\115")
+	local bab = fh.family
+	azz.shopProcessed = azz.shopProcessed or {}
+	azz.shopResults = azz.shopResults or {}
+	azz.shopOrders = azz.shopOrders or {}
+	azz.shopPruneAt = azz.shopPruneAt or 0
+	azz.panelRuntime = azz.panelRuntime or {
 		leaderUserId = 0,
 		leaderName = "",
 		tradeRound = 0,
@@ -6540,71 +6592,71 @@ cc.featureApi = (function()
 		familyRound = 0,
 		familyTargets = {},
 	}
-	local azo = {}
+	local bac = {}
 	pcall(function()
-		azo = getgenv()
+		bac = getgenv()
 	end)
-	if type(azo) ~= "\116\97\98\108\101" then
-		azo = _G
+	if type(bac) ~= "\116\97\98\108\101" then
+		bac = _G
 	end
-	azo.__pawbookDialogSequence = (tonumber(azo.__pawbookDialogSequence) or 0) + 1
-	local azp = azo.__pawbookDialogSequence
-	local function azq()
-		if azl.featureMods then
-			return azl.featureMods
+	bac.__pawbookDialogSequence = (tonumber(bac.__pawbookDialogSequence) or 0) + 1
+	local bad = bac.__pawbookDialogSequence
+	local function bae()
+		if azz.featureMods then
+			return azz.featureMods
 		end
-		local azr = {}
-		local function azs(azt)
-			local azu, azv = pcall(c, azt)
-			if azu and azv ~= nil then
-				return azv
+		local baf = {}
+		local function bag(bah)
+			local bai, baj = pcall(c, bah)
+			if bai and baj ~= nil then
+				return baj
 			end
 			return nil
 		end
-		azr.router = azs("\82\111\117\116\101\114\67\108\105\101\110\116")
-		azr.doors = azs("\68\111\111\114\115\77")
-		azr.license = azs("\84\114\97\100\101\76\105\99\101\110\115\101\72\101\108\112\101\114")
-		azr.itemHider = azs("\73\116\101\109\72\105\100\101\114")
-		azr.lockTracker = azs("\66\97\99\107\112\97\99\107\76\111\99\107\84\114\97\99\107\101\114")
-		azr.promise = azs("\112\97\99\107\97\103\101\58\80\114\111\109\105\115\101")
-		azr.settings = azs("\83\101\116\116\105\110\103\115\72\101\108\112\101\114")
-		azl.featureMods = azr
-		return azr
+		baf.router = bag("\82\111\117\116\101\114\67\108\105\101\110\116")
+		baf.doors = bag("\68\111\111\114\115\77")
+		baf.license = bag("\84\114\97\100\101\76\105\99\101\110\115\101\72\101\108\112\101\114")
+		baf.itemHider = bag("\73\116\101\109\72\105\100\101\114")
+		baf.lockTracker = bag("\66\97\99\107\112\97\99\107\76\111\99\107\84\114\97\99\107\101\114")
+		baf.promise = bag("\112\97\99\107\97\103\101\58\80\114\111\109\105\115\101")
+		baf.settings = bag("\83\101\116\116\105\110\103\115\72\101\108\112\101\114")
+		azz.featureMods = baf
+		return baf
 	end
-	local function azw()
-		if azl.uiMgr then
-			return azl.uiMgr
+	local function bak()
+		if azz.uiMgr then
+			return azz.uiMgr
 		end
-		local azx, azy = pcall(c, "\85\73\77\97\110\97\103\101\114")
-		if azx and type(azy) == "\116\97\98\108\101" then
-			azl.uiMgr = azy
-			return azy
+		local bal, bam = pcall(c, "\85\73\77\97\110\97\103\101\114")
+		if bal and type(bam) == "\116\97\98\108\101" then
+			azz.uiMgr = bam
+			return bam
 		end
 		return nil
 	end
-	local function azz(baa)
-		local bab, bac = pcall(function()
-			return d.get(baa)
+	local function ban(bao)
+		local bap, baq = pcall(function()
+			return d.get(bao)
 		end)
-		if bab then
-			return bac
+		if bap then
+			return baq
 		end
 		return nil
 	end
-	local function bad()
-		local bae = azq()
-		if bae.license and type(bae.license.player_has_trade_license) == "\102\117\110\99\116\105\111\110" then
-			local baf, bag = pcall(bae.license.player_has_trade_license)
-			if baf then
-				return bag == (1 == 1)
+	local function bar()
+		local bas = bae()
+		if bas.license and type(bas.license.player_has_trade_license) == "\102\117\110\99\116\105\111\110" then
+			local bat, bau = pcall(bas.license.player_has_trade_license)
+			if bat then
+				return bau == (1 == 1)
 			end
 		end
-		local bah = azz("\105\110\118\101\110\116\111\114\121")
-		if type(bah) == "\116\97\98\108\101" then
-			for _, bai in pairs(bah) do
-				if type(bai) == "\116\97\98\108\101" then
-					for _, baj in pairs(bai) do
-						if type(baj) == "\116\97\98\108\101" and (baj.kind == "\116\114\97\100\101\95\108\105\99\101\110\115\101" or baj.id == "\116\114\97\100\101\95\108\105\99\101\110\115\101") then
+		local bav = ban("\105\110\118\101\110\116\111\114\121")
+		if type(bav) == "\116\97\98\108\101" then
+			for _, baw in pairs(bav) do
+				if type(baw) == "\116\97\98\108\101" then
+					for _, bax in pairs(baw) do
+						if type(bax) == "\116\97\98\108\101" and (bax.kind == "\116\114\97\100\101\95\108\105\99\101\110\115\101" or bax.id == "\116\114\97\100\101\95\108\105\99\101\110\115\101") then
 							return (not not true)
 						end
 					end
@@ -6613,560 +6665,520 @@ cc.featureApi = (function()
 		end
 		return (not true)
 	end
-	local function bak()
-		return azl.panelRuntime
+	local function bay()
+		return azz.panelRuntime
 	end
-	local function bal(bam)
-		if type(bam) ~= "\116\97\98\108\101" then
+	local function baz(bba)
+		if type(bba) ~= "\116\97\98\108\101" then
 			return
 		end
-		local ban = {}
-		if type(bam.tradeDonors) == "\116\97\98\108\101" then
-			for bao, bap in pairs(bam.tradeDonors) do
-				local baq = tonumber(bap)
-				if baq and baq > 0 then
-					ban[tostring(bao)] = baq
+		local bbb = {}
+		if type(bba.tradeDonors) == "\116\97\98\108\101" then
+			for bbc, bbd in pairs(bba.tradeDonors) do
+				local bbe = tonumber(bbd)
+				if bbe and bbe > 0 then
+					bbb[tostring(bbc)] = bbe
 				end
 			end
 		end
-		local bar = tonumber(bam.leaderUserId) or 0
-		local bas = tonumber(bam.tradeRound) or 0
-		local bat = tonumber(bam.tradeTurnUserId) or 0
-		local bau, bav = {}, (not not false)
-		if type(bam.tradeSelected) == "\116\97\98\108\101" then
-			bav = (1 == 1)
-			for _, baw in ipairs(bam.tradeSelected) do
-				local bax = tostring(baw or "")
-				if bax ~= "" then
-					bau[bax] = (not not true)
+		local bbf = tonumber(bba.leaderUserId) or 0
+		local bbg = tonumber(bba.tradeRound) or 0
+		local bbh = tonumber(bba.tradeTurnUserId) or 0
+		local bbi, bbj = {}, (1 == 0)
+		if type(bba.tradeSelected) == "\116\97\98\108\101" then
+			bbj = (not false)
+			for _, bbk in ipairs(bba.tradeSelected) do
+				local bbl = tostring(bbk or "")
+				if bbl ~= "" then
+					bbi[bbl] = (1 == 1)
 				end
 			end
 		end
-		local bay = math.floor(tonumber(bam.tradeSlotLimit) or bit32.bxor(bit32.bxor(18, 1515870810), 1515870810))
-		bay = math.max(1, math.min(bit32.bxor(bit32.bxor(18, 1515870810), 1515870810), bay))
-		local baz = {}
-		if type(bam.familyTargets) == "\116\97\98\108\101" then
-			for _, bba in ipairs(bam.familyTargets) do
-				if type(bba) == "\116\97\98\108\101" then
-					local bbb = tonumber(bba.userId)
-					if bbb and bbb > 0 then
-						table.insert(baz, {
-							userId = bbb,
-							name = tostring(bba.name or ""),
+		local bbm = math.floor(tonumber(bba.tradeSlotLimit) or bit32.bxor(bit32.bxor(18, 1515870810), 1515870810))
+		bbm = math.max(1, math.min((868 - 850), bbm))
+		local bbn = {}
+		if type(bba.familyTargets) == "\116\97\98\108\101" then
+			for _, bbo in ipairs(bba.familyTargets) do
+				if type(bbo) == "\116\97\98\108\101" then
+					local bbp = tonumber(bbo.userId)
+					if bbp and bbp > 0 then
+						table.insert(bbn, {
+							userId = bbp,
+							name = tostring(bbo.name or ""),
 						})
 					end
 				end
 			end
 		end
-		local bbc = tonumber(bam.familyRound) or 0
-		local bbd = azl.panelRuntime
-		if not bbd or bbd.leaderUserId ~= bar then
-			azl.donorDoneRound = nil
-			azl.donorDoneLeader = nil
-			azl.donorLastErrorAt = nil
-		elseif bbd.tradeRound ~= bas then
-			azl.donorDoneRound = nil
-			azl.donorLastErrorAt = nil
+		local bbq = tonumber(bba.familyRound) or 0
+		local bbr = azz.panelRuntime
+		if not bbr or bbr.leaderUserId ~= bbf then
+			azz.donorDoneRound = nil
+			azz.donorDoneLeader = nil
+			azz.donorLastErrorAt = nil
+		elseif bbr.tradeRound ~= bbg then
+			azz.donorDoneRound = nil
+			azz.donorLastErrorAt = nil
 		end
-		azl.panelRuntime = {
-			leaderUserId = bar,
-			leaderName = tostring(bam.leaderName or ""),
-			tradeRound = bas,
-			tradeTurnUserId = bat,
-			tradeDonors = ban,
-			tradeSelected = bau,
-			tradeSelectionActive = bav,
-			tradeSlotLimit = bay,
-			familyRound = bbc,
-			familyTargets = baz,
+		azz.panelRuntime = {
+			leaderUserId = bbf,
+			leaderName = tostring(bba.leaderName or ""),
+			tradeRound = bbg,
+			tradeTurnUserId = bbh,
+			tradeDonors = bbb,
+			tradeSelected = bbi,
+			tradeSelectionActive = bbj,
+			tradeSlotLimit = bbm,
+			familyRound = bbq,
+			familyTargets = bbn,
 		}
 	end
-	local function bbe(bbf)
-		bbf = bbf or bak()
-		return bbf.leaderUserId > 0 and tonumber(bbf.leaderUserId) == b.UserId
+	local function bbs(bbt)
+		bbt = bbt or bay()
+		return bbt.leaderUserId > 0 and tonumber(bbt.leaderUserId) == b.UserId
 	end
-	local function bbg(bbh, bbi)
-		bbi = bbi or bak()
-		local bbj = tostring(bbh or ""):lower()
-		if bbj == "" then
-			return (1 == 0)
-		end
-		for bbk in pairs(bbi.tradeDonors or {}) do
-			if tostring(bbk):lower() == bbj then
-				return (not false)
-			end
-		end
-		return (1 == 0)
-	end
-	local function bbl(bbm)
-		if bbm == nil then
-			return ""
-		end
-		if type(bbm) == "\115\116\114\105\110\103" then
-			return bbm
-		end
-		if type(bbm) == "\110\117\109\98\101\114" then
-			local bbn = azm:GetPlayerByUserId(bbm)
-			return bbn and bbn.Name or ""
-		end
-		local bbo, bbp = pcall(function()
-			return bbm.Name
-		end)
-		if bbo and type(bbp) == "\115\116\114\105\110\103" then
-			return bbp
-		end
-		return ""
-	end
-	local function bbq(bbr)
-		if type(bbr) ~= "\116\97\98\108\101" then
-			return nil, nil, nil
-		end
-		local bbs = bbr.sender == b or bbr.sender == b.UserId
-		local bbt = bbs and bbr.sender_offer or bbr.recipient_offer
-		local bbu = bbs and bbr.recipient_offer or bbr.sender_offer
-		local bbv = bbs and bbr.recipient or bbr.sender
-		return bbt or {}, bbu or {}, bbv
-	end
-	local function bbw(bbx)
-		local bby = azw()
-		local bbz = bby and bby.apps
-		local bca = bbz and bbz.TradeApp
-		if type(bca) ~= "\116\97\98\108\101" then
-			return (not not true)
-		end
-		local bcb = bbx == "\99\111\110\102\105\114\109" and bca.confirmation_accept_button or bca.negotiation_accept_button
-		if type(bcb) == "\116\97\98\108\101" and bcb.state ~= nil then
-			return bcb.state == "\110\111\114\109\97\108"
-		end
-		return (1 == 1)
-	end
-	local function bcc(bcd)
-		local bce = azw()
-		local bcf = bce and bce.apps
-		local bcg = bcf and bcf.TradeApp
-		if type(bcg) ~= "\116\97\98\108\101" then
-			return
-		end
-		local bch = bcg.instance
-		if bcd then
-			if bch then
-				pcall(function()
-					bch.Enabled = (not not false)
-				end)
-			end
-			azl.donorUiHidden = (not false)
-		elseif azl.donorUiHidden then
-			if bch then
-				pcall(function()
-					bch.Enabled = (not false)
-				end)
-			end
-			azl.donorUiHidden = nil
-		end
-	end
-	local function bci()
-		local bcj = azq()
-		local bck = azz("\105\110\118\101\110\116\111\114\121")
-		if type(bck) ~= "\116\97\98\108\101" or type(di) ~= "\116\97\98\108\101" then
-			return {}
-		end
-		local bcl = bcj.itemHider
-		local bcm = bcj.lockTracker
-		local bcn = bck.pets
-		local bco = {}
-		local bcp = 0
-		if type(bcn) == "\116\97\98\108\101" then
-			for bcq, bcr in pairs(bcn) do
-				if type(bcr) == "\116\97\98\108\101" then
-					local bcs = di.pets and di.pets[bcr.kind]
-					local bct = (type(bcr.properties) == "\116\97\98\108\101" and bcr.properties.temporary == (1 == 1)) or (type(bcs) == "\116\97\98\108\101" and bcs.temporary == (1 == 1)) or (type(bcs) == "\116\97\98\108\101" and type(bcs.properties) == "\116\97\98\108\101" and bcs.properties.temporary == (not false))
-					if not bct then
-						bco[bcq] = (1 == 1)
-						bcp += 1
-					end
-				end
-			end
-		end
-		local bcu = {}
-		for bcv, bcw in pairs(bck) do
-			if type(bcv) == "\115\116\114\105\110\103" and type(bcw) == "\116\97\98\108\101" and type(di[bcv]) == "\116\97\98\108\101" then
-				for bcx, bcy in pairs(bcw) do
-					if type(bcy) == "\116\97\98\108\101" and bcy.kind ~= nil and bcy.kind ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" and bcy.id ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" then
-						local bcz = bcy.unique ~= nil and bcy.unique or bcx
-						local bda = di[bcv][bcy.kind]
-						local bdb = (not true)
-						if bda and bcl and type(bcl.is_item_tradeable) == "\102\117\110\99\116\105\111\110" then
-							local bdc, bdd = pcall(bcl.is_item_tradeable, bda, bcy)
-							bdb = bdc and bdd == (1 == 1)
-						elseif bda then
-							bdb = bcy.tradeable ~= (not not false)
-						end
-						if bdb then
-							local bde = (not not false)
-							if bcm and type(bcm.is_locked) == "\102\117\110\99\116\105\111\110" then
-								local bdf, bdg = pcall(bcm.is_locked, bcy)
-								if bdf and bdg == (1 == 1) then
-									bde = (not not true)
-								end
-							end
-							if not bde and bcv == "\112\101\116\115" and bco[bcx] and bcp <= 1 then
-								bde = (1 == 1)
-							end
-							if not bde then
-								local bdh = {
-									unique = bcz,
-									kind = bcy.kind,
-									name = (bda and bda.name) or tostring(bcy.kind),
-									category = bcv,
-								}
-								if type(bda) == "\116\97\98\108\101" then
-									if type(bda.image) == "\115\116\114\105\110\103" then
-										local bdi = bda.image:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
-										if bdi then
-											bdh.image = tonumber(bdi)
-										end
-									end
-									if type(bda.rarity) == "\115\116\114\105\110\103" and bda.rarity ~= "" then
-										bdh.rarity = bda.rarity
-									end
-									if bda.is_egg == (not not true) then
-										bdh.isEgg = (not false)
-									end
-									local bdj = type(bda.properties) == "\116\97\98\108\101" and bda.properties or {}
-									if bda.temporary == (not not true) or bdj.temporary == (not not true) then
-										bdh.temporary = (not not true)
-									end
-								end
-								if bcv == "\112\101\116\115" and bco[bcx] ~= (1 == 1) then
-									bdh.temporary = (not not true)
-								end
-								table.insert(bcu, bdh)
-							end
-						end
-					end
-				end
-			end
-		end
-		table.sort(bcu, function(bdk, bdl)
-			local bdm = tostring(bdk.category) .. ":" .. tostring(bdk.kind) .. ":" .. tostring(bdk.unique)
-			local bdn = tostring(bdl.category) .. ":" .. tostring(bdl.kind) .. ":" .. tostring(bdl.unique)
-			return bdm < bdn
-		end)
-		return bcu
-	end
-	local function bdo(bdp)
-		if type(bdp) == "\115\116\114\105\110\103" then
-			return bdp
-		end
-		if type(bdp) == "\116\97\98\108\101" then
-			for _, bdq in ipairs({
-				"\116\101\120\116",
-				"\84\101\120\116",
-				"\108\97\98\101\108",
-				"\110\97\109\101",
-			}) do
-				if type(bdp[bdq]) == "\115\116\114\105\110\103" then
-					return bdp[bdq]
-				end
-			end
-		end
-		return nil
-	end
-	local function bdr(bds)
-		if type(bds) ~= "\115\116\114\105\110\103" or bds == "" then
+	local function bbu(bbv, bbw)
+		bbw = bbw or bay()
+		local bbx = tostring(bbv or ""):lower()
+		if bbx == "" then
 			return (not true)
 		end
-		local bdt = bak()
-		local bdu = bdt.leaderUserId or 0
-		if bdu <= 0 then
-			return (not true)
-		end
-		local bdv = bds:lower()
-		if tostring(bdt.leaderName or ""):lower() == bdv then
-			return (not false)
-		end
-		for _, bdw in ipairs(azm:GetPlayers()) do
-			if bdw.Name:lower() == bdv and tonumber(bdw.UserId) == bdu then
+		for bby in pairs(bbw.tradeDonors or {}) do
+			if tostring(bby):lower() == bbx then
 				return (not not true)
 			end
 		end
 		return (not not false)
 	end
-	local function bdx(bdy)
-		if type(bdy) ~= "\116\97\98\108\101" then
+	local function bbz(bca)
+		if bca == nil then
+			return ""
+		end
+		if type(bca) == "\115\116\114\105\110\103" then
+			return bca
+		end
+		if type(bca) == "\110\117\109\98\101\114" then
+			local bcb = baa:GetPlayerByUserId(bca)
+			return bcb and bcb.Name or ""
+		end
+		local bcc, bcd = pcall(function()
+			return bca.Name
+		end)
+		if bcc and type(bcd) == "\115\116\114\105\110\103" then
+			return bcd
+		end
+		return ""
+	end
+	local function bce(bcf)
+		if type(bcf) ~= "\116\97\98\108\101" then
+			return nil, nil, nil
+		end
+		local bcg = bcf.sender == b or bcf.sender == b.UserId
+		local bch = bcg and bcf.sender_offer or bcf.recipient_offer
+		local bci = bcg and bcf.recipient_offer or bcf.sender_offer
+		local bcj = bcg and bcf.recipient or bcf.sender
+		return bch or {}, bci or {}, bcj
+	end
+	local function bck(bcl)
+		local bcm = bak()
+		local bcn = bcm and bcm.apps
+		local bco = bcn and bcn.TradeApp
+		if type(bco) ~= "\116\97\98\108\101" then
+			return (not false)
+		end
+		local bcp = bcl == "\99\111\110\102\105\114\109" and bco.confirmation_accept_button or bco.negotiation_accept_button
+		if type(bcp) == "\116\97\98\108\101" and bcp.state ~= nil then
+			return bcp.state == "\110\111\114\109\97\108"
+		end
+		return (1 == 1)
+	end
+	local function bcq(bcr)
+		local bcs = bak()
+		local bct = bcs and bcs.apps
+		local bcu = bct and bct.TradeApp
+		if type(bcu) ~= "\116\97\98\108\101" then
+			return
+		end
+		local bcv = bcu.instance
+		if bcr then
+			if bcv then
+				pcall(function()
+					bcv.Enabled = (not not false)
+				end)
+			end
+			azz.donorUiHidden = (not not true)
+		elseif azz.donorUiHidden then
+			if bcv then
+				pcall(function()
+					bcv.Enabled = (1 == 1)
+				end)
+			end
+			azz.donorUiHidden = nil
+		end
+	end
+	local function bcw()
+		local bcx = bae()
+		local bcy = ban("\105\110\118\101\110\116\111\114\121")
+		if type(bcy) ~= "\116\97\98\108\101" or type(dt) ~= "\116\97\98\108\101" then
+			return {}
+		end
+		local bcz = bcx.itemHider
+		local bda = bcx.lockTracker
+		local bdb = bcy.pets
+		local bdc = {}
+		local bdd = 0
+		if type(bdb) == "\116\97\98\108\101" then
+			for bde, bdf in pairs(bdb) do
+				if type(bdf) == "\116\97\98\108\101" then
+					local bdg = dt.pets and dt.pets[bdf.kind]
+					local bdh = (type(bdf.properties) == "\116\97\98\108\101" and bdf.properties.temporary == (not false)) or (type(bdg) == "\116\97\98\108\101" and bdg.temporary == (not not true)) or (type(bdg) == "\116\97\98\108\101" and type(bdg.properties) == "\116\97\98\108\101" and bdg.properties.temporary == (not false))
+					if not bdh then
+						bdc[bde] = (not false)
+						bdd += 1
+					end
+				end
+			end
+		end
+		local bdi = {}
+		for bdj, bdk in pairs(bcy) do
+			if type(bdj) == "\115\116\114\105\110\103" and type(bdk) == "\116\97\98\108\101" and type(dt[bdj]) == "\116\97\98\108\101" then
+				for bdl, bdm in pairs(bdk) do
+					if type(bdm) == "\116\97\98\108\101" and bdm.kind ~= nil and bdm.kind ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" and bdm.id ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" then
+						local bdn = bdm.unique ~= nil and bdm.unique or bdl
+						local bdo = dt[bdj][bdm.kind]
+						local bdp = (not true)
+						if bdo and bcz and type(bcz.is_item_tradeable) == "\102\117\110\99\116\105\111\110" then
+							local bdq, bdr = pcall(bcz.is_item_tradeable, bdo, bdm)
+							bdp = bdq and bdr == (not false)
+						elseif bdo then
+							bdp = bdm.tradeable ~= (not not false)
+						end
+						if bdp then
+							local bds = (not true)
+							if bda and type(bda.is_locked) == "\102\117\110\99\116\105\111\110" then
+								local bdt, bdu = pcall(bda.is_locked, bdm)
+								if bdt and bdu == (1 == 1) then
+									bds = (not false)
+								end
+							end
+							if not bds and bdj == "\112\101\116\115" and bdc[bdl] and bdd <= 1 then
+								bds = (not false)
+							end
+							if not bds then
+								local bdv = {
+									unique = bdn,
+									kind = bdm.kind,
+									name = (bdo and bdo.name) or tostring(bdm.kind),
+									category = bdj,
+								}
+								if type(bdo) == "\116\97\98\108\101" then
+									if type(bdo.image) == "\115\116\114\105\110\103" then
+										local bdw = bdo.image:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
+										if bdw then
+											bdv.image = tonumber(bdw)
+										end
+									end
+									if type(bdo.rarity) == "\115\116\114\105\110\103" and bdo.rarity ~= "" then
+										bdv.rarity = bdo.rarity
+									end
+									if bdo.is_egg == (not false) then
+										bdv.isEgg = (not false)
+									end
+									local bdx = type(bdo.properties) == "\116\97\98\108\101" and bdo.properties or {}
+									if bdo.temporary == (not not true) or bdx.temporary == (not not true) then
+										bdv.temporary = (1 == 1)
+									end
+								end
+								if bdj == "\112\101\116\115" and bdc[bdl] ~= (not false) then
+									bdv.temporary = (1 == 1)
+								end
+								table.insert(bdi, bdv)
+							end
+						end
+					end
+				end
+			end
+		end
+		table.sort(bdi, function(bdy, bdz)
+			local bea = tostring(bdy.category) .. ":" .. tostring(bdy.kind) .. ":" .. tostring(bdy.unique)
+			local beb = tostring(bdz.category) .. ":" .. tostring(bdz.kind) .. ":" .. tostring(bdz.unique)
+			return bea < beb
+		end)
+		return bdi
+	end
+	local function bec(bed)
+		if type(bed) == "\115\116\114\105\110\103" then
+			return bed
+		end
+		if type(bed) == "\116\97\98\108\101" then
+			for _, bee in ipairs({
+				"\116\101\120\116",
+				"\84\101\120\116",
+				"\108\97\98\101\108",
+				"\110\97\109\101",
+			}) do
+				if type(bed[bee]) == "\115\116\114\105\110\103" then
+					return bed[bee]
+				end
+			end
+		end
+		return nil
+	end
+	local function bef(beg)
+		if type(beg) ~= "\115\116\114\105\110\103" or beg == "" then
+			return (not true)
+		end
+		local beh = bay()
+		local bei = beh.leaderUserId or 0
+		if bei <= 0 then
+			return (not true)
+		end
+		local bej = beg:lower()
+		if tostring(beh.leaderName or ""):lower() == bej then
+			return (not false)
+		end
+		for _, bek in ipairs(baa:GetPlayers()) do
+			if bek.Name:lower() == bej and tonumber(bek.UserId) == bei then
+				return (not not true)
+			end
+		end
+		return (1 == 0)
+	end
+	local function bel(bem)
+		if type(bem) ~= "\116\97\98\108\101" then
 			return nil
 		end
-		local bdz = tostring(bdy.dialog_type or "")
-		local bea = tostring(bdy.handle or "")
-		local beb = tostring(bdy.text or bdy.message or bdy.title or "")
-		local bec = beb:lower()
-		local bed = bdz:lower()
-		local bee = bea:lower()
-		if bdz == "\83\112\97\119\110\67\104\111\111\115\101\114\68\105\97\108\111\103" then
-			if ev:Get() then
-				local bef = bdy.choices
-				if type(bef) == "\116\97\98\108\101" then
-					for _, beg in ipairs(bef) do
-						if tostring(beg) == "\72\111\109\101" then
-							azl.zeroHomeCount = (azl.zeroHomeCount or 0) + 1
+		local ben = tostring(bem.dialog_type or "")
+		local beo = tostring(bem.handle or "")
+		local bep = tostring(bem.text or bem.message or bem.title or "")
+		local beq = bep:lower()
+		if ben == "\83\112\97\119\110\67\104\111\111\115\101\114\68\105\97\108\111\103" then
+			if ff:Get() then
+				local ber = bem.choices
+				if type(ber) == "\116\97\98\108\101" then
+					for _, bes in ipairs(ber) do
+						if tostring(bes) == "\72\111\109\101" then
+							azz.zeroHomeCount = (azz.zeroHomeCount or 0) + 1
 							return "\72\111\109\101"
 						end
 					end
-					if bef.Home or bef["\72\111\109\101"] then
-						azl.zeroHomeCount = (azl.zeroHomeCount or 0) + 1
+					if ber.Home or ber["\72\111\109\101"] then
+						azz.zeroHomeCount = (azz.zeroHomeCount or 0) + 1
 						return "\72\111\109\101"
 					end
 					return nil
 				end
-				azl.zeroHomeCount = (azl.zeroHomeCount or 0) + 1
+				azz.zeroHomeCount = (azz.zeroHomeCount or 0) + 1
 				return "\72\111\109\101"
 			end
 			return nil
 		end
-		if bec:find("\121\111\117\39\118\101\32\99\104\111\115\101\110\32\116\104\105\115\32\111\112\116\105\111\110\32\97\32\108\111\116", 1, (not not true)) or bec:find("\121\111\117\32\104\97\118\101\32\99\104\111\115\101\110\32\116\104\105\115\32\111\112\116\105\111\110\32\97\32\108\111\116", 1, (not false)) then
-			if ev:Get() then
-				return bdo(bdy.left) or bdo(bdy.button) or "\78\111"
+		if beq:find("\121\111\117\39\118\101\32\99\104\111\115\101\110\32\116\104\105\115\32\111\112\116\105\111\110\32\97\32\108\111\116", 1, (1 == 1)) or beq:find("\121\111\117\32\104\97\118\101\32\99\104\111\115\101\110\32\116\104\105\115\32\111\112\116\105\111\110\32\97\32\108\111\116", 1, (not not true)) then
+			if ff:Get() then
+				return bec(bem.left) or bec(bem.button) or "\78\111"
 			end
 		end
-		local beh = bec:find("\99\111\110\103\114\97\116\117\108\97\116\105\111\110\115\33\32\121\111\117\32\112\97\115\115\101\100", 1, (not not true)) or bec:find("\97\110\115\119\101\114\32\119\97\115\32\119\114\111\110\103", 1, (not not true))
-		if beh and (et:Get() or ew:Get()) then
-			return bdo(bdy.button) or "\79\107\97\121"
+		local bet = beq:find("\99\111\110\103\114\97\116\117\108\97\116\105\111\110\115\33\32\121\111\117\32\112\97\115\115\101\100", 1, (1 == 1)) or beq:find("\97\110\115\119\101\114\32\119\97\115\32\119\114\111\110\103", 1, (not not true))
+		if bet and (fd:Get() or fg:Get()) then
+			return bec(bem.button) or "\79\107\97\121"
 		end
-		if bec:find("\121\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111", 1, (not not true)) and bec:find("\39\115\32\102\97\109\105\108\121", 1, (not false)) then
-			if not azn:Get() then
+		if beq:find("\121\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111", 1, (not not true)) and beq:find("\39\115\32\102\97\109\105\108\121", 1, (not false)) then
+			if not bab:Get() then
 				return nil
 			end
-			local bei = beb:match("\94\89\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111\32\40\91\37\119\95\93\43\41\39\115\32\102\97\109\105\108\121") or bec:match("\121\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111\32\40\91\37\119\95\93\43\41\39\115\32\102\97\109\105\108\121")
-			if bdr(bei) then
-				azl.familyAccepted = (azl.familyAccepted or 0) + 1
+			local beu = bep:match("\94\89\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111\32\40\91\37\119\95\93\43\41\39\115\32\102\97\109\105\108\121") or beq:match("\121\111\117\39\118\101\32\98\101\101\110\32\105\110\118\105\116\101\100\32\116\111\32\40\91\37\119\95\93\43\41\39\115\32\102\97\109\105\108\121")
+			if bef(beu) then
+				azz.familyAccepted = (azz.familyAccepted or 0) + 1
 				return "\65\99\99\101\112\116"
 			end
-			if ew:Get() then
+			if fg:Get() then
 				return "\68\101\99\108\105\110\101"
 			end
 			return nil
 		end
-		if bea == "\116\114\97\100\101\95\114\101\113\117\101\115\116" then
-			if not eu:Get() then
+		if beo == "\116\114\97\100\101\95\114\101\113\117\101\115\116" then
+			if not fe:Get() then
 				return nil
 			end
-			local bej = bak()
-			if bbe(bej) and dk.license.licensed and azz("\116\114\97\100\101") == nil then
-				local bek = beb:match("\94\40\91\37\119\95\93\43\41")
-				if bek and bbg(bek, bej) then
+			local bev = bay()
+			if bbs(bev) and dv.license.licensed and ban("\116\114\97\100\101") == nil then
+				local bew = bep:match("\94\40\91\37\119\95\93\43\41")
+				if bew and bbu(bew, bev) then
 					return "\65\99\99\101\112\116"
 				end
 			end
 			return "\68\101\99\108\105\110\101"
 		end
-		if not ew:Get() then
-			return nil
-		end
-		local bel = bed:find("\99\97\112\116\99\104\97", 1, (1 == 1)) or bed:find("\114\111\98\117\120", 1, (not not true)) or bed:find("\114\101\112\111\114\116", 1, (not not true)) or bed:find("\112\104\121\115\105\99\97\108\116\111\121", 1, (1 == 1)) or bed:find("\102\114\101\101\114\101\115\112\111\110\115\101", 1, (1 == 1)) or bee:find("\99\97\112\116\99\104\97", 1, (not not true)) or bee:find("\114\111\98\117\120", 1, (not not true)) or bee:find("\114\101\112\111\114\116", 1, (not false)) or bee:find("\112\117\114\99\104\97\115\101", 1, (1 == 1))
-		if bel then
-			return nil
-		end
-		local bem = bdo(bdy.button)
-		if bem and type(bdy.choices) ~= "\116\97\98\108\101" then
-			local ben = bem:lower()
-			if ben:find("\114\111\98\117\120", 1, (not not true)) or ben:find("\112\117\114\99\104\97\115\101", 1, (not false)) then
-				return nil
-			end
-			return bem
-		end
-		local beo, bep = bdo(bdy.left), bdo(bdy.right)
-		if (beo or bep) and type(bdy.choices) ~= "\116\97\98\108\101" then
-			if bec:find("\114\111\98\117\120", 1, (1 == 1)) then
-				return nil
-			end
-			local function beq(ber)
-				if not ber then
-					return (not not false)
-				end
-				local bes = ber:lower()
-				return bes == "\110\111" or bes == "\100\101\99\108\105\110\101" or bes == "\99\97\110\99\101\108" or bes == "\99\108\111\115\101" or bes == "\108\97\116\101\114" or bes == "\111\107\97\121" or bes == "\111\107" or bes == "\100\105\115\109\105\115\115" or bes == "\110\111\116\32\110\111\119" or bes == "\115\107\105\112" or bes == "\99\111\110\116\105\110\117\101"
-			end
-			if beq(beo) then
-				return beo
-			end
-			if beq(bep) then
-				return bep
-			end
-			if beo then
-				return beo
-			end
-			return bep
-		end
 		return nil
 	end
-	local function bet()
-		local beu = azw()
-		local bev = beu and beu.apps and beu.apps.DialogApp
-		if not bev or type(bev.dialog) ~= "\102\117\110\99\116\105\111\110" then
-			return nil, beu
+	local function bex()
+		local bey = bak()
+		local bez = bey and bey.apps and bey.apps.DialogApp
+		if not bez or type(bez.dialog) ~= "\102\117\110\99\116\105\111\110" then
+			return nil, bey
 		end
-		local bew = rawget(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
-		if bew and bev.dialog == bew.wrapper then
-			if type(bew.sequence) == "\110\117\109\98\101\114" and bew.sequence > azp then
-				return bev, beu
+		local bfa = rawget(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
+		if bfa and bez.dialog == bfa.wrapper then
+			if type(bfa.sequence) == "\110\117\109\98\101\114" and bfa.sequence > bad then
+				return bez, bey
 			end
-			if bew.sequence == azp then
-				bew.active = (not false)
-				return bev, beu
+			if bfa.sequence == bad then
+				bfa.active = (not not true)
+				return bez, bey
 			end
 		end
-		local bex = bew and bev.dialog == bew.wrapper and bew.original or bev.dialog
-		if bew then
-			rawset(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", nil)
+		local bfb = bfa and bez.dialog == bfa.wrapper and bfa.original or bez.dialog
+		if bfa then
+			rawset(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", nil)
 		end
-		local bey
-		bey = function(bez, bfa, ...)
-			local bfb = rawget(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
-			if bfb and bfb.active and bfb.sequence == azp then
-				local bfc, bfd = pcall(bdx, bfa)
-				if bfc and bfd ~= nil then
-					if type(bfa) == "\116\97\98\108\101" and bfa.yields == (1 == 0) then
-						local bfe = azq()
-						local bff = bfe.promise
-						if bff and type(bff.resolve) == "\102\117\110\99\116\105\111\110" then
-							local bfg, bfh = pcall(bff.resolve, bfd)
-							if bfg then
-								return bfh
+		local bfc
+		bfc = function(bfd, bfe, ...)
+			local bff = rawget(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
+			if bff and bff.active and bff.sequence == bad then
+				local bfg, bfh = pcall(bel, bfe)
+				if bfg and bfh ~= nil then
+					if type(bfe) == "\116\97\98\108\101" and bfe.yields == (not true) then
+						local bfi = bae()
+						local bfj = bfi.promise
+						if bfj and type(bfj.resolve) == "\102\117\110\99\116\105\111\110" then
+							local bfk, bfl = pcall(bfj.resolve, bfh)
+							if bfk then
+								return bfl
 							end
 						end
-						return bfd
+						return bfh
 					end
-					return bfd
+					return bfh
 				end
 			end
-			return bex(bez, bfa, ...)
+			return bfb(bfd, bfe, ...)
 		end
-		bew = {
-			original = bex,
-			wrapper = bey,
+		bfa = {
+			original = bfb,
+			wrapper = bfc,
 			active = (not not true),
-			sequence = azp,
+			sequence = bad,
 		}
-		rawset(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", bew)
-		bev.dialog = bey
-		fu(function()
-			local bfi = rawget(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
-			if bfi == bew then
-				bfi.active = (1 == 0)
-				if bev.dialog == bey then
-					bev.dialog = bex
+		rawset(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", bfa)
+		bez.dialog = bfc
+		ge(function()
+			local bfm = rawget(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107")
+			if bfm == bfa then
+				bfm.active = (not not false)
+				if bez.dialog == bfc then
+					bez.dialog = bfb
 				end
-				rawset(bev, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", nil)
+				rawset(bez, "\95\95\112\97\119\98\111\111\107\68\105\97\108\111\103\72\111\111\107", nil)
 			end
 		end)
-		return bev, beu
+		return bez, bey
 	end
-	local function bfj()
-		local bfk = b:FindFirstChild("\80\108\97\121\101\114\71\117\105")
-		if not bfk then
+	local function bfn()
+		local bfo = b:FindFirstChild("\80\108\97\121\101\114\71\117\105")
+		if not bfo then
 			return nil
 		end
-		local bfl = azw() and azw().apps
-		for _, bfm in ipairs({
+		local bfp = bak() and bak().apps
+		for _, bfq in ipairs({
 			"\78\101\119\115\65\112\112",
 			"\69\120\112\101\114\105\109\101\110\116\97\108\78\101\119\115\65\112\112",
 		}) do
-			local bfn = bfl and bfl[bfm]
-			local bfo = (bfn and bfn.instance) or bfk:FindFirstChild(bfm)
-			if bfo and bfo:IsA("\83\99\114\101\101\110\71\117\105") and bfo.Enabled then
-				local bfp = bfn and bfn.buttons and bfn.buttons.PlayButton
-				if not bfp then
-					bfp = bfo:FindFirstChild("\80\108\97\121\66\117\116\116\111\110", (1 == 1))
+			local bfr = bfp and bfp[bfq]
+			local bfs = (bfr and bfr.instance) or bfo:FindFirstChild(bfq)
+			if bfs and bfs:IsA("\83\99\114\101\101\110\71\117\105") and bfs.Enabled then
+				local bft = bfr and bfr.buttons and bfr.buttons.PlayButton
+				if not bft then
+					bft = bfs:FindFirstChild("\80\108\97\121\66\117\116\116\111\110", (not false))
 				end
-				if bfp and bfp.Visible and (not bfn or bfn.visible ~= (1 == 0)) then
-					return bfm
+				if bft and bft.Visible and (not bfr or bfr.visible ~= (not not false)) then
+					return bfq
 				end
 			end
 		end
 		return nil
 	end
-	local function bfq(bfr)
-		local bfs
-		local bft = azq().router
-		if bft then
-			local bfu, bfv = pcall(function()
-				return bft.get("\77\97\105\110\77\101\110\117\65\80\73\47\65\99\99\101\112\116\84\101\114\109\115\79\102\83\101\114\118\105\99\101\65\110\100\80\114\105\118\97\99\121\80\111\108\105\99\121")
+	local function bfu(bfv)
+		local bfw
+		local bfx = bae().router
+		if bfx then
+			local bfy, bfz = pcall(function()
+				return bfx.get("\77\97\105\110\77\101\110\117\65\80\73\47\65\99\99\101\112\116\84\101\114\109\115\79\102\83\101\114\118\105\99\101\65\110\100\80\114\105\118\97\99\121\80\111\108\105\99\121")
 			end)
-			if bfu then
-				bfs = bfv
+			if bfy then
+				bfw = bfz
 			end
 		end
-		if not bfs then
+		if not bfw then
 			pcall(function()
-				bfs = a.API["\77\97\105\110\77\101\110\117\65\80\73\47\65\99\99\101\112\116\84\101\114\109\115\79\102\83\101\114\118\105\99\101\65\110\100\80\114\105\118\97\99\121\80\111\108\105\99\121"]
+				bfw = a.API["\77\97\105\110\77\101\110\117\65\80\73\47\65\99\99\101\112\116\84\101\114\109\115\79\102\83\101\114\118\105\99\101\65\110\100\80\114\105\118\97\99\121\80\111\108\105\99\121"]
 			end)
 		end
-		if not bfs then
-			return (not true)
-		end
-		local bfw = pcall(function()
-			bfs:FireServer()
-		end)
 		if not bfw then
-			return (not true)
+			return (1 == 0)
 		end
-		local bfx = azw()
-		if bfx and type(bfx.set_app_visibility) == "\102\117\110\99\116\105\111\110" then
-			pcall(bfx.set_app_visibility, bfr, (1 == 0))
+		local bga = pcall(function()
+			bfw:FireServer()
+		end)
+		if not bga then
+			return (not not false)
 		end
-		return (1 == 1)
+		local bgb = bak()
+		if bgb and type(bgb.set_app_visibility) == "\102\117\110\99\116\105\111\110" then
+			pcall(bgb.set_app_visibility, bfv, (not true))
+		end
+		return (not false)
 	end
-	local function bfy()
-		local bfz, bga = bet()
-		local bgb = ew:Get()
-		local bgc = ev:Get()
-		local bgd = os.clock()
-		local bge = bga and bga.apps
-		if bgb then
-			local bgf = bfj()
-			if bgf and bgd - (azl.zeroPlayAt or 0) > ((0.6 * 2) / 2) then
-				azl.zeroPlayAt = bgd
-				if bfq(bgf) then
-					azl.zeroPlayedCount = (azl.zeroPlayedCount or 0) + 1
+	local function bgc()
+		local _, bgd = bex()
+		local bge = fg:Get()
+		local bgf = ff:Get()
+		local bgg = os.clock()
+		local bgh = bgd and bgd.apps
+		if bge then
+			local bgi = bfn()
+			if bgi and bgg - (azz.zeroPlayAt or 0) > ((0.6 * 4) / 4) then
+				azz.zeroPlayAt = bgg
+				if bfu(bgi) then
+					azz.zeroPlayedCount = (azz.zeroPlayedCount or 0) + 1
 				end
 			end
-			if bge then
-				local bgg = bge.EventPopupApp
-				if bgg then
-					local bgh = bgg.popup
-					if not bgh and bgg.instance then
-						bgh = bgg.instance:FindFirstChild("\80\111\112\117\112")
+			if bgh then
+				local bgj = bgh.EventPopupApp
+				if bgj then
+					local bgk = bgj.popup
+					if not bgk and bgj.instance then
+						bgk = bgj.instance:FindFirstChild("\80\111\112\117\112")
 					end
-					if bgh and bgh.Visible and bgd - (azl.zeroEventPopupAt or 0) > ((0.35 * 5) / 5) then
-						azl.zeroEventPopupAt = bgd
-						local bgi = pcall(function()
-							bgg.button_pressed:Fire("\114\105\103\104\116")
+					if bgk and bgk.Visible and bgg - (azz.zeroEventPopupAt or 0) > ((0.35 * 2) / 2) then
+						azz.zeroEventPopupAt = bgg
+						local bgl = pcall(function()
+							bgj.button_pressed:Fire("\114\105\103\104\116")
 						end)
-						if not bgi then
+						if not bgl then
 							pcall(function()
-								bgg.button_pressed:Fire("\108\101\102\116")
+								bgj.button_pressed:Fire("\108\101\102\116")
 							end)
 						end
-						azl.zeroClosedCount = (azl.zeroClosedCount or 0) + 1
+						azz.zeroClosedCount = (azz.zeroClosedCount or 0) + 1
 					end
 				end
-				local bgj = bge.PlaytimePayoutsApp
-				if bgj then
-					local bgk = bgj.instance and bgj.instance:FindFirstChild("\70\114\97\109\101")
-					if not bgk and bgj.instance then
-						for _, bgl in ipairs(bgj.instance:GetChildren()) do
-							if bgl:IsA("\70\114\97\109\101") and bgl.Visible then
-								bgk = bgl
+				local bgm = bgh.PlaytimePayoutsApp
+				if bgm then
+					local bgn = bgm.instance and bgm.instance:FindFirstChild("\70\114\97\109\101")
+					if not bgn and bgm.instance then
+						for _, bgo in ipairs(bgm.instance:GetChildren()) do
+							if bgo:IsA("\70\114\97\109\101") and bgo.Visible then
+								bgn = bgo
 								break
 							end
 						end
 					end
-					if bgk and bgk.Visible and bgd - (azl.zeroPayoutAt or 0) > ((1.5 * 4) / 4) then
-						azl.zeroPayoutAt = bgd
-						local bgm = azq().router
-						if bgm then
+					if bgn and bgn.Visible and bgg - (azz.zeroPayoutAt or 0) > ((1.5 * 10) / 10) then
+						azz.zeroPayoutAt = bgg
+						local bgp = bae().router
+						if bgp then
 							pcall(function()
-								bgm.get("\80\97\121\65\80\73\47\67\111\108\108\101\99\116"):FireServer()
+								bgp.get("\80\97\121\65\80\73\47\67\111\108\108\101\99\116"):FireServer()
 							end)
 						else
 							pcall(function()
@@ -7174,1140 +7186,1121 @@ cc.featureApi = (function()
 							end)
 						end
 						pcall(function()
-							bga.set_app_visibility("\80\108\97\121\116\105\109\101\80\97\121\111\117\116\115\65\112\112", (1 == 0))
+							bgd.set_app_visibility("\80\108\97\121\116\105\109\101\80\97\121\111\117\116\115\65\112\112", (not true))
 						end)
-						azl.zeroCollectedCount = (azl.zeroCollectedCount or 0) + 1
-						azl.zeroClosedCount = (azl.zeroClosedCount or 0) + 1
+						azz.zeroCollectedCount = (azz.zeroCollectedCount or 0) + 1
+						azz.zeroClosedCount = (azz.zeroClosedCount or 0) + 1
 					end
 				end
-				local bgn = bge.MinigameRewardsApp
-				if bgn and bgn.instance then
-					local bgo = bgn.instance:FindFirstChild("\66\111\100\121")
-					if bgo and bgo.Visible and bgd - (azl.zeroMinigameAt or 0) > ((0.4 * 4) / 4) then
-						azl.zeroMinigameAt = bgd
-						local bgp = (not not false)
-						if type(bgn.close_display) == "\102\117\110\99\116\105\111\110" then
-							local bgq = pcall(function()
-								bgn:close_display()
+				local bgq = bgh.MinigameRewardsApp
+				if bgq and bgq.instance then
+					local bgr = bgq.instance:FindFirstChild("\66\111\100\121")
+					if bgr and bgr.Visible and bgg - (azz.zeroMinigameAt or 0) > ((0.4 * 10) / 10) then
+						azz.zeroMinigameAt = bgg
+						local bgs = (not true)
+						if type(bgq.close_display) == "\102\117\110\99\116\105\111\110" then
+							local bgt = pcall(function()
+								bgq:close_display()
 							end)
-							bgp = bgq
+							bgs = bgt
 						end
-						if not bgp and type(bgn.close_display_function) == "\102\117\110\99\116\105\111\110" then
-							pcall(bgn.close_display_function)
+						if not bgs and type(bgq.close_display_function) == "\102\117\110\99\116\105\111\110" then
+							pcall(bgq.close_display_function)
 						end
-						azl.zeroClosedCount = (azl.zeroClosedCount or 0) + 1
+						azz.zeroClosedCount = (azz.zeroClosedCount or 0) + 1
 					end
 				end
-				local bgr = bge.FTUEStarterPackApp
-				if bgr then
-					local bgs = bgr.splash
-					if not bgs and bgr.instance and bgr.instance.Popups then
-						bgs = bgr.instance.Popups.Default
+				local bgu = bgh.FTUEStarterPackApp
+				if bgu then
+					local bgv = bgu.splash
+					if not bgv and bgu.instance and bgu.instance.Popups then
+						bgv = bgu.instance.Popups.Default
 					end
-					if bgs and bgs.Visible and bgd - (azl.zeroFtueAt or 0) > ((0.5 * 5) / 5) then
-						azl.zeroFtueAt = bgd
+					if bgv and bgv.Visible and bgg - (azz.zeroFtueAt or 0) > ((0.5 * 4) / 4) then
+						azz.zeroFtueAt = bgg
 						pcall(function()
-							bgs.Visible = (not not false)
+							bgv.Visible = (not true)
 						end)
-						azl.zeroClosedCount = (azl.zeroClosedCount or 0) + 1
+						azz.zeroClosedCount = (azz.zeroClosedCount or 0) + 1
 					end
 				end
 			end
-			if bfz and bgd - (azl.zeroDialogCleanAt or 0) > ((0.2 * 5) / 5) then
-				azl.zeroDialogCleanAt = bgd
-				local bgt = (1 == 0)
-				pcall(function()
-					bgt = bfz:is_any_visible() == (not not true)
-				end)
-				if bgt then
-					local bgu = tonumber(bfz.ticket_count) or 0
-					local bgv = tonumber(bfz.completed_ticket) or 0
-					if bgu > bgv and bfz.force_response_signal then
-						local bgw = "\79\107\97\121"
-						local bgx, bgy = pcall(function()
-							local bgz = bfz.instance
-							if not bgz then
-								return nil
-							end
-							for _, bha in ipairs(bgz:GetDescendants()) do
-								if bha:IsA("\84\101\120\116\76\97\98\101\108") and bha.Visible then
-									local bhb = tostring(bha.Text or "")
-									if bhb == "\78\111" or bhb == "\68\101\99\108\105\110\101" or bhb == "\67\97\110\99\101\108" then
-										return bhb
-									end
-									if bhb == "\79\107\97\121" or bhb == "\79\107" then
-										return bhb
-									end
-								end
-							end
-							return nil
-						end)
-						if bgx and bgy then
-							bgw = bgy
-						end
-						for bhc = bgv + 1, bgu do
-							pcall(function()
-								bfz.force_response_signal:Fire(bhc, table.pack(bgw))
-							end)
-						end
-						azl.zeroClosedCount = (azl.zeroClosedCount or 0) + 1
-					end
-				end
-			end
-			if bgd - (azl.zeroPayoutDisableAt or 0) > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
-				azl.zeroPayoutDisableAt = bgd
-				local bhd = azz("\112\108\97\121\116\105\109\101\95\112\97\121\111\117\116\115\95\109\97\110\97\103\101\114")
-				if type(bhd) == "\116\97\98\108\101" and bhd.popups_disabled ~= (1 == 1) then
+			if bgg - (azz.zeroPayoutDisableAt or 0) > (677 - 669) then
+				azz.zeroPayoutDisableAt = bgg
+				local bgw = ban("\112\108\97\121\116\105\109\101\95\112\97\121\111\117\116\115\95\109\97\110\97\103\101\114")
+				if type(bgw) == "\116\97\98\108\101" and bgw.popups_disabled ~= (not not true) then
 					pcall(function()
-						local bhe = azq().router
-						if bhe then
-							bhe.get("\80\97\121\65\80\73\47\68\105\115\97\98\108\101\80\111\112\117\112\115"):FireServer()
+						local bgx = bae().router
+						if bgx then
+							bgx.get("\80\97\121\65\80\73\47\68\105\115\97\98\108\101\80\111\112\117\112\115"):FireServer()
 						end
 					end)
 				end
 			end
 		end
-		dk.zeroClick.state = bgb and (bgc and "\79\110" or "\80\111\112\117\112\115\32\111\110\108\121") or (bgc and "\72\111\109\101\32\111\110\108\121" or "\79\102\102")
-		dk.zeroClick.detail = bgb and "\83\116\97\114\116\32\115\99\114\101\101\110\44\32\97\100\115\44\32\112\111\112\117\112\115\44\32\67\97\115\104\32\79\117\116\32\38\32\71\65\77\69\32\79\86\69\82\32\104\97\110\100\108\101\100" or "\65\117\116\111\32\99\108\111\115\101\32\100\105\115\97\98\108\101\100"
-		dk.zeroClick.closed = azl.zeroClosedCount or 0
-		dk.zeroClick.home = azl.zeroHomeCount or 0
-		dk.zeroClick.play = azl.zeroPlayedCount or 0
-		dk.zeroClick.collected = azl.zeroCollectedCount or 0
+		dv.zeroClick.state = bge and (bgf and "\79\110" or "\80\111\112\117\112\115\32\111\110\108\121") or (bgf and "\72\111\109\101\32\111\110\108\121" or "\79\102\102")
+		dv.zeroClick.detail = bge and "\83\116\97\114\116\32\115\99\114\101\101\110\44\32\97\100\115\44\32\112\111\112\117\112\115\44\32\67\97\115\104\32\79\117\116\32\38\32\71\65\77\69\32\79\86\69\82\32\104\97\110\100\108\101\100" or "\65\117\116\111\32\99\108\111\115\101\32\100\105\115\97\98\108\101\100"
+		dv.zeroClick.closed = azz.zeroClosedCount or 0
+		dv.zeroClick.home = azz.zeroHomeCount or 0
+		dv.zeroClick.play = azz.zeroPlayedCount or 0
+		dv.zeroClick.collected = azz.zeroCollectedCount or 0
 	end
-	local function bhf()
-		if azl.licenseRunning then
+	local function bgy()
+		if azz.licenseRunning then
 			return
 		end
-		azl.licenseRunning = (not false)
-		azl.licenseCancel = (not not false)
+		azz.licenseRunning = (not false)
+		azz.licenseCancel = (not not false)
 		task.spawn(function()
-			local bhg, bhh = xpcall(function()
-				local bhi = azq()
-				local bhj = bhi.router
-				if not bhj then
+			local bgz, bha = xpcall(function()
+				local bhb = bae()
+				local bhc = bhb.router
+				if not bhc then
 					error("\82\111\117\116\101\114\67\108\105\101\110\116\32\117\110\97\118\97\105\108\97\98\108\101")
 				end
-				dk.license.licensed = (not true)
-				dk.license.state = "\83\116\97\114\116\105\110\103"
-				dk.license.detail = "\67\104\101\99\107\105\110\103\32\99\117\114\114\101\110\116\32\108\111\99\97\116\105\111\110"
-				local function bhk()
-					return not cb or azl.licenseCancel or not et:Get()
+				dv.license.licensed = (1 == 0)
+				dv.license.state = "\83\116\97\114\116\105\110\103"
+				dv.license.detail = "\67\104\101\99\107\105\110\103\32\99\117\114\114\101\110\116\32\108\111\99\97\116\105\111\110"
+				local function bhd()
+					return not cb or azz.licenseCancel or not fd:Get()
 				end
-				local bhl = ei.get_current_location()
-				local bhm = bhl and bhl.destination_id
-				if bhm ~= "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
-					dk.license.state = "\84\114\97\118\101\108\105\110\103"
-					dk.license.detail = "\71\111\105\110\103\32\116\111\32\83\97\102\101\116\121\32\72\117\98\32\108\105\99\101\110\115\101\32\113\117\105\122"
-					if bhm ~= "\83\97\102\101\116\121\72\117\98" then
+				local bhe = es.get_current_location()
+				local bhf = bhe and bhe.destination_id
+				if bhf ~= "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
+					dv.license.state = "\84\114\97\118\101\108\105\110\103"
+					dv.license.detail = "\71\111\105\110\103\32\116\111\32\83\97\102\101\116\121\32\72\117\98\32\108\105\99\101\110\115\101\32\113\117\105\122"
+					if bhf ~= "\83\97\102\101\116\121\72\117\98" then
 						pcall(function()
-							ei.enter_smooth("\83\97\102\101\116\121\72\117\98", "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101", {
+							es.enter_smooth("\83\97\102\101\116\121\72\117\98", "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101", {
 								studs_ahead_of_door = bit32.bxor(bit32.bxor(9, 1515870810), 1515870810),
 							})
 						end)
 					end
-					local bhn = os.clock()
-					local bho = 0
-					while os.clock() - bhn < (361 - 345) do
-						if bhk() then
+					local bhg = os.clock()
+					local bhh = 0
+					while os.clock() - bhg < (-118 + 134) do
+						if bhd() then
 							return
 						end
-						local bhp = ei.get_current_location()
-						local bhq = bhp and bhp.destination_id
-						if bhq == "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
+						local bhi = es.get_current_location()
+						local bhj = bhi and bhi.destination_id
+						if bhj == "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
 							break
 						end
-						if bhq == "\83\97\102\101\116\121\72\117\98" and not ei.entering and os.clock() - bho > (77 - 75) then
-							local bhr = bhp and bhp.interior
-							local bhs = bhr and bhr.Doors and bhr.Doors.TradeLicenseZone
-							if bhs and bhi.doors and type(bhi.doors.get_door) == "\102\117\110\99\116\105\111\110" then
-								bho = os.clock()
-								local bht, bhu = pcall(bhi.doors.get_door, bhs)
-								if bht and bhu then
+						if bhj == "\83\97\102\101\116\121\72\117\98" and not es.entering and os.clock() - bhh > (-662 + 664) then
+							local bhk = bhi and bhi.interior
+							local bhl = bhk and bhk.Doors and bhk.Doors.TradeLicenseZone
+							if bhl and bhb.doors and type(bhb.doors.get_door) == "\102\117\110\99\116\105\111\110" then
+								bhh = os.clock()
+								local bhm, bhn = pcall(bhb.doors.get_door, bhl)
+								if bhm and bhn then
 									pcall(function()
-										bhu:open()
+										bhn:open()
 									end)
-									task.wait(((0.65 * 4) / 4))
+									task.wait(((0.65 * 5) / 5))
 									pcall(function()
-										bhu:enter()
+										bhn:enter()
 									end)
-									task.wait(((0.8 * 5) / 5))
+									task.wait(((0.8 * 10) / 10))
 								end
 							end
 						end
-						task.wait(((0.25 * 4) / 4))
+						task.wait(((0.25 * 5) / 5))
 					end
 				end
-				if bhk() then
+				if bhd() then
 					return
 				end
-				local bhv = ei.get_current_location()
-				if not bhv or bhv.destination_id ~= "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
+				local bho = es.get_current_location()
+				if not bho or bho.destination_id ~= "\84\114\97\100\101\76\105\99\101\110\115\101\90\111\110\101" then
 					error("\67\111\117\108\100\32\110\111\116\32\114\101\97\99\104\32\84\114\97\100\101\32\76\105\99\101\110\115\101\32\90\111\110\101")
 				end
-				dk.license.state = "\81\117\105\122"
-				dk.license.detail = "\83\116\97\114\116\105\110\103\32\108\105\99\101\110\115\101\32\113\117\105\122"
+				dv.license.state = "\81\117\105\122"
+				dv.license.detail = "\83\116\97\114\116\105\110\103\32\108\105\99\101\110\115\101\32\113\117\105\122"
 				pcall(function()
-					bhj.get("\83\101\116\116\105\110\103\115\65\80\73\47\83\101\116\66\111\111\108\101\97\110\70\108\97\103"):FireServer("\104\97\115\95\116\97\108\107\101\100\95\116\111\95\116\114\97\100\101\95\113\117\101\115\116\95\110\112\99", (not false))
+					bhc.get("\83\101\116\116\105\110\103\115\65\80\73\47\83\101\116\66\111\111\108\101\97\110\70\108\97\103"):FireServer("\104\97\115\95\116\97\108\107\101\100\95\116\111\95\116\114\97\100\101\95\113\117\101\115\116\95\110\112\99", (not false))
 				end)
-				task.wait(((0.7 * 5) / 5))
-				local bhw = 0
-				local bhx = os.clock()
-				local bhy, bhz = nil, 0
-				while os.clock() - bhx < bit32.bxor(bit32.bxor(45, 1515870810), 1515870810) do
-					if bhk() then
+				task.wait(((0.7 * 2) / 2))
+				local bhp = 0
+				local bhq = os.clock()
+				local bhr, bhs = nil, 0
+				while os.clock() - bhq < bit32.bxor(bit32.bxor(45, 1515870810), 1515870810) do
+					if bhd() then
 						return
 					end
-					if bad() then
+					if bar() then
 						break
 					end
-					local bia = azz("\116\114\97\100\101\95\108\105\99\101\110\115\101\95\113\117\105\122\95\109\97\110\97\103\101\114")
-					if type(bia) == "\116\97\98\108\101" and type(bia.quiz) == "\116\97\98\108\101" and #bia.quiz > 0 then
-						local bib = tonumber(bia.question_index) or 1
-						local bic = bia.quiz[bib] or bia.quiz[bib + 1] or bia.quiz[#bia.quiz]
-						if type(bic) == "\116\97\98\108\101" and bic.answer ~= nil then
-							local bid = tostring(bic.answer)
-							local bie = tostring(bib) .. ":" .. bid
-							dk.license.question = math.clamp(bib, 0, #bia.quiz)
-							dk.license.total = #bia.quiz
-							dk.license.state = "\65\110\115\119\101\114\105\110\103"
-							dk.license.detail = "\65\110\115\119\101\114\105\110\103\32\113\117\101\115\116\105\111\110\32" .. tostring(dk.license.question) .. "/" .. tostring(dk.license.total)
-							if bie ~= bhy or os.clock() - bhz > ((1.8 * 5) / 5) then
-								bhy = bie
-								bhz = os.clock()
-								local bif, big = pcall(function()
-									bhj.get("\84\114\97\100\101\65\80\73\47\65\110\115\119\101\114\81\117\105\122\81\117\101\115\116\105\111\110"):FireServer(bid)
+					local bht = ban("\116\114\97\100\101\95\108\105\99\101\110\115\101\95\113\117\105\122\95\109\97\110\97\103\101\114")
+					if type(bht) == "\116\97\98\108\101" and type(bht.quiz) == "\116\97\98\108\101" and #bht.quiz > 0 then
+						local bhu = tonumber(bht.question_index) or 1
+						local bhv = bht.quiz[bhu] or bht.quiz[bhu + 1] or bht.quiz[#bht.quiz]
+						if type(bhv) == "\116\97\98\108\101" and bhv.answer ~= nil then
+							local bhw = tostring(bhv.answer)
+							local bhx = tostring(bhu) .. ":" .. bhw
+							dv.license.question = math.clamp(bhu, 0, #bht.quiz)
+							dv.license.total = #bht.quiz
+							dv.license.state = "\65\110\115\119\101\114\105\110\103"
+							dv.license.detail = "\65\110\115\119\101\114\105\110\103\32\113\117\101\115\116\105\111\110\32" .. tostring(dv.license.question) .. "/" .. tostring(dv.license.total)
+							if bhx ~= bhr or os.clock() - bhs > ((1.8 * 2) / 2) then
+								bhr = bhx
+								bhs = os.clock()
+								local bhy, bhz = pcall(function()
+									bhc.get("\84\114\97\100\101\65\80\73\47\65\110\115\119\101\114\81\117\105\122\81\117\101\115\116\105\111\110"):FireServer(bhw)
 								end)
-								if not bif then
-									dk.license.detail = "\65\110\115\119\101\114\32\102\97\105\108\101\100\58\32" .. tostring(big)
+								if not bhy then
+									dv.license.detail = "\65\110\115\119\101\114\32\102\97\105\108\101\100\58\32" .. tostring(bhz)
 								end
 							end
 						end
-					elseif os.clock() - bhw > ((2.5 * 2) / 2) then
-						bhw = os.clock()
-						dk.license.state = "\81\117\105\122"
-						dk.license.detail = "\79\112\101\110\105\110\103\32\113\117\105\122"
+					elseif os.clock() - bhp > ((2.5 * 10) / 10) then
+						bhp = os.clock()
+						dv.license.state = "\81\117\105\122"
+						dv.license.detail = "\79\112\101\110\105\110\103\32\113\117\105\122"
 						pcall(function()
-							bhj.get("\84\114\97\100\101\65\80\73\47\66\101\103\105\110\81\117\105\122"):FireServer()
+							bhc.get("\84\114\97\100\101\65\80\73\47\66\101\103\105\110\81\117\105\122"):FireServer()
 						end)
 					end
-					task.wait(((0.3 * 4) / 4))
+					task.wait(((0.3 * 10) / 10))
 				end
-				if bhk() then
+				if bhd() then
 					return
 				end
-				if not bad() then
+				if not bar() then
 					error("\84\114\97\100\101\32\108\105\99\101\110\115\101\32\110\111\116\32\103\114\97\110\116\101\100\32\105\110\32\116\105\109\101")
 				end
-				dk.license.licensed = (not not true)
-				dk.license.state = "\76\105\99\101\110\115\101\100"
-				dk.license.detail = "\84\114\97\100\101\32\108\105\99\101\110\115\101\32\111\119\110\101\100"
-				task.wait(((0.5 * 5) / 5))
-				ek = "\72\111\109\101"
-				ee("\84\114\97\100\105\110\103\32\108\105\99\101\110\115\101", "\84\114\97\100\105\110\103\32\108\105\99\101\110\115\101\32\97\99\113\117\105\114\101\100", bit32.bxor(bit32.bxor(7394956, 1515870810), 1515870810))
+				dv.license.licensed = (not not true)
+				dv.license.state = "\76\105\99\101\110\115\101\100"
+				dv.license.detail = "\84\114\97\100\101\32\108\105\99\101\110\115\101\32\111\119\110\101\100"
+				task.wait(((0.5 * 2) / 2))
+				eu = "\72\111\109\101"
+				eo("\84\114\97\100\105\110\103\32\108\105\99\101\110\115\101", "\84\114\97\100\105\110\103\32\108\105\99\101\110\115\101\32\97\99\113\117\105\114\101\100", bit32.bxor(bit32.bxor(7394956, 1515870810), 1515870810))
 			end, debug.traceback)
-			azl.licenseRunning = (not true)
-			if not bhg then
-				azl.licenseRetryAt = os.clock()
-				dk.license.licensed = bad()
-				if not dk.license.licensed then
-					dk.license.state = "\82\101\116\114\121\105\110\103"
-					local bih = tostring(bhh):match("\40\91\94\10\93\43\41") or "\76\105\99\101\110\115\101\32\113\117\105\122\32\102\97\105\108\101\100"
-					dk.license.detail = bih
+			azz.licenseRunning = (1 == 0)
+			if not bgz then
+				azz.licenseRetryAt = os.clock()
+				dv.license.licensed = bar()
+				if not dv.license.licensed then
+					dv.license.state = "\82\101\116\114\121\105\110\103"
+					local bia = tostring(bha):match("\40\91\94\10\93\43\41") or "\76\105\99\101\110\115\101\32\113\117\105\122\32\102\97\105\108\101\100"
+					dv.license.detail = bia
 				end
-				db("\108\105\99\101\110\115\101", "\80\97\119\98\111\111\107\32\108\105\99\101\110\115\101\32\97\117\116\111\109\97\116\105\111\110\32\102\97\105\108\101\100\58\32" .. tostring(bhh), bit32.bxor(bit32.bxor(10, 1515870810), 1515870810))
+				dd("\108\105\99\101\110\115\101", "\80\97\119\98\111\111\107\32\108\105\99\101\110\115\101\32\97\117\116\111\109\97\116\105\111\110\32\102\97\105\108\101\100\58\32" .. tostring(bha), (-317 + 327))
 			end
 		end)
 	end
-	local function bii()
-		local bij = bad()
-		if bij then
-			if azl.licenseRunning then
-				azl.licenseCancel = (not not true)
+	local function bib()
+		local bic = bar()
+		if bic then
+			if azz.licenseRunning then
+				azz.licenseCancel = (not false)
 			end
-			dk.license.licensed = (not false)
-			if dk.license.state ~= "\76\105\99\101\110\115\101\100" then
-				dk.license.state = "\76\105\99\101\110\115\101\100"
-				dk.license.detail = "\84\114\97\100\101\32\108\105\99\101\110\115\101\32\111\119\110\101\100"
-			end
-			return
-		end
-		dk.license.licensed = (not not false)
-		if azl.licenseRunning then
-			if not et:Get() then
-				azl.licenseCancel = (1 == 1)
+			dv.license.licensed = (not false)
+			if dv.license.state ~= "\76\105\99\101\110\115\101\100" then
+				dv.license.state = "\76\105\99\101\110\115\101\100"
+				dv.license.detail = "\84\114\97\100\101\32\108\105\99\101\110\115\101\32\111\119\110\101\100"
 			end
 			return
 		end
-		if not et:Get() then
-			dk.license.state = "\77\105\115\115\105\110\103"
-			dk.license.detail = "\69\110\97\98\108\101\32\97\117\116\111\32\116\114\97\100\105\110\103\32\108\105\99\101\110\115\101"
+		dv.license.licensed = (1 == 0)
+		if azz.licenseRunning then
+			if not fd:Get() then
+				azz.licenseCancel = (not not true)
+			end
 			return
 		end
-		if os.clock() - (azl.licenseRetryAt or 0) < bit32.bxor(bit32.bxor(12, 1515870810), 1515870810) then
+		if not fd:Get() then
+			dv.license.state = "\77\105\115\115\105\110\103"
+			dv.license.detail = "\69\110\97\98\108\101\32\97\117\116\111\32\116\114\97\100\105\110\103\32\108\105\99\101\110\115\101"
 			return
 		end
-		bhf()
+		if os.clock() - (azz.licenseRetryAt or 0) < bit32.bxor(bit32.bxor(12, 1515870810), 1515870810) then
+			return
+		end
+		bgy()
 	end
-	local function bik(bil, bim)
-		local bin = bak()
-		return cb and eu:Get() and dk.license.licensed and bin.leaderUserId == bil and bin.tradeRound == bim
+	local function bid(bie, bif)
+		local big = bay()
+		return cb and fe:Get() and dv.license.licensed and big.leaderUserId == bie and big.tradeRound == bif
 	end
-	local function bio(bip)
-		if azl.donorRunning then
+	local function bih(bii)
+		if azz.donorRunning then
 			return
 		end
-		local biq = bip.leaderUserId
-		local bir = bip.tradeRound
-		if biq <= 0 or biq == b.UserId then
+		local bij = bii.leaderUserId
+		local bik = bii.tradeRound
+		if bij <= 0 or bij == b.UserId then
 			return
 		end
-		if azl.donorDoneRound == bir and azl.donorDoneLeader == biq then
+		if azz.donorDoneRound == bik and azz.donorDoneLeader == bij then
 			return
 		end
-		azl.donorRunning = (not false)
+		azz.donorRunning = (not false)
 		task.spawn(function()
-			local bis = (not true)
-			local bit, biu = xpcall(function()
-				local biv = azq()
-				local biw = biv.router
-				if not biw then
+			local bil = (not true)
+			local bim, bin = xpcall(function()
+				local bio = bae()
+				local bip = bio.router
+				if not bip then
 					error("\82\111\117\116\101\114\67\108\105\101\110\116\32\117\110\97\118\97\105\108\97\98\108\101")
 				end
-				local bix = {
+				local biq = {
 					batches = 0,
 					given = 0,
 				}
-				local biy = {}
-				dk.trade.role = "\68\111\110\111\114"
-				dk.trade.round = bir
-				dk.trade.done = (1 == 0)
-				dk.trade.donor = bip.leaderName or ""
-				dk.trade.batches = 0
-				dk.trade.given = 0
+				local bir = {}
+				dv.trade.role = "\68\111\110\111\114"
+				dv.trade.round = bik
+				dv.trade.done = (1 == 0)
+				dv.trade.donor = bii.leaderName or ""
+				dv.trade.batches = 0
+				dv.trade.given = 0
 				task.wait(1)
-				local biz = 0
-				while bik(biq, bir) do
-					local bja = bak()
-					if bja.tradeTurnUserId ~= b.UserId then
-						dk.trade.state = "\87\97\105\116\105\110\103"
-						dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\114\97\100\101\32\116\117\114\110"
+				local bis = 0
+				while bid(bij, bik) do
+					local bit = bay()
+					if bit.tradeTurnUserId ~= b.UserId then
+						dv.trade.state = "\87\97\105\116\105\110\103"
+						dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\114\97\100\101\32\116\117\114\110"
 						break
 					end
-					local bjb = bci()
-					local bjc = bja.tradeSelected
-					local bjd = bja.tradeSelectionActive == (1 == 1)
-					local bje = {}
-					for _, bjf in ipairs(bjb) do
-						local bjg = tostring(bjf.unique)
-						if not biy[bjg] and (not bjd or (type(bjc) == "\116\97\98\108\101" and bjc[bjg] == (not not true))) then
-							bje[#bje + 1] = bjf
+					local biu = bcw()
+					local biv = bit.tradeSelected
+					local biw = bit.tradeSelectionActive == (not not true)
+					local bix = {}
+					for _, biy in ipairs(biu) do
+						local biz = tostring(biy.unique)
+						if not bir[biz] and (not biw or (type(biv) == "\116\97\98\108\101" and biv[biz] == (not not true))) then
+							bix[#bix + 1] = biy
 						end
 					end
-					bjb = bje
-					dk.trade.remaining = #bjb
-					if #bjb == 0 then
-						azl.donorDoneRound = bir
-						azl.donorDoneLeader = biq
-						dk.trade.state = "\68\111\110\101"
-						dk.trade.detail = bjd and "\83\101\108\101\99\116\101\100\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116" or "\65\108\108\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116"
-						dk.trade.done = (1 == 1)
-						dk.trade.round = bir
-						bis = (not not true)
+					biu = bix
+					dv.trade.remaining = #biu
+					if #biu == 0 then
+						azz.donorDoneRound = bik
+						azz.donorDoneLeader = bij
+						dv.trade.state = "\68\111\110\101"
+						dv.trade.detail = biw and "\83\101\108\101\99\116\101\100\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116" or "\65\108\108\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116"
+						dv.trade.done = (not false)
+						dv.trade.round = bik
+						bil = (not not true)
 						return
 					end
-					local bjh = math.max(1, math.min(bit32.bxor(bit32.bxor(18, 1515870810), 1515870810), tonumber(bja.tradeSlotLimit) or (544 - 526)))
-					local bji = {}
-					for bjj = 1, math.min(bjh, #bjb) do
-						bji[bjj] = bjb[bjj]
+					local bja = math.max(1, math.min((755 - 737), tonumber(bit.tradeSlotLimit) or bit32.bxor(bit32.bxor(18, 1515870810), 1515870810)))
+					local bjb = {}
+					for bjc = 1, math.min(bja, #biu) do
+						bjb[bjc] = biu[bjc]
 					end
-					dk.trade.state = "\82\101\113\117\101\115\116\105\110\103"
-					dk.trade.detail = "\82\101\113\117\101\115\116\105\110\103\32\116\114\97\100\101\32\119\105\116\104\32" .. tostring(bip.leaderName ~= "" and bip.leaderName or "\108\101\97\100\101\114")
-					local bjk = azm:GetPlayerByUserId(biq)
-					if not bjk then
-						biz += 1
-						dk.trade.state = "\87\97\105\116\105\110\103"
-						dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\108\101\97\100\101\114\32\116\111\32\106\111\105\110"
-						if biz > (-401 + 409) then
+					dv.trade.state = "\82\101\113\117\101\115\116\105\110\103"
+					dv.trade.detail = "\82\101\113\117\101\115\116\105\110\103\32\116\114\97\100\101\32\119\105\116\104\32" .. tostring(bii.leaderName ~= "" and bii.leaderName or "\108\101\97\100\101\114")
+					local bjd = baa:GetPlayerByUserId(bij)
+					if not bjd then
+						bis += 1
+						dv.trade.state = "\87\97\105\116\105\110\103"
+						dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\108\101\97\100\101\114\32\116\111\32\106\111\105\110"
+						if bis > (106 - 98) then
 							error("\76\101\97\100\101\114\32\110\111\116\32\97\118\97\105\108\97\98\108\101")
-						end
-						task.wait((459 - 457))
-						continue
-					end
-					local bjl, bjm = pcall(function()
-						biw.get("\84\114\97\100\101\65\80\73\47\83\101\110\100\84\114\97\100\101\82\101\113\117\101\115\116"):FireServer(bjk)
-					end)
-					if not bjl then
-						biz += 1
-						dk.trade.state = "\82\101\116\114\121\105\110\103"
-						dk.trade.detail = "\84\114\97\100\101\32\114\101\113\117\101\115\116\32\102\97\105\108\101\100\58\32" .. tostring(bjm)
-						if biz > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
-							error("\84\114\97\100\101\32\114\101\113\117\101\115\116\32\102\97\105\108\101\100")
 						end
 						task.wait(bit32.bxor(bit32.bxor(2, 1515870810), 1515870810))
 						continue
 					end
-					local bjn = nil
-					local bjo = os.clock()
-					while os.clock() - bjo < (-771 + 781) do
-						if not bik(biq, bir) then
+					local bje, bjf = pcall(function()
+						bip.get("\84\114\97\100\101\65\80\73\47\83\101\110\100\84\114\97\100\101\82\101\113\117\101\115\116"):FireServer(bjd)
+					end)
+					if not bje then
+						bis += 1
+						dv.trade.state = "\82\101\116\114\121\105\110\103"
+						dv.trade.detail = "\84\114\97\100\101\32\114\101\113\117\101\115\116\32\102\97\105\108\101\100\58\32" .. tostring(bjf)
+						if bis > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
+							error("\84\114\97\100\101\32\114\101\113\117\101\115\116\32\102\97\105\108\101\100")
+						end
+						task.wait((-708 + 710))
+						continue
+					end
+					local bjg = nil
+					local bjh = os.clock()
+					while os.clock() - bjh < (745 - 735) do
+						if not bid(bij, bik) then
 							return
 						end
-						local bjp = azz("\116\114\97\100\101")
-						if type(bjp) == "\116\97\98\108\101" then
-							local bjq = bjp.sender == b or bjp.sender == b.UserId
-							local bjr = bjp.recipient == b or bjp.recipient == b.UserId
-							if bjq or bjr then
-								bjn = bjp
+						local bji = ban("\116\114\97\100\101")
+						if type(bji) == "\116\97\98\108\101" then
+							local bjj = bji.sender == b or bji.sender == b.UserId
+							local bjk = bji.recipient == b or bji.recipient == b.UserId
+							if bjj or bjk then
+								bjg = bji
 								break
 							end
 						end
-						task.wait(((0.15 * 4) / 4))
+						task.wait(((0.15 * 5) / 5))
 					end
-					if not bjn then
-						biz += 1
-						dk.trade.state = "\82\101\116\114\121\105\110\103"
-						dk.trade.detail = "\76\101\97\100\101\114\32\100\105\100\32\110\111\116\32\97\99\99\101\112\116\32\121\101\116\32\40" .. tostring(biz) .. "\47\56\41"
-						if biz > (-365 + 373) then
+					if not bjg then
+						bis += 1
+						dv.trade.state = "\82\101\116\114\121\105\110\103"
+						dv.trade.detail = "\76\101\97\100\101\114\32\100\105\100\32\110\111\116\32\97\99\99\101\112\116\32\121\101\116\32\40" .. tostring(bis) .. "\47\56\41"
+						if bis > (875 - 867) then
 							error("\76\101\97\100\101\114\32\100\105\100\32\110\111\116\32\97\99\99\101\112\116\32\116\114\97\100\101")
 						end
-						task.wait(((2.5 * 4) / 4))
+						task.wait(((2.5 * 5) / 5))
 						continue
 					end
-					local bjs, bjt, bju = bbq(bjn)
-					local bjv = 0
-					if bju ~= nil then
-						if type(bju) == "\110\117\109\98\101\114" then
-							bjv = bju
+					local bjl, bjm, bjn = bce(bjg)
+					local bjo = 0
+					if bjn ~= nil then
+						if type(bjn) == "\110\117\109\98\101\114" then
+							bjo = bjn
 						else
-							local bjw, bjx = pcall(function()
-								return bju.UserId
+							local bjp, bjq = pcall(function()
+								return bjn.UserId
 							end)
-							if bjw then
-								bjv = tonumber(bjx) or 0
+							if bjp then
+								bjo = tonumber(bjq) or 0
 							end
 						end
 					end
-					if bjv > 0 and bjv ~= biq then
+					if bjo > 0 and bjo ~= bij then
 						pcall(function()
-							biw.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+							bip.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 						end)
 						task.wait(1)
 						continue
 					end
-					dk.trade.state = "\84\114\97\100\105\110\103"
-					dk.trade.detail = "\79\102\102\101\114\105\110\103\32" .. tostring(#bji) .. "\32\105\116\101\109\115"
-					for _, bjy in ipairs(bji) do
-						if not bik(biq, bir) then
+					dv.trade.state = "\84\114\97\100\105\110\103"
+					dv.trade.detail = "\79\102\102\101\114\105\110\103\32" .. tostring(#bjb) .. "\32\105\116\101\109\115"
+					for _, bjr in ipairs(bjb) do
+						if not bid(bij, bik) then
 							return
 						end
 						pcall(function()
-							biw.get("\84\114\97\100\101\65\80\73\47\65\100\100\73\116\101\109\84\111\79\102\102\101\114"):FireServer(bjy.unique)
+							bip.get("\84\114\97\100\101\65\80\73\47\65\100\100\73\116\101\109\84\111\79\102\102\101\114"):FireServer(bjr.unique)
 						end)
 						task.wait(((0.06 * 5) / 5))
 					end
-					local bjz = os.clock()
-					local bka = 0
-					while os.clock() - bjz < (-911 + 916) do
-						if not bik(biq, bir) then
+					local bjs = os.clock()
+					local bjt = 0
+					while os.clock() - bjs < (-450 + 455) do
+						if not bid(bij, bik) then
 							return
 						end
-						local bkb = azz("\116\114\97\100\101")
-						if type(bkb) ~= "\116\97\98\108\101" then
+						local bju = ban("\116\114\97\100\101")
+						if type(bju) ~= "\116\97\98\108\101" then
 							break
 						end
-						bjs, bjt = bbq(bkb)
-						bka = bjs and #(bjs.items or {}) or 0
-						if bka >= #bji then
+						bjl, bjm = bce(bju)
+						bjt = bjl and #(bjl.items or {}) or 0
+						if bjt >= #bjb then
 							break
 						end
-						task.wait(((0.1 * 4) / 4))
+						task.wait(((0.1 * 2) / 2))
 					end
-					if type(azz("\116\114\97\100\101")) ~= "\116\97\98\108\101" then
-						biz += 1
+					if type(ban("\116\114\97\100\101")) ~= "\116\97\98\108\101" then
+						bis += 1
 						task.wait(1)
 						continue
 					end
-					if bka <= 0 then
+					if bjt <= 0 then
 						pcall(function()
-							biw.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+							bip.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 						end)
-						biz += 1
-						task.wait(((1.5 * 2) / 2))
+						bis += 1
+						task.wait(((1.5 * 10) / 10))
 						continue
 					end
-					local bkc = azz("\116\114\97\100\101")
-					local bkd = os.clock()
-					local bke = 0
-					while os.clock() - bkd < bit32.bxor(bit32.bxor(16, 1515870810), 1515870810) do
-						if not bik(biq, bir) then
+					local bjv = ban("\116\114\97\100\101")
+					local bjw = os.clock()
+					local bjx = 0
+					while os.clock() - bjw < (318 - 302) do
+						if not bid(bij, bik) then
 							return
 						end
-						bkc = azz("\116\114\97\100\101")
-						if type(bkc) ~= "\116\97\98\108\101" then
+						bjv = ban("\116\114\97\100\101")
+						if type(bjv) ~= "\116\97\98\108\101" then
 							break
 						end
-						if bkc.current_stage == "\99\111\110\102\105\114\109\97\116\105\111\110" then
+						if bjv.current_stage == "\99\111\110\102\105\114\109\97\116\105\111\110" then
 							break
 						end
-						bjs, bjt = bbq(bkc)
-						if bjs and bjs.negotiated ~= (1 == 1) and os.clock() - bke > 1 and bbw("\110\101\103\111\116\105\97\116\101") then
-							bke = os.clock()
+						bjl, bjm = bce(bjv)
+						if bjl and bjl.negotiated ~= (1 == 1) and os.clock() - bjx > 1 and bck("\110\101\103\111\116\105\97\116\101") then
+							bjx = os.clock()
 							pcall(function()
-								biw.get("\84\114\97\100\101\65\80\73\47\65\99\99\101\112\116\78\101\103\111\116\105\97\116\105\111\110"):FireServer()
+								bip.get("\84\114\97\100\101\65\80\73\47\65\99\99\101\112\116\78\101\103\111\116\105\97\116\105\111\110"):FireServer()
 							end)
 						end
 						task.wait(((0.2 * 4) / 4))
 					end
-					bkc = azz("\116\114\97\100\101")
-					if type(bkc) ~= "\116\97\98\108\101" then
-						biz += 1
+					bjv = ban("\116\114\97\100\101")
+					if type(bjv) ~= "\116\97\98\108\101" then
+						bis += 1
 						task.wait(1)
 						continue
 					end
-					local bkf = os.clock()
-					local bkg = 0
-					local bkh = (not not false)
-					while os.clock() - bkf < bit32.bxor(bit32.bxor(18, 1515870810), 1515870810) do
-						bkc = azz("\116\114\97\100\101")
-						if type(bkc) ~= "\116\97\98\108\101" then
-							bkh = (not not true)
+					local bjy = os.clock()
+					local bjz = 0
+					local bka = (1 == 0)
+					while os.clock() - bjy < (-252 + 270) do
+						bjv = ban("\116\114\97\100\101")
+						if type(bjv) ~= "\116\97\98\108\101" then
+							bka = (not not true)
 							break
 						end
-						if not bik(biq, bir) then
+						if not bid(bij, bik) then
 							return
 						end
-						if bkc.current_stage == "\99\111\110\102\105\114\109\97\116\105\111\110" then
-							bjs, bjt = bbq(bkc)
-							if bjs and bjs.confirmed ~= (not not true) and os.clock() - bkg > 1 and bbw("\99\111\110\102\105\114\109") then
-								bkg = os.clock()
+						if bjv.current_stage == "\99\111\110\102\105\114\109\97\116\105\111\110" then
+							bjl, bjm = bce(bjv)
+							if bjl and bjl.confirmed ~= (1 == 1) and os.clock() - bjz > 1 and bck("\99\111\110\102\105\114\109") then
+								bjz = os.clock()
 								pcall(function()
-									biw.get("\84\114\97\100\101\65\80\73\47\67\111\110\102\105\114\109\84\114\97\100\101"):FireServer()
+									bip.get("\84\114\97\100\101\65\80\73\47\67\111\110\102\105\114\109\84\114\97\100\101"):FireServer()
 								end)
 							end
 						end
-						task.wait(((0.2 * 2) / 2))
+						task.wait(((0.2 * 4) / 4))
 					end
-					if bkh then
-						for _, bki in ipairs(bji) do
-							biy[tostring(bki.unique)] = (not false)
+					if bka then
+						for _, bkb in ipairs(bjb) do
+							bir[tostring(bkb.unique)] = (not false)
 						end
-						bix.batches += 1
-						bix.given += bka
-						dk.trade.batches = bix.batches
-						dk.trade.given = bix.given
-						biz = 0
-						task.wait(((0.45 * 2) / 2))
+						biq.batches += 1
+						biq.given += bjt
+						dv.trade.batches = biq.batches
+						dv.trade.given = biq.given
+						bis = 0
+						task.wait(((0.45 * 4) / 4))
 					else
-						biz += 1
+						bis += 1
 						pcall(function()
-							biw.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+							bip.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 						end)
-						if biz > (395 - 387) then
+						if bis > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
 							error("\84\114\97\100\101\32\99\111\110\102\105\114\109\97\116\105\111\110\32\102\97\105\108\101\100")
 						end
-						task.wait(((1.5 * 2) / 2))
+						task.wait(((1.5 * 10) / 10))
 					end
 				end
 			end, debug.traceback)
-			azl.donorRunning = (not not false)
-			if not bis then
-				local bkj = azz("\116\114\97\100\101")
-				if type(bkj) == "\116\97\98\108\101" then
-					local _, _, bkk = bbq(bkj)
-					local bkl = 0
-					if type(bkk) == "\110\117\109\98\101\114" then
-						bkl = bkk
-					elseif bkk ~= nil then
-						local bkm, bkn = pcall(function()
-							return bkk.UserId
+			azz.donorRunning = (not not false)
+			if not bil then
+				local bkc = ban("\116\114\97\100\101")
+				if type(bkc) == "\116\97\98\108\101" then
+					local _, _, bkd = bce(bkc)
+					local bke = 0
+					if type(bkd) == "\110\117\109\98\101\114" then
+						bke = bkd
+					elseif bkd ~= nil then
+						local bkf, bkg = pcall(function()
+							return bkd.UserId
 						end)
-						if bkm then
-							bkl = tonumber(bkn) or 0
+						if bkf then
+							bke = tonumber(bkg) or 0
 						end
 					end
-					if bkl == biq or bkl == 0 then
+					if bke == bij or bke == 0 then
 						pcall(function()
-							local bko = azq().router
-							if bko then
-								bko.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+							local bkh = bae().router
+							if bkh then
+								bkh.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 							end
 						end)
 					end
 				end
 			end
-			if not bit then
-				azl.donorLastErrorAt = os.clock()
-				dk.trade.state = "\69\114\114\111\114"
-				local bkp = tostring(biu):match("\40\91\94\10\93\43\41") or "\84\114\97\100\101\32\102\97\105\108\101\100"
-				dk.trade.detail = bkp
-				db("\100\111\110\111\114\84\114\97\100\101", "\80\97\119\98\111\111\107\32\103\105\118\101\45\97\108\108\32\102\97\105\108\101\100\58\32" .. tostring(biu), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
+			if not bim then
+				azz.donorLastErrorAt = os.clock()
+				dv.trade.state = "\69\114\114\111\114"
+				local bki = tostring(bin):match("\40\91\94\10\93\43\41") or "\84\114\97\100\101\32\102\97\105\108\101\100"
+				dv.trade.detail = bki
+				dd("\100\111\110\111\114\84\114\97\100\101", "\80\97\119\98\111\111\107\32\103\105\118\101\45\97\108\108\32\102\97\105\108\101\100\58\32" .. tostring(bin), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
 			end
 		end)
 	end
-	local function bkq()
-		local bkr = bak()
-		local bks = eu:Get()
-		local bkt = azz("\116\114\97\100\101")
-		local bku = type(bkt) == "\116\97\98\108\101"
-		local bkv = bbe(bkr)
-		local bkw = azl.donorRunning == (not false)
-		dk.trade.role = bkv and "\76\101\97\100\101\114" or "\68\111\110\111\114"
-		dk.trade.round = bkr.tradeRound or 0
-		bcc(bks and not bkv)
-		if not bks then
-			if not bkw and not bku then
-				dk.trade.state = "\73\100\108\101"
-				dk.trade.detail = "\65\117\116\111\32\103\105\118\101\45\97\108\108\32\111\102\102"
+	local function bkj()
+		local bkk = bay()
+		local bkl = fe:Get()
+		local bkm = ban("\116\114\97\100\101")
+		local bkn = type(bkm) == "\116\97\98\108\101"
+		local bko = bbs(bkk)
+		local bkp = azz.donorRunning == (1 == 1)
+		local bkq = 0
+		if bkn then
+			local _, _, bkr = bce(bkm)
+			if type(bkr) == "\110\117\109\98\101\114" then
+				bkq = bkr
+			elseif bkr ~= nil then
+				local bks, bkt = pcall(function()
+					return bkr.UserId
+				end)
+				if bks then
+					bkq = tonumber(bkt) or 0
+				end
 			end
-			azl.tradeBusy = bkw or bku
+		end
+		local bku = (not not false)
+		if bkl and not bko and bkk.leaderUserId > 0 then
+			if bkp then
+				bku = not bkn or bkq == bkk.leaderUserId
+			elseif bkn and bkq == bkk.leaderUserId then
+				bku = (1 == 1)
+			end
+		end
+		dv.trade.role = bko and "\76\101\97\100\101\114" or "\68\111\110\111\114"
+		dv.trade.round = bkk.tradeRound or 0
+		bcq(bku)
+		if not bkl then
+			if not bkp and not bkn then
+				dv.trade.state = "\73\100\108\101"
+				dv.trade.detail = "\65\117\116\111\32\103\105\118\101\45\97\108\108\32\111\102\102"
+			end
+			azz.tradeBusy = bkp or bkn
 			return
 		end
-		if not dk.license.licensed then
-			dk.trade.state = "\76\105\99\101\110\115\101"
-			dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\114\97\100\105\110\103\32\108\105\99\101\110\115\101"
-			azl.tradeBusy = bkv or bkw or bku
+		if not dv.license.licensed then
+			dv.trade.state = "\76\105\99\101\110\115\101"
+			dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\114\97\100\105\110\103\32\108\105\99\101\110\115\101"
+			azz.tradeBusy = bko or bkp or bkn
 			return
 		end
-		if bkr.leaderUserId <= 0 then
-			dk.trade.state = "\78\111\32\108\101\97\100\101\114"
-			dk.trade.detail = "\83\101\108\101\99\116\32\97\32\108\101\97\100\101\114\32\105\110\32\116\104\101\32\86\76\79\78\69\32\112\97\110\101\108"
-			azl.tradeBusy = bkw or bku
+		if bkk.leaderUserId <= 0 then
+			dv.trade.state = "\78\111\32\108\101\97\100\101\114"
+			dv.trade.detail = "\83\101\108\101\99\116\32\97\32\108\101\97\100\101\114\32\105\110\32\116\104\101\32\86\76\79\78\69\32\112\97\110\101\108"
+			azz.tradeBusy = bkp or bkn
 			return
 		end
-		if bkv then
-			azl.tradeBusy = (not false)
-			dk.trade.donor = ""
-			if bku then
-				local bkx, bky, bkz = bbq(bkt)
-				local bla = bbl(bkz)
-				local blb = bbg(bla, bkr)
-				if not blb then
+		if bko then
+			azz.tradeBusy = (not false)
+			dv.trade.donor = ""
+			if bkn then
+				local bkv, bkw, bkx = bce(bkm)
+				local bky = bbz(bkx)
+				local bkz = bbu(bky, bkk)
+				if not bkz then
 					pcall(function()
-						local blc = azq().router
-						if blc then
-							blc.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+						local bla = bae().router
+						if bla then
+							bla.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 						end
 					end)
-					dk.trade.state = "\76\101\97\100\101\114"
-					dk.trade.detail = "\68\101\99\108\105\110\101\100\32\117\110\107\110\111\119\110\32\116\114\97\100\101\32\114\101\113\117\101\115\116"
+					dv.trade.state = "\76\101\97\100\101\114"
+					dv.trade.detail = "\68\101\99\108\105\110\101\100\32\117\110\107\110\111\119\110\32\116\114\97\100\101\32\114\101\113\117\101\115\116"
 					return
 				end
-				local bld = tostring(bkt.current_stage or "\110\101\103\111\116\105\97\116\105\111\110")
-				local ble = bky and #(bky.items or {}) or 0
-				dk.trade.donor = bla
-				if bld == "\110\101\103\111\116\105\97\116\105\111\110" then
-					dk.trade.state = "\82\101\99\101\105\118\105\110\103"
-					dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32" .. (bla ~= "" and bla or "\100\111\110\111\114") .. "\39\115\32\105\116\101\109\115"
-					if ble > 0 and bky and bky.negotiated == (1 == 1) and bkx and bkx.negotiated ~= (not not true) and bbw("\110\101\103\111\116\105\97\116\101") then
+				local blb = tostring(bkm.current_stage or "\110\101\103\111\116\105\97\116\105\111\110")
+				local blc = bkw and #(bkw.items or {}) or 0
+				dv.trade.donor = bky
+				if blb == "\110\101\103\111\116\105\97\116\105\111\110" then
+					dv.trade.state = "\82\101\99\101\105\118\105\110\103"
+					dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32" .. (bky ~= "" and bky or "\100\111\110\111\114") .. "\39\115\32\105\116\101\109\115"
+					if blc > 0 and bkw and bkw.negotiated == (not not true) and bkv and bkv.negotiated ~= (1 == 1) and bck("\110\101\103\111\116\105\97\116\101") then
 						pcall(function()
-							local blf = azq().router
-							if blf then
-								blf.get("\84\114\97\100\101\65\80\73\47\65\99\99\101\112\116\78\101\103\111\116\105\97\116\105\111\110"):FireServer()
+							local bld = bae().router
+							if bld then
+								bld.get("\84\114\97\100\101\65\80\73\47\65\99\99\101\112\116\78\101\103\111\116\105\97\116\105\111\110"):FireServer()
 							end
 						end)
-						dk.trade.detail = "\65\99\99\101\112\116\101\100\32" .. tostring(ble) .. "\32\105\116\101\109\115\32\102\114\111\109\32" .. (bla ~= "" and bla or "\100\111\110\111\114")
+						dv.trade.detail = "\65\99\99\101\112\116\101\100\32" .. tostring(blc) .. "\32\105\116\101\109\115\32\102\114\111\109\32" .. (bky ~= "" and bky or "\100\111\110\111\114")
 					end
-				elseif bld == "\99\111\110\102\105\114\109\97\116\105\111\110" then
-					dk.trade.state = "\82\101\99\101\105\118\105\110\103"
-					dk.trade.detail = "\67\111\110\102\105\114\109\105\110\103\32\116\114\97\100\101\32\119\105\116\104\32" .. (bla ~= "" and bla or "\100\111\110\111\114")
-					if bkx and bkx.confirmed ~= (not not true) and bbw("\99\111\110\102\105\114\109") then
+				elseif blb == "\99\111\110\102\105\114\109\97\116\105\111\110" then
+					dv.trade.state = "\82\101\99\101\105\118\105\110\103"
+					dv.trade.detail = "\67\111\110\102\105\114\109\105\110\103\32\116\114\97\100\101\32\119\105\116\104\32" .. (bky ~= "" and bky or "\100\111\110\111\114")
+					if bkv and bkv.confirmed ~= (not not true) and bck("\99\111\110\102\105\114\109") then
 						pcall(function()
-							local blg = azq().router
-							if blg then
-								blg.get("\84\114\97\100\101\65\80\73\47\67\111\110\102\105\114\109\84\114\97\100\101"):FireServer()
+							local ble = bae().router
+							if ble then
+								ble.get("\84\114\97\100\101\65\80\73\47\67\111\110\102\105\114\109\84\114\97\100\101"):FireServer()
 							end
 						end)
 					end
 				end
 			else
-				dk.trade.state = "\76\101\97\100\101\114"
-				dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\100\111\110\111\114\32\116\114\97\100\101\115"
-				dk.trade.done = (not true)
+				dv.trade.state = "\76\101\97\100\101\114"
+				dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\100\111\110\111\114\32\116\114\97\100\101\115"
+				dv.trade.done = (1 == 0)
 			end
 		else
-			if bkw then
-				azl.tradeBusy = (not not true)
+			if bkp then
+				azz.tradeBusy = (not not true)
 				return
 			end
-			if azl.donorDoneRound == bkr.tradeRound and azl.donorDoneLeader == bkr.leaderUserId then
-				dk.trade.state = "\68\111\110\101"
-				dk.trade.detail = "\65\108\108\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116"
-				dk.trade.done = (1 == 1)
-				azl.tradeBusy = (not not false)
+			if azz.donorDoneRound == bkk.tradeRound and azz.donorDoneLeader == bkk.leaderUserId then
+				dv.trade.state = "\68\111\110\101"
+				dv.trade.detail = "\65\108\108\32\116\114\97\100\101\97\98\108\101\32\105\116\101\109\115\32\115\101\110\116"
+				dv.trade.done = (not not true)
+				azz.tradeBusy = (1 == 0)
 				return
 			end
-			if bkr.tradeTurnUserId == b.UserId then
-				azl.tradeBusy = (not false)
-				bio(bkr)
+			if bkk.tradeTurnUserId == b.UserId then
+				azz.tradeBusy = (not not true)
+				bih(bkk)
 			else
-				if not bku then
-					dk.trade.state = "\87\97\105\116\105\110\103"
-					dk.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\117\114\110\32\40\108\101\97\100\101\114\58\32" .. (bkr.leaderName ~= "" and bkr.leaderName or tostring(bkr.leaderUserId)) .. ")"
-					dk.trade.done = (not true)
+				if not bkn then
+					dv.trade.state = "\87\97\105\116\105\110\103"
+					dv.trade.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\116\117\114\110\32\40\108\101\97\100\101\114\58\32" .. (bkk.leaderName ~= "" and bkk.leaderName or tostring(bkk.leaderUserId)) .. ")"
+					dv.trade.done = (not not false)
 				end
-				azl.tradeBusy = bku
+				azz.tradeBusy = bkn
 			end
 		end
 	end
-	local function blh(bli)
-		if type(bli) ~= "\116\97\98\108\101" then
+	local function blf(blg)
+		if type(blg) ~= "\116\97\98\108\101" then
 			return
 		end
-		local blj = tostring(bli.action or "")
-		local blk = bak()
-		if blj == "\115\116\111\112" then
-			if eu:Get() ~= (not true) then
-				eu:Set((1 == 0))
+		local blh = tostring(blg.action or "")
+		local bli = bay()
+		if blh == "\115\116\111\112" then
+			if fe:Get() ~= (not not false) then
+				fe:Set((not true))
 			end
-			local bll = azz("\116\114\97\100\101")
-			if type(bll) == "\116\97\98\108\101" then
+			local blj = ban("\116\114\97\100\101")
+			if type(blj) == "\116\97\98\108\101" then
 				pcall(function()
-					local blm = azq().router
-					if blm then
-						blm.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
+					local blk = bae().router
+					if blk then
+						blk.get("\84\114\97\100\101\65\80\73\47\68\101\99\108\105\110\101\84\114\97\100\101"):FireServer()
 					end
 				end)
 			end
-			bal({
+			baz({
 				leaderUserId = 0,
 				leaderName = "",
 				tradeRound = 0,
 				tradeTurnUserId = 0,
 				tradeDonors = {},
-				familyRound = blk.familyRound or 0,
-				familyTargets = blk.familyTargets or {},
+				familyRound = bli.familyRound or 0,
+				familyTargets = bli.familyTargets or {},
 			})
-			dk.trade.state = "\73\100\108\101"
-			dk.trade.detail = "\68\97\115\104\98\111\97\114\100\32\116\114\97\100\101\32\115\116\111\112\112\101\100"
-			dk.trade.done = (not not false)
-			dk.trade.round = 0
-			dk.trade.batches = 0
-			dk.trade.given = 0
-			dk.trade.remaining = 0
-			dk.trade.donor = ""
+			dv.trade.state = "\73\100\108\101"
+			dv.trade.detail = "\68\97\115\104\98\111\97\114\100\32\116\114\97\100\101\32\115\116\111\112\112\101\100"
+			dv.trade.done = (1 == 0)
+			dv.trade.round = 0
+			dv.trade.batches = 0
+			dv.trade.given = 0
+			dv.trade.remaining = 0
+			dv.trade.donor = ""
 			return
 		end
-		if blj ~= "\97\112\112\108\121" then
+		if blh ~= "\97\112\112\108\121" then
 			return
 		end
-		local bln = tonumber(bli.leaderUserId) or 0
-		local blo = tonumber(bli.tradeRound or bli.round) or 0
-		if bln <= 0 or blo <= 0 then
+		local bll = tonumber(blg.leaderUserId) or 0
+		local blm = tonumber(blg.tradeRound or blg.round) or 0
+		if bll <= 0 or blm <= 0 then
 			return
 		end
-		local blp = {}
-		if type(bli.tradeDonors) == "\116\97\98\108\101" then
-			for blq, blr in pairs(bli.tradeDonors) do
-				local bls = tonumber(blr)
-				if bls and bls > 0 then
-					blp[tostring(blq)] = bls
+		local bln = {}
+		if type(blg.tradeDonors) == "\116\97\98\108\101" then
+			for blo, blp in pairs(blg.tradeDonors) do
+				local blq = tonumber(blp)
+				if blq and blq > 0 then
+					bln[tostring(blo)] = blq
 				end
 			end
 		end
-		if eu:Get() ~= (not not true) then
-			eu:Set((not not true))
+		if fe:Get() ~= (1 == 1) then
+			fe:Set((not false))
 		end
-		bal({
-			leaderUserId = bln,
-			leaderName = tostring(bli.leaderName or ""),
-			tradeRound = blo,
-			tradeTurnUserId = tonumber(bli.tradeTurnUserId) or 0,
-			tradeDonors = blp,
-			tradeSelected = bli.tradeSelected,
-			tradeSlotLimit = bli.tradeSlotLimit,
-			familyRound = blk.familyRound or 0,
-			familyTargets = blk.familyTargets or {},
+		baz({
+			leaderUserId = bll,
+			leaderName = tostring(blg.leaderName or ""),
+			tradeRound = blm,
+			tradeTurnUserId = tonumber(blg.tradeTurnUserId) or 0,
+			tradeDonors = bln,
+			tradeSelected = blg.tradeSelected,
+			tradeSlotLimit = blg.tradeSlotLimit,
+			familyRound = bli.familyRound or 0,
+			familyTargets = bli.familyTargets or {},
 		})
 	end
-	local function blt()
-		local blu = azz("\102\97\109\105\108\121\95\108\105\115\116")
-		if type(blu) == "\116\97\98\108\101" then
-			return blu
+	local function blr()
+		local bls = ban("\102\97\109\105\108\121\95\108\105\115\116")
+		if type(bls) == "\116\97\98\108\101" then
+			return bls
 		end
 		return nil
 	end
-	local function blv(blw)
-		local blx = 0
-		if type(blw) == "\116\97\98\108\101" then
-			for _ in pairs(blw) do
-				blx += 1
+	local function blt(blu)
+		local blv = 0
+		if type(blu) == "\116\97\98\108\101" then
+			for _ in pairs(blu) do
+				blv += 1
 			end
 		end
-		return blx
+		return blv
 	end
-	local function bly(blz, bma, bmb)
-		if blz == nil then
+	local function blw(blx, bly, blz)
+		if blx == nil then
 			return (1 == 0)
 		end
-		if type(blz) == "\110\117\109\98\101\114" then
-			return blz == bma
+		if type(blx) == "\110\117\109\98\101\114" then
+			return blx == bly
 		end
-		if type(blz) == "\115\116\114\105\110\103" then
-			if bma > 0 and blz == tostring(bma) then
-				return (not not true)
+		if type(blx) == "\115\116\114\105\110\103" then
+			if bly > 0 and blx == tostring(bly) then
+				return (1 == 1)
 			end
-			if bmb ~= "" and blz:lower() == bmb:lower() then
+			if blz ~= "" and blx:lower() == blz:lower() then
 				return (1 == 1)
 			end
 			return (1 == 0)
 		end
-		local bmc, bmd = pcall(function()
-			return blz.UserId
+		local bma, bmb = pcall(function()
+			return blx.UserId
 		end)
-		if bmc and tonumber(bmd) == bma then
-			return (not not true)
+		if bma and tonumber(bmb) == bly then
+			return (1 == 1)
 		end
-		local bme, bmf = pcall(function()
-			return blz.Name
+		local bmc, bmd = pcall(function()
+			return blx.Name
 		end)
-		if bme and bmb ~= "" and tostring(bmf):lower() == bmb:lower() then
-			return (not false)
+		if bmc and blz ~= "" and tostring(bmd):lower() == blz:lower() then
+			return (1 == 1)
 		end
 		return (1 == 0)
 	end
-	local function bmg(bmh, bmi, bmj)
-		if type(bmh) ~= "\116\97\98\108\101" then
-			return (not not false)
+	local function bme(bmf, bmg, bmh)
+		if type(bmf) ~= "\116\97\98\108\101" then
+			return (not true)
 		end
-		for _, bmk in pairs(bmh) do
-			if bly(bmk, bmi, bmj) then
-				return (not false)
+		for _, bmi in pairs(bmf) do
+			if blw(bmi, bmg, bmh) then
+				return (1 == 1)
 			end
 		end
 		return (not not false)
 	end
-	local function bml()
-		local bmm, bmn = pcall(function()
-			return azz("\102\97\109\105\108\121\95\110\97\109\101")
+	local function bmj()
+		local bmk, bml = pcall(function()
+			return ban("\102\97\109\105\108\121\95\110\97\109\101")
 		end)
-		if bmm and type(bmn) == "\115\116\114\105\110\103" then
-			return bmn
+		if bmk and type(bml) == "\115\116\114\105\110\103" then
+			return bml
 		end
 		return ""
 	end
-	local function bmo()
-		local bmp = os.clock()
-		if bmp - (azl.familySettingAt or 0) < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810) then
+	local function bmm()
+		local bmn = os.clock()
+		if bmn - (azz.familySettingAt or 0) < (-930 + 936) then
 			return
 		end
-		azl.familySettingAt = bmp
-		local bmq = azq().settings
-		if bmq and type(bmq.get_setting_client) == "\102\117\110\99\116\105\111\110" then
-			local bmr, bms = pcall(bmq.get_setting_client, {
+		azz.familySettingAt = bmn
+		local bmo = bae().settings
+		if bmo and type(bmo.get_setting_client) == "\102\117\110\99\116\105\111\110" then
+			local bmp, bmq = pcall(bmo.get_setting_client, {
 				setting_id = "\102\97\109\105\108\121\95\114\101\113\117\101\115\116\115",
 				use_transform = (not true),
 			})
-			if bmr and tonumber(bms) == 1 then
+			if bmp and tonumber(bmq) == 1 then
 				return
 			end
-			if bmr and type(bmq.set_setting_client) == "\102\117\110\99\116\105\111\110" then
-				pcall(bmq.set_setting_client, {
+			if bmp and type(bmo.set_setting_client) == "\102\117\110\99\116\105\111\110" then
+				pcall(bmo.set_setting_client, {
 					setting_id = "\102\97\109\105\108\121\95\114\101\113\117\101\115\116\115",
 					value = 1,
 				})
 			end
 		else
-			local bmt = azz("\115\101\116\116\105\110\103\115\95\50\48\50\49")
-			if type(bmt) == "\116\97\98\108\101" and tonumber(bmt.family_requests) == 1 then
+			local bmr = ban("\115\101\116\116\105\110\103\115\95\50\48\50\49")
+			if type(bmr) == "\116\97\98\108\101" and tonumber(bmr.family_requests) == 1 then
 				return
 			end
 		end
 		pcall(function()
-			local bmu = azq().router
-			if bmu then
-				bmu.get("\83\101\116\116\105\110\103\115\65\80\73\47\83\101\116\83\101\116\116\105\110\103"):FireServer("\102\97\109\105\108\121\95\114\101\113\117\101\115\116\115", 1)
+			local bms = bae().router
+			if bms then
+				bms.get("\83\101\116\116\105\110\103\115\65\80\73\47\83\101\116\83\101\116\116\105\110\103"):FireServer("\102\97\109\105\108\121\95\114\101\113\117\101\115\116\115", 1)
 			end
 		end)
 	end
-	local function bmv(bmw, bmx)
-		local bmy = bak()
-		return cb and azn:Get() and bmy.leaderUserId == bmw and (bmy.familyRound or 0) == bmx
+	local function bmt(bmu, bmv)
+		local bmw = bay()
+		return cb and bab:Get() and bmw.leaderUserId == bmu and (bmw.familyRound or 0) == bmv
 	end
-	local function bmz(bna)
-		local bnb = azl.familyCooldowns
-		return not bnb or os.clock() >= (bnb[bna] or 0)
+	local function bmx(bmy)
+		local bmz = azz.familyCooldowns
+		return not bmz or os.clock() >= (bmz[bmy] or 0)
 	end
-	local function bnc(bnd)
-		if azl.familyRunning then
+	local function bna(bnb)
+		if azz.familyRunning then
 			return
 		end
-		local bne = bnd.leaderUserId
-		local bnf = bnd.familyRound or 0
-		if bne <= 0 or bne ~= b.UserId then
+		local bnc = bnb.leaderUserId
+		local bnd = bnb.familyRound or 0
+		if bnc <= 0 or bnc ~= b.UserId then
 			return
 		end
-		azl.familyRunning = (not false)
+		azz.familyRunning = (not not true)
 		task.spawn(function()
-			local bng, bnh = xpcall(function()
-				local bni = azq().router
-				if not bni then
+			local bne, bnf = xpcall(function()
+				local bng = bae().router
+				if not bng then
 					error("\82\111\117\116\101\114\67\108\105\101\110\116\32\117\110\97\118\97\105\108\97\98\108\101")
 				end
-				dk.family.role = "\76\101\97\100\101\114"
-				bmo()
-				local bnj = blt()
-				if blv(bnj) <= 0 then
-					dk.family.state = "\67\114\101\97\116\105\110\103"
-					dk.family.detail = "\67\114\101\97\116\105\110\103\32\102\97\109\105\108\121"
-					local bnk, bnl = pcall(function()
-						bni.get("\70\97\109\105\108\121\65\80\73\47\67\114\101\97\116\101\70\97\109\105\108\121"):InvokeServer()
+				dv.family.role = "\76\101\97\100\101\114"
+				bmm()
+				local bnh = blr()
+				if blt(bnh) <= 0 then
+					dv.family.state = "\67\114\101\97\116\105\110\103"
+					dv.family.detail = "\67\114\101\97\116\105\110\103\32\102\97\109\105\108\121"
+					local bni, bnj = pcall(function()
+						bng.get("\70\97\109\105\108\121\65\80\73\47\67\114\101\97\116\101\70\97\109\105\108\121"):InvokeServer()
 					end)
-					local bnm = os.clock()
-					while os.clock() - bnm < bit32.bxor(bit32.bxor(6, 1515870810), 1515870810) do
-						if not bmv(bne, bnf) then
+					local bnk = os.clock()
+					while os.clock() - bnk < (924 - 918) do
+						if not bmt(bnc, bnd) then
 							return
 						end
-						bnj = blt()
-						if blv(bnj) > 0 then
+						bnh = blr()
+						if blt(bnh) > 0 then
 							break
 						end
-						task.wait(((0.25 * 2) / 2))
+						task.wait(((0.25 * 10) / 10))
 					end
-					bnj = blt()
-					if blv(bnj) <= 0 then
-						error("\70\97\109\105\108\121\32\99\114\101\97\116\105\111\110\32\102\97\105\108\101\100" .. (bnk and "" or ("\58\32" .. tostring(bnl))))
+					bnh = blr()
+					if blt(bnh) <= 0 then
+						error("\70\97\109\105\108\121\32\99\114\101\97\116\105\111\110\32\102\97\105\108\101\100" .. (bni and "" or ("\58\32" .. tostring(bnj))))
 					end
 				end
-				azl.familyCooldowns = azl.familyCooldowns or {}
-				while bmv(bne, bnf) do
-					local bnn = bak()
-					local bno = bnn.familyTargets or {}
-					local bnp = 0
-					for _, bnq in ipairs(bno) do
-						if not bmv(bne, bnf) then
+				azz.familyCooldowns = azz.familyCooldowns or {}
+				while bmt(bnc, bnd) do
+					local bnl = bay()
+					local bnm = bnl.familyTargets or {}
+					local bnn = 0
+					for _, bno in ipairs(bnm) do
+						if not bmt(bnc, bnd) then
 							return
 						end
-						local bnr = tonumber(bnq.userId) or 0
-						local bns = tostring(bnq.name or "")
-						if bnr > 0 and bnr ~= b.UserId then
-							bnj = blt()
-							if not bmg(bnj, bnr, bns) then
-								bnp += 1
-								if bmz(bnr) then
-									local bnt = azm:GetPlayerByUserId(bnr)
-									if bnt then
-										local bnu = bns ~= "" and bns or tostring(bnr)
-										dk.family.state = "\73\110\118\105\116\105\110\103"
-										dk.family.detail = "\73\110\118\105\116\105\110\103\32" .. bnu
-										local bnv, bnw = pcall(function()
-											return bni.get("\70\97\109\105\108\121\65\80\73\47\73\110\118\105\116\101\80\108\97\121\101\114"):InvokeServer(bnt)
+						local bnp = tonumber(bno.userId) or 0
+						local bnq = tostring(bno.name or "")
+						if bnp > 0 and bnp ~= b.UserId then
+							bnh = blr()
+							if not bme(bnh, bnp, bnq) then
+								bnn += 1
+								if bmx(bnp) then
+									local bnr = baa:GetPlayerByUserId(bnp)
+									if bnr then
+										local bns = bnq ~= "" and bnq or tostring(bnp)
+										dv.family.state = "\73\110\118\105\116\105\110\103"
+										dv.family.detail = "\73\110\118\105\116\105\110\103\32" .. bns
+										local bnt, bnu = pcall(function()
+											return bng.get("\70\97\109\105\108\121\65\80\73\47\73\110\118\105\116\101\80\108\97\121\101\114"):InvokeServer(bnr)
 										end)
-										if not bnv then
-											bnw = "\69\114\114\111\114"
+										if not bnt then
+											bnu = "\69\114\114\111\114"
 										end
-										bnw = tostring(bnw)
-										if bnw == "\65\99\99\101\112\116" then
-											azl.familyAttempts = azl.familyAttempts or {}
-											azl.familyAttempts[bnr] = nil
-											azl.familyCooldowns[bnr] = os.clock() + ((0.4 * 4) / 4)
-											azl.familyInvited = (azl.familyInvited or 0) + 1
-											dk.family.invited = azl.familyInvited
-										elseif bnw == "\80\108\101\97\115\101\32\87\97\105\116" then
-											azl.familyCooldowns[bnr] = os.clock() + (87 - 83)
-											dk.family.detail = "\80\108\101\97\115\101\32\119\97\105\116\32\102\111\114\32" .. bnu
+										bnu = tostring(bnu)
+										if bnu == "\65\99\99\101\112\116" then
+											azz.familyAttempts = azz.familyAttempts or {}
+											azz.familyAttempts[bnp] = nil
+											azz.familyCooldowns[bnp] = os.clock() + ((0.4 * 2) / 2)
+											azz.familyInvited = (azz.familyInvited or 0) + 1
+											dv.family.invited = azz.familyInvited
+										elseif bnu == "\80\108\101\97\115\101\32\87\97\105\116" then
+											azz.familyCooldowns[bnp] = os.clock() + (-326 + 330)
+											dv.family.detail = "\80\108\101\97\115\101\32\119\97\105\116\32\102\111\114\32" .. bns
 										else
-											azl.familyAttempts = azl.familyAttempts or {}
-											local bnx = azl.familyAttempts[bnr] or {
+											azz.familyAttempts = azz.familyAttempts or {}
+											local bnv = azz.familyAttempts[bnp] or {
 												count = 0,
 											}
-											bnx.count = (bnx.count or 0) + 1
-											azl.familyAttempts[bnr] = bnx
-											azl.familyCooldowns[bnr] = os.clock() + math.min(bit32.bxor(bit32.bxor(30, 1515870810), 1515870810), (307 - 302) * bnx.count)
-											dk.family.detail = bnu .. "\32\100\101\99\108\105\110\101\100\32\45\32\114\101\116\114\121\105\110\103\32\108\97\116\101\114"
+											bnv.count = (bnv.count or 0) + 1
+											azz.familyAttempts[bnp] = bnv
+											azz.familyCooldowns[bnp] = os.clock() + math.min((-883 + 913), bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) * bnv.count)
+											dv.family.detail = bns .. "\32\100\101\99\108\105\110\101\100\32\45\32\114\101\116\114\121\105\110\103\32\108\97\116\101\114"
 										end
-										task.wait(((0.35 * 4) / 4))
+										task.wait(((0.35 * 10) / 10))
 									else
-										azl.familyCooldowns[bnr] = os.clock() + (-300 + 303)
+										azz.familyCooldowns[bnp] = os.clock() + bit32.bxor(bit32.bxor(3, 1515870810), 1515870810)
 									end
 								end
 							end
 						end
 					end
-					bnj = blt()
-					local bny = blv(bnj)
-					dk.family.members = bny
-					dk.family.name = bml()
-					if bnp == 0 then
-						dk.family.state = "\67\111\109\112\108\101\116\101"
-						dk.family.detail = "\70\97\109\105\108\121\32\114\101\97\100\121\32\119\105\116\104\32" .. tostring(bny) .. "\32\109\101\109\98\101\114" .. (bny == 1 and "" or "s")
+					bnh = blr()
+					local bnw = blt(bnh)
+					dv.family.members = bnw
+					dv.family.name = bmj()
+					if bnn == 0 then
+						dv.family.state = "\67\111\109\112\108\101\116\101"
+						dv.family.detail = "\70\97\109\105\108\121\32\114\101\97\100\121\32\119\105\116\104\32" .. tostring(bnw) .. "\32\109\101\109\98\101\114" .. (bnw == 1 and "" or "s")
 					end
-					task.wait(bnp > 0 and ((0.5 * 2) / 2) or ((1.5 * 2) / 2))
+					task.wait(bnn > 0 and ((0.5 * 10) / 10) or ((1.5 * 2) / 2))
 				end
 			end, debug.traceback)
-			azl.familyRunning = (not not false)
-			if not bng then
-				azl.familyLastErrorAt = os.clock()
-				dk.family.state = "\69\114\114\111\114"
-				local bnz = tostring(bnh):match("\40\91\94\10\93\43\41") or "\70\97\109\105\108\121\32\102\97\105\108\101\100"
-				dk.family.detail = bnz
-				db("\102\97\109\105\108\121", "\80\97\119\98\111\111\107\32\102\97\109\105\108\121\32\102\97\105\108\101\100\58\32" .. tostring(bnh), (-503 + 511))
+			azz.familyRunning = (not not false)
+			if not bne then
+				azz.familyLastErrorAt = os.clock()
+				dv.family.state = "\69\114\114\111\114"
+				local bnx = tostring(bnf):match("\40\91\94\10\93\43\41") or "\70\97\109\105\108\121\32\102\97\105\108\101\100"
+				dv.family.detail = bnx
+				dd("\102\97\109\105\108\121", "\80\97\119\98\111\111\107\32\102\97\109\105\108\121\32\102\97\105\108\101\100\58\32" .. tostring(bnf), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
 			end
 		end)
 	end
-	local function boa()
-		local bob = bak()
-		local boc = azn:Get()
-		local bod = bob.leaderUserId or 0
-		local boe = tostring(bob.leaderName or "")
-		local bof = bod > 0 and bod == b.UserId
-		local bog = blt()
-		local boh = blv(bog)
-		dk.family.name = bml()
-		dk.family.members = boh
-		if not boc then
-			dk.family.state = "\79\102\102"
-			dk.family.detail = "\65\117\116\111\32\102\97\109\105\108\121\32\111\102\102"
-			dk.family.inFamily = boh > 0 and bod > 0 and bmg(bog, bod, boe) or bof and boh > 0
-			dk.family.role = boh > 0 and (bof and "\76\101\97\100\101\114" or (dk.family.inFamily and "\77\101\109\98\101\114" or "\79\116\104\101\114")) or "\78\111\110\101"
+	local function bny()
+		local bnz = bay()
+		local boa = bab:Get()
+		local bob = bnz.leaderUserId or 0
+		local boc = tostring(bnz.leaderName or "")
+		local bod = bob > 0 and bob == b.UserId
+		local boe = blr()
+		local bof = blt(boe)
+		dv.family.name = bmj()
+		dv.family.members = bof
+		if not boa then
+			dv.family.state = "\79\102\102"
+			dv.family.detail = "\65\117\116\111\32\102\97\109\105\108\121\32\111\102\102"
+			dv.family.inFamily = bof > 0 and bob > 0 and bme(boe, bob, boc) or bod and bof > 0
+			dv.family.role = bof > 0 and (bod and "\76\101\97\100\101\114" or (dv.family.inFamily and "\77\101\109\98\101\114" or "\79\116\104\101\114")) or "\78\111\110\101"
 			return
 		end
-		local boi = bob.familyRound or 0
-		if azl.familySeenLeader ~= bod or azl.familySeenRound ~= boi then
-			azl.familySeenLeader = bod
-			azl.familySeenRound = boi
-			azl.familyAttempts = {}
-			azl.familyCooldowns = {}
-			azl.familyInvited = 0
-			dk.family.invited = 0
+		local bog = bnz.familyRound or 0
+		if azz.familySeenLeader ~= bob or azz.familySeenRound ~= bog then
+			azz.familySeenLeader = bob
+			azz.familySeenRound = bog
+			azz.familyAttempts = {}
+			azz.familyCooldowns = {}
+			azz.familyInvited = 0
+			dv.family.invited = 0
 		end
-		bmo()
-		if bod <= 0 then
-			dk.family.state = "\78\111\32\108\101\97\100\101\114"
-			dk.family.detail = "\83\101\108\101\99\116\32\97\32\108\101\97\100\101\114\32\105\110\32\116\104\101\32\86\76\79\78\69\32\112\97\110\101\108"
-			dk.family.role = "\78\111\110\101"
-			dk.family.inFamily = (1 == 0)
+		bmm()
+		if bob <= 0 then
+			dv.family.state = "\78\111\32\108\101\97\100\101\114"
+			dv.family.detail = "\83\101\108\101\99\116\32\97\32\108\101\97\100\101\114\32\105\110\32\116\104\101\32\86\76\79\78\69\32\112\97\110\101\108"
+			dv.family.role = "\78\111\110\101"
+			dv.family.inFamily = (1 == 0)
 			return
 		end
-		if bof then
-			dk.family.role = "\76\101\97\100\101\114"
-			if boh <= 0 then
-				dk.family.inFamily = (not true)
-				if not azl.familyRunning then
-					if os.clock() - (azl.familyLastErrorAt or 0) >= bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
-						dk.family.state = "\67\114\101\97\116\105\110\103"
-						dk.family.detail = "\67\114\101\97\116\105\110\103\32\102\97\109\105\108\121"
+		if bod then
+			dv.family.role = "\76\101\97\100\101\114"
+			if bof <= 0 then
+				dv.family.inFamily = (not true)
+				if not azz.familyRunning then
+					if os.clock() - (azz.familyLastErrorAt or 0) >= (7 - 2) then
+						dv.family.state = "\67\114\101\97\116\105\110\103"
+						dv.family.detail = "\67\114\101\97\116\105\110\103\32\102\97\109\105\108\121"
 					end
-					bnc(bob)
+					bna(bnz)
 				end
 				return
 			end
-			dk.family.inFamily = (not not true)
-			if azl.familyRunning then
+			dv.family.inFamily = (not not true)
+			if azz.familyRunning then
 				return
 			end
-			local boj = bob.familyTargets or {}
-			local bok = 0
-			for _, bol in ipairs(boj) do
-				local bom = tonumber(bol.userId) or 0
-				if bom > 0 and bom ~= b.UserId and not bmg(bog, bom, tostring(bol.name or "")) then
-					bok += 1
+			local boh = bnz.familyTargets or {}
+			local boi = 0
+			for _, boj in ipairs(boh) do
+				local bok = tonumber(boj.userId) or 0
+				if bok > 0 and bok ~= b.UserId and not bme(boe, bok, tostring(boj.name or "")) then
+					boi += 1
 				end
 			end
-			if bok > 0 then
-				if os.clock() - (azl.familyLastErrorAt or 0) >= bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
-					bnc(bob)
+			if boi > 0 then
+				if os.clock() - (azz.familyLastErrorAt or 0) >= (-607 + 612) then
+					bna(bnz)
 				end
 			else
-				dk.family.state = "\67\111\109\112\108\101\116\101"
-				dk.family.detail = "\65\108\108\32\111\110\108\105\110\101\32\99\108\105\101\110\116\115\32\105\110\32\102\97\109\105\108\121\32\40" .. tostring(boh) .. ")"
+				dv.family.state = "\67\111\109\112\108\101\116\101"
+				dv.family.detail = "\65\108\108\32\111\110\108\105\110\101\32\99\108\105\101\110\116\115\32\105\110\32\102\97\109\105\108\121\32\40" .. tostring(bof) .. ")"
 			end
 			return
 		end
-		local bon = boh > 0 and bmg(bog, bod, boe)
-		if bon then
-			dk.family.inFamily = (not not true)
-			dk.family.role = "\77\101\109\98\101\114"
-			dk.family.state = "\73\110\32\102\97\109\105\108\121"
-			dk.family.detail = "\70\97\109\105\108\121\32\119\105\116\104\32" .. (boe ~= "" and boe or tostring(bod)) .. "\32\40" .. tostring(boh) .. "\32\109\101\109\98\101\114\115\41"
+		local bol = bof > 0 and bme(boe, bob, boc)
+		if bol then
+			dv.family.inFamily = (1 == 1)
+			dv.family.role = "\77\101\109\98\101\114"
+			dv.family.state = "\73\110\32\102\97\109\105\108\121"
+			dv.family.detail = "\70\97\109\105\108\121\32\119\105\116\104\32" .. (boc ~= "" and boc or tostring(bob)) .. "\32\40" .. tostring(bof) .. "\32\109\101\109\98\101\114\115\41"
 			return
 		end
-		dk.family.inFamily = (1 == 0)
-		dk.family.role = boh > 0 and "\79\116\104\101\114" or "\78\111\110\101"
-		if boh > 0 then
-			if os.clock() - (azl.familyLeaveAt or 0) > bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
-				azl.familyLeaveAt = os.clock()
-				dk.family.state = "\76\101\97\118\105\110\103"
-				dk.family.detail = "\76\101\97\118\105\110\103\32\102\97\109\105\108\121\32\40" .. tostring(boh) .. "\32\109\101\109\98\101\114\115\41\32\116\111\32\106\111\105\110\32\108\101\97\100\101\114"
+		dv.family.inFamily = (not true)
+		dv.family.role = bof > 0 and "\79\116\104\101\114" or "\78\111\110\101"
+		if bof > 0 then
+			if os.clock() - (azz.familyLeaveAt or 0) > bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
+				azz.familyLeaveAt = os.clock()
+				dv.family.state = "\76\101\97\118\105\110\103"
+				dv.family.detail = "\76\101\97\118\105\110\103\32\102\97\109\105\108\121\32\40" .. tostring(bof) .. "\32\109\101\109\98\101\114\115\41\32\116\111\32\106\111\105\110\32\108\101\97\100\101\114"
 				pcall(function()
-					local boo = azq().router
-					if boo then
-						boo.get("\70\97\109\105\108\121\65\80\73\47\76\101\97\118\101\70\97\109\105\108\121"):InvokeServer()
+					local bom = bae().router
+					if bom then
+						bom.get("\70\97\109\105\108\121\65\80\73\47\76\101\97\118\101\70\97\109\105\108\121"):InvokeServer()
 					end
 				end)
 			else
-				dk.family.state = "\76\101\97\118\105\110\103"
-				dk.family.detail = "\87\97\105\116\105\110\103\32\116\111\32\108\101\97\118\101\32\99\117\114\114\101\110\116\32\102\97\109\105\108\121\32\97\110\100\32\106\111\105\110\32\108\101\97\100\101\114"
+				dv.family.state = "\76\101\97\118\105\110\103"
+				dv.family.detail = "\87\97\105\116\105\110\103\32\116\111\32\108\101\97\118\101\32\99\117\114\114\101\110\116\32\102\97\109\105\108\121\32\97\110\100\32\106\111\105\110\32\108\101\97\100\101\114"
 			end
 			return
 		end
-		dk.family.state = "\87\97\105\116\105\110\103"
-		dk.family.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\105\110\118\105\116\101\32\102\114\111\109\32" .. (boe ~= "" and boe or tostring(bod))
+		dv.family.state = "\87\97\105\116\105\110\103"
+		dv.family.detail = "\87\97\105\116\105\110\103\32\102\111\114\32\105\110\118\105\116\101\32\102\114\111\109\32" .. (boc ~= "" and boc or tostring(bob))
 	end
-	local bop = {
+	local bon = {
 		money = "\66\117\99\107\115",
 		gingerbread_2026 = "\71\105\110\103\101\114\98\114\101\97\100\32\67\111\111\107\105\101\115",
 		pet_recycler_tickets_2026 = "\82\101\99\121\99\108\101\114\32\84\105\99\107\101\116\115",
 	}
-	local function boq(bor)
-		if bop[bor] then
-			return bop[bor]
+	local function boo(bop)
+		if bon[bop] then
+			return bon[bop]
 		end
-		local bos = tostring(bor or "\109\111\110\101\121"):gsub("\95\37\100\37\100\37\100\37\100\36", ""):gsub("_", " ")
-		if bos == "" then
+		local boq = tostring(bop or "\109\111\110\101\121"):gsub("\95\37\100\37\100\37\100\37\100\36", ""):gsub("_", " ")
+		if boq == "" then
 			return "\67\117\114\114\101\110\99\121"
 		end
-		return bos:sub(1, 1):upper() .. bos:sub((615 - 613))
+		return boq:sub(1, 1):upper() .. boq:sub((-821 + 823))
 	end
-	local bot
-	local function bou(bov)
-		if bot == nil then
-			local bow, box = pcall(function()
+	local bor
+	local function bos(bot)
+		if bor == nil then
+			local bou, bov = pcall(function()
 				return require(a.new.modules.ForSaleManager)
 			end)
-			bot = bow and box or (1 == 0)
+			bor = bou and bov or (not true)
 		end
-		if not bot then
-			return (not not true)
+		if not bor then
+			return (not false)
 		end
-		local boy, boz = pcall(bot.is_for_sale, bov)
-		if not boy then
-			return (1 == 1)
+		local bow, box = pcall(bor.is_for_sale, bot)
+		if not bow then
+			return (not false)
 		end
-		if not boz then
-			return (not not false)
+		if not box then
+			return (not true)
 		end
-		local bpa, bpb = pcall(bot.is_item_purchase_disabled, bov)
-		return not (bpa and bpb)
+		local boy, boz = pcall(bor.is_item_purchase_disabled, bot)
+		return not (boy and boz)
 	end
-	local function bpc()
-		local bpd, bpe = {}, {}
-		if type(di) ~= "\116\97\98\108\101" then
-			return bpd, bpe
+	local function bpa()
+		local bpb, bpc = {}, {}
+		if type(dt) ~= "\116\97\98\108\101" then
+			return bpb, bpc
 		end
-		for bpf, bpg in pairs(di) do
-			if type(bpf) == "\115\116\114\105\110\103" and type(bpg) == "\116\97\98\108\101" then
-				for bph, bpi in pairs(bpg) do
-					if type(bph) == "\115\116\114\105\110\103" and type(bpi) == "\116\97\98\108\101" then
-						local bpj = tonumber(bpi.cost)
-						if bpj and bpj > 0 then
-							local bpk = bpi.currency_id
-							if bpk == nil or bpk == "" then
-								bpk = "\109\111\110\101\121"
+		for bpd, bpe in pairs(dt) do
+			if type(bpd) == "\115\116\114\105\110\103" and type(bpe) == "\116\97\98\108\101" then
+				for bpf, bpg in pairs(bpe) do
+					if type(bpf) == "\115\116\114\105\110\103" and type(bpg) == "\116\97\98\108\101" then
+						local bph = tonumber(bpg.cost)
+						if bph and bph > 0 then
+							local bpi = bpg.currency_id
+							if bpi == nil or bpi == "" then
+								bpi = "\109\111\110\101\121"
 							end
-							bpk = tostring(bpk)
-							if not bpk:lower():find("\114\111\98\117\120", 1, (not not true)) and bou(bph) then
-								local bpl = type(bpi.image) == "\115\116\114\105\110\103" and tonumber(bpi.image:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")) or nil
-								table.insert(bpd, {
-									category = bpf,
-									kind = bph,
-									name = tostring(bpi.name or bph),
-									cost = math.floor(bpj + ((0.5 * 10) / 10)),
-									currency = bpk,
-									image = bpl,
-									isEgg = bpi.is_egg == (not not true),
+							bpi = tostring(bpi)
+							if not bpi:lower():find("\114\111\98\117\120", 1, (not not true)) and bos(bpf) then
+								local bpj = type(bpg.image) == "\115\116\114\105\110\103" and tonumber(bpg.image:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")) or nil
+								table.insert(bpb, {
+									category = bpd,
+									kind = bpf,
+									name = tostring(bpg.name or bpf),
+									cost = math.floor(bph + ((0.5 * 4) / 4)),
+									currency = bpi,
+									image = bpj,
+									isEgg = bpg.is_egg == (1 == 1),
 								})
-								if not bpe[bpk] then
-									bpe[bpk] = boq(bpk)
+								if not bpc[bpi] then
+									bpc[bpi] = boo(bpi)
 								end
 							end
 						end
@@ -8315,185 +8308,234 @@ cc.featureApi = (function()
 				end
 			end
 		end
-		table.sort(bpd, function(bpm, bpn)
-			if bpm.category == bpn.category then
-				if bpm.name == bpn.name then
-					return bpm.kind < bpn.kind
+		table.sort(bpb, function(bpk, bpl)
+			if bpk.category == bpl.category then
+				if bpk.name == bpl.name then
+					return bpk.kind < bpl.kind
 				end
-				return bpm.name < bpn.name
+				return bpk.name < bpl.name
 			end
-			return bpm.category < bpn.category
+			return bpk.category < bpl.category
 		end)
-		return bpd, bpe
+		return bpb, bpc
 	end
-	local bpo, bpp = bpc()
-	azl.catalogCurrencyIds = {}
-	for bpq in pairs(bpp) do
-		azl.catalogCurrencyIds[bpq] = (not not true)
+	local bpm, bpn = bpa()
+	azz.catalogCurrencyIds = {}
+	for bpo in pairs(bpn) do
+		azz.catalogCurrencyIds[bpo] = (not false)
 	end
-	local function bpr()
-		local bps = {}
-		local bpt = {
-			money = (not false),
+	local function bpp()
+		local bpq = {}
+		local bpr = {
+			money = (1 == 1),
 			gingerbread_2026 = (1 == 1),
 			pet_recycler_tickets_2026 = (1 == 1),
 		}
-		for bpu in pairs(azl.catalogCurrencyIds or {}) do
-			bpt[bpu] = (not false)
+		for bps in pairs(azz.catalogCurrencyIds or {}) do
+			bpr[bps] = (not false)
 		end
-		for bpv in pairs(bpt) do
-			local bpw
-			if bpv == "\109\111\110\101\121" then
-				bpw = tonumber(dk.money) or tonumber(azz("\109\111\110\101\121"))
+		for bpt in pairs(bpr) do
+			local bpu
+			if bpt == "\109\111\110\101\121" then
+				bpu = tonumber(dv.money) or tonumber(ban("\109\111\110\101\121"))
 			else
-				bpw = tonumber(azz(bpv))
+				bpu = tonumber(ban(bpt))
 			end
-			if bpw then
-				bps[bpv] = math.floor(bpw + ((0.5 * 2) / 2))
+			if bpu then
+				bpq[bpt] = math.floor(bpu + ((0.5 * 2) / 2))
 			end
 		end
-		return bps
+		return bpq
 	end
-	local function bpx(bpy, bpz, bqa)
-		local bqb = {
-			id = tostring(bpy.id or ""),
-			status = bpz,
-			detail = tostring(bqa or ""),
-			name = tostring(bpy.name or bpy.kind or "\105\116\101\109"),
-			amount = math.clamp(math.floor(tonumber(bpy.amount) or 1), 1, (793 + 206)),
-			category = tostring(bpy.category or ""),
-			kind = tostring(bpy.kind or ""),
+	local function bpv(bpw)
+		bpw = bpw or os.time()
+		local bpx = azz.shopProcessed
+		local bpy = azz.shopOrders
+		if type(bpy) == "\116\97\98\108\101" then
+			for bpz = #bpy, 1, -1 do
+				local bqa = bpy[bpz]
+				local bqb = type(bqa) == "\116\97\98\108\101" and bqa.id ~= nil and tostring(bqa.id) or nil
+				local bqc = bqb and bpx[bqb] and tonumber(bpx[bqb])
+				if not bqb or (bqc and bpw - bqc > bit32.bxor(bit32.bxor(3600, 1515870810), 1515870810)) then
+					table.remove(bpy, bpz)
+				end
+			end
+			while #bpy > (-555 + 811) do
+				table.remove(bpy, 1)
+			end
+		end
+		if type(bpx) == "\116\97\98\108\101" then
+			local bqd = 0
+			for bqe, bqf in pairs(bpx) do
+				bqd += 1
+				local bqg = tonumber(bqf)
+				if not bqg or bpw - bqg > bit32.bxor(bit32.bxor(3600, 1515870810), 1515870810) then
+					bpx[bqe] = nil
+				end
+			end
+			if bqd > (446 + 578) then
+				local bqh = {}
+				for bqi, bqj in pairs(bpx) do
+					bqh[#bqh + 1] = {
+						id = bqi,
+						at = tonumber(bqj) or 0,
+					}
+				end
+				table.sort(bqh, function(bqk, bql)
+					return bqk.at < bql.at
+				end)
+				for bqm = 1, #bqh - math.floor(#bqh / 2) do
+					bpx[bqh[bqm].id] = nil
+				end
+			end
+		end
+	end
+	local function bqn(bqo, bqp, bqq)
+		local bqr = {
+			id = tostring(bqo.id or ""),
+			status = bqp,
+			detail = tostring(bqq or ""),
+			name = tostring(bqo.name or bqo.kind or "\105\116\101\109"),
+			amount = math.clamp(math.floor(tonumber(bqo.amount) or 1), 1, bit32.bxor(bit32.bxor(999, 1515870810), 1515870810)),
+			category = tostring(bqo.category or ""),
+			kind = tostring(bqo.kind or ""),
 		}
-		azl.shopResults[bqb.id] = bqb
-		dk.shop.last = bqb.name
-		dk.shop.amount = bqb.amount
-		dk.shop.lastResult = bqb.detail
-		dk.shop.resultStatus = bqb.status
+		azz.shopResults[bqr.id] = bqr
+		dv.shop.last = bqr.name
+		dv.shop.amount = bqr.amount
+		dv.shop.lastResult = bqr.detail
+		dv.shop.resultStatus = bqr.status
 	end
-	local function bqc(bqd)
-		local bqe = tostring(bqd.id or "")
-		if bqe == "" then
+	local function bqs(bqt)
+		local bqu = tostring(bqt.id or "")
+		if bqu == "" then
 			return
 		end
-		local bqf = tostring(bqd.category or "")
-		local bqg = tostring(bqd.kind or "")
-		local bqh = math.clamp(math.floor(tonumber(bqd.amount) or 1), 1, (1315 - 316))
-		local bqi = type(di) == "\116\97\98\108\101" and di[bqf] and di[bqf][bqg] or nil
-		local bqj = tostring(bqd.name or (bqi and bqi.name) or bqg)
-		dk.shop.state = "\66\117\121\105\110\103"
-		dk.shop.detail = "\66\117\121\105\110\103\32" .. tostring(bqh) .. "\120\32" .. bqj
-		dk.shop.last = bqj
-		dk.shop.amount = bqh
-		if not bqi then
-			dk.shop.state = "\69\114\114\111\114"
-			dk.shop.detail = "\73\116\101\109\32\117\110\97\118\97\105\108\97\98\108\101\58\32" .. bqj
-			bpx(bqd, "\101\114\114\111\114", "\73\116\101\109\32\110\111\32\108\111\110\103\101\114\32\97\118\97\105\108\97\98\108\101")
+		local bqv = tostring(bqt.category or "")
+		local bqw = tostring(bqt.kind or "")
+		local bqx = math.clamp(math.floor(tonumber(bqt.amount) or 1), 1, (1239 - 240))
+		local bqy = type(dt) == "\116\97\98\108\101" and dt[bqv] and dt[bqv][bqw] or nil
+		local bqz = tostring(bqt.name or (bqy and bqy.name) or bqw)
+		dv.shop.state = "\66\117\121\105\110\103"
+		dv.shop.detail = "\66\117\121\105\110\103\32" .. tostring(bqx) .. "\120\32" .. bqz
+		dv.shop.last = bqz
+		dv.shop.amount = bqx
+		if not bqy then
+			dv.shop.state = "\69\114\114\111\114"
+			dv.shop.detail = "\73\116\101\109\32\117\110\97\118\97\105\108\97\98\108\101\58\32" .. bqz
+			bqn(bqt, "\101\114\114\111\114", "\73\116\101\109\32\110\111\32\108\111\110\103\101\114\32\97\118\97\105\108\97\98\108\101")
 			return
 		end
-		local bqk = tonumber(bqi.cost)
-		if not bqk or bqk <= 0 then
-			dk.shop.state = "\69\114\114\111\114"
-			dk.shop.detail = bqj .. "\32\105\115\32\110\111\116\32\112\117\114\99\104\97\115\97\98\108\101"
-			bpx(bqd, "\101\114\114\111\114", "\78\111\116\32\112\117\114\99\104\97\115\97\98\108\101")
+		local bra = tonumber(bqy.cost)
+		if not bra or bra <= 0 then
+			dv.shop.state = "\69\114\114\111\114"
+			dv.shop.detail = bqz .. "\32\105\115\32\110\111\116\32\112\117\114\99\104\97\115\97\98\108\101"
+			bqn(bqt, "\101\114\114\111\114", "\78\111\116\32\112\117\114\99\104\97\115\97\98\108\101")
 			return
 		end
-		local bql = bqi.currency_id
-		if bql == nil or bql == "" then
-			bql = "\109\111\110\101\121"
+		local brb = bqy.currency_id
+		if brb == nil or brb == "" then
+			brb = "\109\111\110\101\121"
 		end
-		bql = tostring(bql)
-		if bql:lower():find("\114\111\98\117\120", 1, (1 == 1)) then
-			dk.shop.state = "\69\114\114\111\114"
-			dk.shop.detail = "\82\111\98\117\120\32\112\117\114\99\104\97\115\101\115\32\97\114\101\32\100\105\115\97\98\108\101\100"
-			bpx(bqd, "\101\114\114\111\114", "\82\111\98\117\120\32\112\117\114\99\104\97\115\101\115\32\97\114\101\32\100\105\115\97\98\108\101\100")
+		brb = tostring(brb)
+		if brb:lower():find("\114\111\98\117\120", 1, (not not true)) then
+			dv.shop.state = "\69\114\114\111\114"
+			dv.shop.detail = "\82\111\98\117\120\32\112\117\114\99\104\97\115\101\115\32\97\114\101\32\100\105\115\97\98\108\101\100"
+			bqn(bqt, "\101\114\114\111\114", "\82\111\98\117\120\32\112\117\114\99\104\97\115\101\115\32\97\114\101\32\100\105\115\97\98\108\101\100")
 			return
 		end
-		local bqm
-		if bql == "\109\111\110\101\121" then
-			bqm = tonumber(dk.money) or tonumber(azz("\109\111\110\101\121"))
+		local brc
+		if brb == "\109\111\110\101\121" then
+			brc = tonumber(dv.money) or tonumber(ban("\109\111\110\101\121"))
 		else
-			bqm = tonumber(azz(bql))
+			brc = tonumber(ban(brb))
 		end
-		local bqn = bqk * bqh
-		if bqm and bqm < bqn then
-			dk.shop.state = "\69\114\114\111\114"
-			dk.shop.detail = "\78\111\116\32\101\110\111\117\103\104\32" .. boq(bql) .. "\32\40" .. math.floor(bqm) .. "/" .. math.floor(bqn) .. ")"
-			bpx(bqd, "\101\114\114\111\114", dk.shop.detail)
+		local brd = bra * bqx
+		if brc and brc < brd then
+			dv.shop.state = "\69\114\114\111\114"
+			dv.shop.detail = "\78\111\116\32\101\110\111\117\103\104\32" .. boo(brb) .. "\32\40" .. math.floor(brc) .. "/" .. math.floor(brd) .. ")"
+			bqn(bqt, "\101\114\114\111\114", dv.shop.detail)
 			return
 		end
-		local bqo, bqp = pcall(function()
-			return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer(bqf, bqg, {
-				buy_count = bqh,
+		local bre, brf = pcall(function()
+			return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer(bqv, bqw, {
+				buy_count = bqx,
 			})
 		end)
-		if bqo and (bqp == "\115\117\99\99\101\115\115" or bqp == (not not true)) then
-			dk.shop.state = "\83\117\99\99\101\115\115"
-			dk.shop.detail = "\66\111\117\103\104\116\32" .. tostring(bqh) .. "\120\32" .. bqj
-			bpx(bqd, "\115\117\99\99\101\115\115", dk.shop.detail)
+		if bre and (brf == "\115\117\99\99\101\115\115" or brf == (1 == 1)) then
+			dv.shop.state = "\83\117\99\99\101\115\115"
+			dv.shop.detail = "\66\111\117\103\104\116\32" .. tostring(bqx) .. "\120\32" .. bqz
+			bqn(bqt, "\115\117\99\99\101\115\115", dv.shop.detail)
 		else
-			local bqq = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(bqp)
-			dk.shop.state = "\69\114\114\111\114"
-			dk.shop.detail = bqq
-			bpx(bqd, "\101\114\114\111\114", bqq)
+			local brg = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(brf)
+			dv.shop.state = "\69\114\114\111\114"
+			dv.shop.detail = brg
+			bqn(bqt, "\101\114\114\111\114", brg)
 		end
-		local bqr = tonumber(azz("\109\111\110\101\121"))
-		if bqr then
-			dk.money = bqr
+		local brh = tonumber(ban("\109\111\110\101\121"))
+		if brh then
+			dv.money = brh
 		end
 	end
 	task.spawn(function()
 		while cb do
-			local bqs = azl.shopOrders
-			local bqt = nil
-			if type(bqs) == "\116\97\98\108\101" then
-				for _, bqu in ipairs(bqs) do
-					if type(bqu) == "\116\97\98\108\101" and bqu.id ~= nil then
-						local bqv = tostring(bqu.id)
-						if not azl.shopProcessed[bqv] then
-							bqt = bqu
+			local bri = os.time()
+			if bri - azz.shopPruneAt >= (-527 + 587) then
+				azz.shopPruneAt = bri
+				bpv(bri)
+			end
+			local brj = azz.shopOrders
+			local brk = nil
+			if type(brj) == "\116\97\98\108\101" then
+				for _, brl in ipairs(brj) do
+					if type(brl) == "\116\97\98\108\101" and brl.id ~= nil then
+						local brm = tostring(brl.id)
+						if not azz.shopProcessed[brm] then
+							brk = brl
 							break
 						end
 					end
 				end
 			end
-			if bqt then
-				local bqw = tostring(bqt.id)
-				azl.shopProcessed[bqw] = (1 == 1)
-				local bqx, bqy = pcall(bqc, bqt)
-				if not bqx then
-					local bqz = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(bqy)
-					dk.shop.state = "\69\114\114\111\114"
-					dk.shop.detail = bqz
-					bpx(bqt, "\101\114\114\111\114", bqz)
-					db("\115\104\111\112\66\117\121", "\80\97\119\98\111\111\107\32\115\104\111\112\32\111\114\100\101\114\32\102\97\105\108\101\100\58\32" .. tostring(bqy), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
+			if brk then
+				local brn = tostring(brk.id)
+				azz.shopProcessed[brn] = bri
+				local bro, brp = pcall(bqs, brk)
+				if not bro then
+					local brq = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(brp)
+					dv.shop.state = "\69\114\114\111\114"
+					dv.shop.detail = brq
+					bqn(brk, "\101\114\114\111\114", brq)
+					dd("\115\104\111\112\66\117\121", "\80\97\119\98\111\111\107\32\115\104\111\112\32\111\114\100\101\114\32\102\97\105\108\101\100\58\32" .. tostring(brp), bit32.bxor(bit32.bxor(8, 1515870810), 1515870810))
 				end
-				task.wait(((0.25 * 5) / 5))
+				task.wait(((0.25 * 4) / 4))
 			else
-				task.wait(((0.25 * 2) / 2))
+				task.wait(((0.25 * 10) / 10))
 			end
 		end
 	end)
-	local bra = {
-		zeroClickTick = bfy,
-		licenseTick = bii,
-		tradeTick = bkq,
-		applyDashboardTrade = blh,
-		familyTick = boa,
-		parsePanelRuntime = bal,
-		panelCurrencies = bpr,
-		shopCatalogRows = bpo,
-		shopCatalogCurrencies = bpp,
-		autoDialogDecision = bdx,
-		ensureDialogHook = bet,
-		tradeableItems = bci,
-		playerHasLicense = bad,
+	local brr = {
+		zeroClickTick = bgc,
+		licenseTick = bib,
+		tradeTick = bkj,
+		applyDashboardTrade = blf,
+		familyTick = bny,
+		parsePanelRuntime = baz,
+		panelCurrencies = bpp,
+		shopCatalogRows = bpm,
+		shopCatalogCurrencies = bpn,
+		autoDialogDecision = bel,
+		ensureDialogHook = bex,
+		tradeableItems = bcw,
+		playerHasLicense = bar,
+		pruneShopState = bpv,
 	}
-	bet()
-	return bra
+	bex()
+	return brr
 end)()
 do
 	task.spawn(function()
-		local function brb()
+		local function brs()
 			if type(request) == "\102\117\110\99\116\105\111\110" then
 				return request
 			end
@@ -8502,33 +8544,33 @@ do
 			end
 			return nil
 		end
-		local function brc(brd)
-			local bre = {}
-			for brf, brg in pairs(brd or {}) do
-				bre[tostring(brf)] = math.floor(dp(brg) * bit32.bxor(bit32.bxor(100, 1515870810), 1515870810))
+		local function brt(bru)
+			local brv = {}
+			for brw, brx in pairs(bru or {}) do
+				brv[tostring(brw)] = math.floor(dz(brx) * bit32.bxor(bit32.bxor(100, 1515870810), 1515870810))
 			end
-			return bre
+			return brv
 		end
-		local function brh(bri)
-			if type(bri) ~= "\115\116\114\105\110\103" then
+		local function bry(brz)
+			if type(brz) ~= "\115\116\114\105\110\103" then
 				return nil
 			end
-			local brj = bri:match("\94\37\115\42\40\46\45\41\37\115\42\36")
-			brj = brj:gsub("\47\43\36", "")
-			brj = brj:gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "")
-			brj = brj:gsub("\47\43\36", "")
-			if brj == "\104\116\116\112\115\58\47\47\118\108\111\110\101\46\120\121\122" or brj == "\104\116\116\112\115\58\47\47\119\119\119\46\118\108\111\110\101\46\120\121\122" then
+			local bsa = brz:match("\94\37\115\42\40\46\45\41\37\115\42\36")
+			bsa = bsa:gsub("\47\43\36", "")
+			bsa = bsa:gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "")
+			bsa = bsa:gsub("\47\43\36", "")
+			if bsa == "\104\116\116\112\115\58\47\47\118\108\111\110\101\46\120\121\122" or bsa == "\104\116\116\112\115\58\47\47\119\119\119\46\118\108\111\110\101\46\120\121\122" then
 				return "\104\116\116\112\115\58\47\47\118\108\111\110\101\46\120\121\122\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99"
 			end
-			local brk = brj:match("\94\104\116\116\112\58\47\47\49\50\55\37\46\48\37\46\48\37\46\49\58\40\37\100\43\41\36")
-			local brl = brk and tonumber(brk) or nil
-			if not brl or brl < 1 or brl > bit32.bxor(bit32.bxor(65535, 1515870810), 1515870810) then
+			local bsb = bsa:match("\94\104\116\116\112\58\47\47\49\50\55\37\46\48\37\46\48\37\46\49\58\40\37\100\43\41\36")
+			local bsc = bsb and tonumber(bsb) or nil
+			if not bsc or bsc < 1 or bsc > bit32.bxor(bit32.bxor(65535, 1515870810), 1515870810) then
 				return nil
 			end
-			return "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58" .. tostring(brl) .. "\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99"
+			return "\104\116\116\112\58\47\47\49\50\55\46\48\46\48\46\49\58" .. tostring(bsc) .. "\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99"
 		end
-		local function brm(brn)
-			if tostring(brn or ""):match("\94\104\116\116\112\115\58\47\47\118\108\111\110\101\37\46\120\121\122\47") then
+		local function bsd(bse)
+			if tostring(bse or ""):match("\94\104\116\116\112\115\58\47\47\118\108\111\110\101\37\46\120\121\122\47") then
 				return {
 					["\67\111\110\116\101\110\116\45\84\121\112\101"] = "\97\112\112\108\105\99\97\116\105\111\110\47\106\115\111\110",
 					["\88\45\77\111\110\105\116\111\114\45\84\111\107\101\110"] = an,
@@ -8539,311 +8581,311 @@ do
 				["\88\45\86\76\79\78\69\45\76\111\99\97\108"] = "1",
 			}
 		end
-		local function bro(brp)
-			if not brp or brp <= 0 then
+		local function bsf(bsg)
+			if not bsg or bsg <= 0 then
 				return "\76\97\115\116\32\115\121\110\99\58\32\110\101\118\101\114"
 			end
-			return "\76\97\115\116\32\115\121\110\99\58\32" .. os.date("\37\72\58\37\77\58\37\83", brp)
+			return "\76\97\115\116\32\115\121\110\99\58\32" .. os.date("\37\72\58\37\77\58\37\83", bsg)
 		end
-		local function brq(brr, brs)
-			local brt = cc.localDashboard
-			brt.status = brr
-			brt.statusText = "\68\97\115\104\98\111\97\114\100\58\32" .. brr
-			brt.statusColor = brs
-			brt.syncText = bro(brt.lastSync)
+		local function bsh(bsi, bsj)
+			local bsk = cc.localDashboard
+			bsk.status = bsi
+			bsk.statusText = "\68\97\115\104\98\111\97\114\100\58\32" .. bsi
+			bsk.statusColor = bsj
+			bsk.syncText = bsf(bsk.lastSync)
 		end
-		local function bru(brv)
-			local brw = tonumber(brv)
-			return brw and math.floor(brw + ((0.5 * 10) / 10)) or 0
+		local function bsl(bsm)
+			local bsn = tonumber(bsm)
+			return bsn and math.floor(bsn + ((0.5 * 5) / 5)) or 0
 		end
-		local function brx(bry)
-			if type(bry) ~= "\116\97\98\108\101" then
+		local function bso(bsp)
+			if type(bsp) ~= "\116\97\98\108\101" then
 				return 0
 			end
-			local brz = 0
-			for _ in pairs(bry) do
-				brz += 1
+			local bsq = 0
+			for _ in pairs(bsp) do
+				bsq += 1
 			end
-			return brz
+			return bsq
 		end
-		local function bsa(bsb)
-			if type(bsb) == "\116\97\98\108\101" then
-				local bsc = tonumber(bsb.count)
-				if bsc then
-					return math.floor(bsc + ((0.5 * 2) / 2))
+		local function bsr(bss)
+			if type(bss) == "\116\97\98\108\101" then
+				local bst = tonumber(bss.count)
+				if bst then
+					return math.floor(bst + ((0.5 * 5) / 5))
 				end
-				return brx(bsb)
+				return bso(bss)
 			end
-			return bru(bsb)
+			return bsl(bss)
 		end
-		local function bsd()
-			local function bse(bsf)
-				local bsg, bsh = pcall(function()
-					return d.get(bsf)
+		local function bsu()
+			local function bsv(bsw)
+				local bsx, bsy = pcall(function()
+					return d.get(bsw)
 				end)
-				if bsg then
-					return bsh
+				if bsx then
+					return bsy
 				end
 				return nil
 			end
-			local bsi = bse("\119\105\110\116\101\114\95\50\48\50\54\95\97\100\118\101\110\116\95\109\97\110\97\103\101\114")
-			local bsj = bse("\97\100\118\101\110\116\95\99\97\108\101\110\100\97\114\95\99\121\99\108\101")
-			local bsk = bse("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\50\48\50\54\95\100\105\115\99\111\118\101\114\121\95\108\111\103\95\109\97\110\97\103\101\114")
-			local bsl = bse("\119\105\110\116\101\114\95\50\48\50\54\95\103\105\102\116\105\110\103\95\109\97\110\97\103\101\114")
-			local bsm = bse("\115\108\117\115\104\105\101\95\50\48\50\54\95\106\111\117\114\110\97\108\95\109\97\110\97\103\101\114")
-			local bsn = bse("\115\108\117\115\104\105\101\95\50\48\50\54\95\109\97\99\104\105\110\101\95\109\97\110\97\103\101\114")
-			local function bso(bsp)
-				local bsq = bse(bsp)
-				if type(bsq) == "\116\97\98\108\101" then
-					return bru(bsq.timestamp)
+			local bsz = bsv("\119\105\110\116\101\114\95\50\48\50\54\95\97\100\118\101\110\116\95\109\97\110\97\103\101\114")
+			local bta = bsv("\97\100\118\101\110\116\95\99\97\108\101\110\100\97\114\95\99\121\99\108\101")
+			local btb = bsv("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\50\48\50\54\95\100\105\115\99\111\118\101\114\121\95\108\111\103\95\109\97\110\97\103\101\114")
+			local btc = bsv("\119\105\110\116\101\114\95\50\48\50\54\95\103\105\102\116\105\110\103\95\109\97\110\97\103\101\114")
+			local btd = bsv("\115\108\117\115\104\105\101\95\50\48\50\54\95\106\111\117\114\110\97\108\95\109\97\110\97\103\101\114")
+			local bte = bsv("\115\108\117\115\104\105\101\95\50\48\50\54\95\109\97\99\104\105\110\101\95\109\97\110\97\103\101\114")
+			local function btf(btg)
+				local bth = bsv(btg)
+				if type(bth) == "\116\97\98\108\101" then
+					return bsl(bth.timestamp)
 				end
 				return 0
 			end
 			return {
-				cookies = bru(bse("\103\105\110\103\101\114\98\114\101\97\100\95\50\48\50\54")),
-				tickets = bru(bse("\112\101\116\95\114\101\99\121\99\108\101\114\95\116\105\99\107\101\116\115\95\50\48\50\54")),
-				team = tostring(bse("\116\101\97\109") or ""),
-				adventClaimed = type(bsi) == "\116\97\98\108\101" and brx(bsi.rewards_claimed) or 0,
-				adventTotal = type(bsi) == "\116\97\98\108\101" and brx(bsi.replicated_rewards) or 0,
-				adventDay = type(bsj) == "\116\97\98\108\101" and bru(bsj.identifier) or 0,
-				wildlifeSeen = type(bsk) == "\116\97\98\108\101" and brx(bsk.seen_kinds) or 0,
-				wildlifePerfect = type(bsk) == "\116\97\98\108\101" and bru(bsk.perfect_photo_count) or 0,
-				wildlifeClaimed = type(bsk) == "\116\97\98\108\101" and brx(bsk.claimed_rewards_by_kind) or 0,
-				giftingDays = type(bsl) == "\116\97\98\108\101" and bru(bsl.days_played) or 0,
-				giftsReceived = type(bsl) == "\116\97\98\108\101" and bru(bsl.received_total) or 0,
-				giftsToday = type(bsl) == "\116\97\98\108\101" and bsa(bsl.received_today) or 0,
-				giftsGivenToday = type(bsl) == "\116\97\98\108\101" and bsa(bsl.given_today) or 0,
-				kioskBoughtToday = type(bsl) == "\116\97\98\108\101" and bsa(bsl.kiosk_bought_today) or 0,
-				slushieDiscovered = type(bsm) == "\116\97\98\108\101" and brx(bsm.discovered) or 0,
-				slushiePlaced = type(bsn) == "\116\97\98\108\101" and bsn.placed == (1 == 1) or (1 == 0),
+				cookies = bsl(bsv("\103\105\110\103\101\114\98\114\101\97\100\95\50\48\50\54")),
+				tickets = bsl(bsv("\112\101\116\95\114\101\99\121\99\108\101\114\95\116\105\99\107\101\116\115\95\50\48\50\54")),
+				team = tostring(bsv("\116\101\97\109") or ""),
+				adventClaimed = type(bsz) == "\116\97\98\108\101" and bso(bsz.rewards_claimed) or 0,
+				adventTotal = type(bsz) == "\116\97\98\108\101" and bso(bsz.replicated_rewards) or 0,
+				adventDay = type(bta) == "\116\97\98\108\101" and bsl(bta.identifier) or 0,
+				wildlifeSeen = type(btb) == "\116\97\98\108\101" and bso(btb.seen_kinds) or 0,
+				wildlifePerfect = type(btb) == "\116\97\98\108\101" and bsl(btb.perfect_photo_count) or 0,
+				wildlifeClaimed = type(btb) == "\116\97\98\108\101" and bso(btb.claimed_rewards_by_kind) or 0,
+				giftingDays = type(btc) == "\116\97\98\108\101" and bsl(btc.days_played) or 0,
+				giftsReceived = type(btc) == "\116\97\98\108\101" and bsl(btc.received_total) or 0,
+				giftsToday = type(btc) == "\116\97\98\108\101" and bsr(btc.received_today) or 0,
+				giftsGivenToday = type(btc) == "\116\97\98\108\101" and bsr(btc.given_today) or 0,
+				kioskBoughtToday = type(btc) == "\116\97\98\108\101" and bsr(btc.kiosk_bought_today) or 0,
+				slushieDiscovered = type(btd) == "\116\97\98\108\101" and bso(btd.discovered) or 0,
+				slushiePlaced = type(bte) == "\116\97\98\108\101" and bte.placed == (not false) or (1 == 0),
 			}, {
-				frenzy = bso("\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
-				mimics = bso("\112\114\111\112\104\117\110\116\95\50\48\50\54\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
-				pix = bso("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
-				advent = type(bsj) == "\116\97\98\108\101" and bru(bsj.timestamp) or 0,
+				frenzy = btf("\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
+				mimics = btf("\112\114\111\112\104\117\110\116\95\50\48\50\54\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
+				pix = btf("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112"),
+				advent = type(bta) == "\116\97\98\108\101" and bsl(bta.timestamp) or 0,
 			}
 		end
-		local function bsr()
-			local bss = tostring(b.Name)
-			local bst = tostring(b.DisplayName)
+		local function bti()
+			local btj = tostring(b.Name)
+			local btk = tostring(b.DisplayName)
 			return {
 				{
-					name = bss,
-					displayName = bst ~= "" and bst or bss,
+					name = btj,
+					displayName = btk ~= "" and btk or btj,
 					userId = tonumber(b.UserId) or 0,
 					isSelf = (1 == 1),
 				},
 			}
 		end
-		local function bsu()
-			local bsv = {}
-			local function bsw(bsx)
-				if type(bsx) ~= "\115\116\114\105\110\103" then
+		local function btl()
+			local btm = {}
+			local function btn(bto)
+				if type(bto) ~= "\115\116\114\105\110\103" then
 					return nil
 				end
-				local bsy = bsx:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
-				return bsy and tonumber(bsy) or nil
+				local btp = bto:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
+				return btp and tonumber(btp) or nil
 			end
-			local bsz, bta = pcall(function()
-				if not di then
-					return bsv
+			local btq, btr = pcall(function()
+				if not dt then
+					return btm
 				end
-				local btb = dj and dj[ga.EggKind:Get()]
-				local btc = btb and di.pets and di.pets[btb]
-				local btd = bsw(btc and btc.image)
-				if btd then
-					bsv.egg = btd
+				local bts = du and du[gk.EggKind:Get()]
+				local btt = bts and dt.pets and dt.pets[bts]
+				local btu = btn(btt and btt.image)
+				if btu then
+					btm.egg = btu
 				end
-				local bte = ft[ga.SupplyKind:Get()]
-				local btf = bte and di.food and di.food[bte]
-				local btg = bsw(btf and btf.image)
-				if btg then
-					bsv.supply = btg
+				local btv = gd[gk.SupplyKind:Get()]
+				local btw = btv and dt.food and dt.food[btv]
+				local btx = btn(btw and btw.image)
+				if btx then
+					btm.supply = btx
 				end
-				local bth = bsw(dk.petImage)
-				if bth then
-					bsv.pet = bth
+				local bty = btn(dv.petImage)
+				if bty then
+					btm.pet = bty
 				end
-				return bsv
+				return btm
 			end)
-			if bsz and type(bta) == "\116\97\98\108\101" then
-				return bta
+			if btq and type(btr) == "\116\97\98\108\101" then
+				return btr
 			end
-			return bsv
+			return btm
 		end
-		local function bti()
-			local btj = {
+		local function btz()
+			local bua = {
 				total = 0,
 				categories = {},
 			}
-			local btk = cc.panelInventoryCache
-			if btk and os.clock() - btk.at < (-908 + 913) then
-				return btk.value
+			local bub = cc.panelInventoryCache
+			if bub and os.clock() - bub.at < bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
+				return bub.value
 			end
-			local btl, btm = pcall(function()
-				local btn = d.get_data()[b.Name]
-				local bto = btn and btn.inventory
-				if type(bto) ~= "\116\97\98\108\101" or type(di) ~= "\116\97\98\108\101" then
-					return btj
+			local buc, bud = pcall(function()
+				local bue = d.get_data()[b.Name]
+				local buf = bue and bue.inventory
+				if type(buf) ~= "\116\97\98\108\101" or type(dt) ~= "\116\97\98\108\101" then
+					return bua
 				end
-				local function btp(btq)
-					if type(btq) ~= "\115\116\114\105\110\103" then
+				local function bug(buh)
+					if type(buh) ~= "\115\116\114\105\110\103" then
 						return nil
 					end
-					local btr = btq:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
-					return btr and tonumber(btr) or nil
+					local bui = buh:match("\114\98\120\97\115\115\101\116\105\100\58\47\47\40\37\100\43\41")
+					return bui and tonumber(bui) or nil
 				end
-				local bts = {
+				local buj = {
 					pets = 1,
-					pet_accessories = bit32.bxor(bit32.bxor(2, 1515870810), 1515870810),
-					strollers = (839 - 836),
-					food = bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
+					pet_accessories = (-409 + 411),
+					strollers = (576 - 573),
+					food = (193 - 189),
 					transport = bit32.bxor(bit32.bxor(5, 1515870810), 1515870810),
-					toys = bit32.bxor(bit32.bxor(6, 1515870810), 1515870810),
-					gifts = (856 - 849),
-					stickers = (-339 + 347),
-					roleplay = (584 - 575),
+					toys = (338 - 332),
+					gifts = (640 - 633),
+					stickers = bit32.bxor(bit32.bxor(8, 1515870810), 1515870810),
+					roleplay = bit32.bxor(bit32.bxor(9, 1515870810), 1515870810),
 				}
-				local btt = {
+				local buk = {
 					common = 1,
-					uncommon = (-610 + 612),
-					rare = (619 - 616),
-					ultra_rare = (-819 + 823),
-					legendary = bit32.bxor(bit32.bxor(5, 1515870810), 1515870810),
+					uncommon = bit32.bxor(bit32.bxor(2, 1515870810), 1515870810),
+					rare = (-757 + 760),
+					ultra_rare = bit32.bxor(bit32.bxor(4, 1515870810), 1515870810),
+					legendary = (-490 + 495),
 				}
-				local btu = {}
-				for btv, btw in pairs(bto) do
-					local btx = type(btv) == "\115\116\114\105\110\103" and di[btv] or nil
-					if type(btv) == "\115\116\114\105\110\103" and type(btw) == "\116\97\98\108\101" and type(btx) == "\116\97\98\108\101" then
-						local bty, btz = {}, 0
-						for _, bua in pairs(btw) do
-							if type(bua) == "\116\97\98\108\101" and bua.kind ~= nil and bua.kind ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" then
-								local bub = tostring(bua.kind)
-								local buc = btx[bua.kind]
-								if bub ~= "" then
-									btz += 1
-									local bud = bty[bub]
-									if not bud then
-										local bue = type(buc) == "\116\97\98\108\101" and type(buc.properties) == "\116\97\98\108\101" and buc.properties or {}
-										bud = {
-											kind = bub,
-											name = tostring(type(buc) == "\116\97\98\108\101" and buc.name or bub),
+				local bul = {}
+				for bum, bun in pairs(buf) do
+					local buo = type(bum) == "\115\116\114\105\110\103" and dt[bum] or nil
+					if type(bum) == "\115\116\114\105\110\103" and type(bun) == "\116\97\98\108\101" and type(buo) == "\116\97\98\108\101" then
+						local bup, buq = {}, 0
+						for _, bur in pairs(bun) do
+							if type(bur) == "\116\97\98\108\101" and bur.kind ~= nil and bur.kind ~= "\116\114\97\100\101\95\108\105\99\101\110\115\101" then
+								local bus = tostring(bur.kind)
+								local but = buo[bur.kind]
+								if bus ~= "" then
+									buq += 1
+									local buu = bup[bus]
+									if not buu then
+										local buv = type(but) == "\116\97\98\108\101" and type(but.properties) == "\116\97\98\108\101" and but.properties or {}
+										buu = {
+											kind = bus,
+											name = tostring(type(but) == "\116\97\98\108\101" and but.name or bus),
 											count = 0,
 										}
-										if type(buc) == "\116\97\98\108\101" then
-											local buf = btp(buc.image)
-											if buf then
-												bud.image = buf
+										if type(but) == "\116\97\98\108\101" then
+											local buw = bug(but.image)
+											if buw then
+												buu.image = buw
 											end
-											if type(buc.rarity) == "\115\116\114\105\110\103" and buc.rarity ~= "" then
-												bud.rarity = buc.rarity
+											if type(but.rarity) == "\115\116\114\105\110\103" and but.rarity ~= "" then
+												buu.rarity = but.rarity
 											end
-											if buc.is_egg == (not false) then
-												bud.isEgg = (not false)
+											if but.is_egg == (not false) then
+												buu.isEgg = (not false)
 											end
-											if buc.temporary == (not false) or bue.temporary == (not not true) then
-												bud.temporary = (not not true)
+											if but.temporary == (not not true) or buv.temporary == (not not true) then
+												buu.temporary = (1 == 1)
 											end
-											local bug = tonumber(buc.xp_to_hatch)
-											if bug and bug > 0 then
-												bud.xpTarget = math.floor(bug + ((0.5 * 2) / 2))
+											local bux = tonumber(but.xp_to_hatch)
+											if bux and bux > 0 then
+												buu.xpTarget = math.floor(bux + ((0.5 * 5) / 5))
 											end
 										end
-										bty[bub] = bud
+										bup[bus] = buu
 									end
-									bud.count += 1
-									local buh = type(bua.properties) == "\116\97\98\108\101" and bua.properties or {}
-									if buh.temporary == (not false) then
-										bud.temporary = (1 == 1)
+									buu.count += 1
+									local buy = type(bur.properties) == "\116\97\98\108\101" and bur.properties or {}
+									if buy.temporary == (not not true) then
+										buu.temporary = (1 == 1)
 									end
-									local bui = tonumber(buh.age)
-									if bui and bui >= 0 and (not bud.age or bui > bud.age) then
-										bud.age = math.floor(bui + ((0.5 * 2) / 2))
+									local buz = tonumber(buy.age)
+									if buz and buz >= 0 and (not buu.age or buz > buu.age) then
+										buu.age = math.floor(buz + ((0.5 * 4) / 4))
 									end
-									local buj = tonumber(buh.friendship_level)
-									if buj and buj >= 0 and (not bud.friendship or buj > bud.friendship) then
-										bud.friendship = math.floor(buj + ((0.5 * 4) / 4))
+									local bva = tonumber(buy.friendship_level)
+									if bva and bva >= 0 and (not buu.friendship or bva > buu.friendship) then
+										buu.friendship = math.floor(bva + ((0.5 * 5) / 5))
 									end
-									local buk = tonumber(buh.xp)
-									if buk and buk >= 0 and (not bud.xp or buk > bud.xp) then
-										bud.xp = math.floor(buk + ((0.5 * 10) / 10))
+									local bvb = tonumber(buy.xp)
+									if bvb and bvb >= 0 and (not buu.xp or bvb > buu.xp) then
+										buu.xp = math.floor(bvb + ((0.5 * 10) / 10))
 									end
 								end
 							end
 						end
-						if btz > 0 then
-							local bul = {}
-							for _, bum in pairs(bty) do
-								bul[#bul + 1] = bum
+						if buq > 0 then
+							local bvc = {}
+							for _, bvd in pairs(bup) do
+								bvc[#bvc + 1] = bvd
 							end
-							table.sort(bul, function(bun, buo)
-								if btv == "\112\101\116\115" then
-									local bup = btt[tostring(bun.rarity or ""):lower()] or 0
-									local buq = btt[tostring(buo.rarity or ""):lower()] or 0
-									if bup ~= buq then
-										return bup > buq
+							table.sort(bvc, function(bve, bvf)
+								if bum == "\112\101\116\115" then
+									local bvg = buk[tostring(bve.rarity or ""):lower()] or 0
+									local bvh = buk[tostring(bvf.rarity or ""):lower()] or 0
+									if bvg ~= bvh then
+										return bvg > bvh
 									end
 								end
-								if bun.count ~= buo.count then
-									return bun.count > buo.count
+								if bve.count ~= bvf.count then
+									return bve.count > bvf.count
 								end
-								return bun.name < buo.name
+								return bve.name < bvf.name
 							end)
-							local bur = (1 == 0)
-							if #bul > bit32.bxor(bit32.bxor(500, 1515870810), 1515870810) then
-								bur = (1 == 1)
-								for bus = #bul, 501, -1 do
-									bul[bus] = nil
+							local bvi = (1 == 0)
+							if #bvc > bit32.bxor(bit32.bxor(500, 1515870810), 1515870810) then
+								bvi = (not not true)
+								for bvj = #bvc, 501, -1 do
+									bvc[bvj] = nil
 								end
 							end
-							btj.categories[btv] = {
-								count = btz,
-								kinds = bul,
-								truncated = bur or nil,
+							bua.categories[bum] = {
+								count = buq,
+								kinds = bvc,
+								truncated = bvi or nil,
 							}
-							btj.total += btz
-							btu[btv] = (not not true)
+							bua.total += buq
+							bul[bum] = (not not true)
 						end
 					end
 				end
-				local but = {}
-				for buu in pairs(btu) do
-					but[#but + 1] = buu
+				local bvk = {}
+				for bvl in pairs(bul) do
+					bvk[#bvk + 1] = bvl
 				end
-				table.sort(but, function(buv, buw)
-					local bux = bts[buv] or (-479 + 578)
-					local buy = bts[buw] or bit32.bxor(bit32.bxor(99, 1515870810), 1515870810)
-					if bux ~= buy then
-						return bux < buy
+				table.sort(bvk, function(bvm, bvn)
+					local bvo = buj[bvm] or (205 - 106)
+					local bvp = buj[bvn] or bit32.bxor(bit32.bxor(99, 1515870810), 1515870810)
+					if bvo ~= bvp then
+						return bvo < bvp
 					end
-					return buv < buw
+					return bvm < bvn
 				end)
-				if #but > (256 - 240) then
-					for buz = #but, 17, -1 do
-						btj.categories[but[buz]] = nil
-						but[buz] = nil
+				if #bvk > bit32.bxor(bit32.bxor(16, 1515870810), 1515870810) then
+					for bvq = #bvk, 17, -1 do
+						bua.categories[bvk[bvq]] = nil
+						bvk[bvq] = nil
 					end
 				end
-				return btj
+				return bua
 			end)
-			if btl and type(btm) == "\116\97\98\108\101" then
+			if buc and type(bud) == "\116\97\98\108\101" then
 				cc.panelInventoryCache = {
 					at = os.clock(),
-					value = btm,
+					value = bud,
 				}
-				return btm
+				return bud
 			end
-			return btj
+			return bua
 		end
-		local function bva()
-			local bvb = {}
-			local bvc, bvd = pcall(function()
+		local function bvr()
+			local bvs = {}
+			local bvt, bvu = pcall(function()
 				return game:GetService("\83\116\97\116\115")
 			end)
-			if not bvc or not bvd then
-				return bvb
+			if not bvt or not bvu then
+				return bvs
 			end
-			for _, bve in ipairs({
+			for _, bvv in ipairs({
 				"\76\117\97\72\101\97\112",
 				"\71\114\97\112\104\105\99\115\84\101\120\116\117\114\101",
 				"\66\97\115\101\80\97\114\116\115",
@@ -8851,403 +8893,427 @@ do
 				"\83\111\117\110\100\115",
 				"\65\110\105\109\97\116\105\111\110",
 			}) do
-				local bvf, bvg = pcall(function()
-					return bvd:GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag[bve])
+				local bvw, bvx = pcall(function()
+					return bvu:GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag[bvv])
 				end)
-				if bvf and type(bvg) == "\110\117\109\98\101\114" then
-					bvb[bve] = math.floor(bvg * bit32.bxor(bit32.bxor(10, 1515870810), 1515870810)) / (231 - 221)
+				if bvw and type(bvx) == "\110\117\109\98\101\114" then
+					bvs[bvv] = math.floor(bvx * (-940 + 950)) / (-556 + 566)
 				end
 			end
-			return bvb
+			return bvs
 		end
-		local bvh = {}
-		local bvi = {}
-		local bvj = {}
-		local bvk = (not true)
-		local function bvl(bvm)
-			if type(bvm) ~= "\116\97\98\108\101" then
+		local bvy = {}
+		local bvz = {}
+		local bwa = {}
+		local bwb = 0
+		local bwc = (not not false)
+		local function bwd(bwe)
+			if type(bwe) ~= "\116\97\98\108\101" then
 				return nil
 			end
-			local bvn = bvm.Body or bvm.body
-			if type(bvn) == "\116\97\98\108\101" then
-				return bvn
+			local bwf = bwe.Body or bwe.body
+			if type(bwf) == "\116\97\98\108\101" then
+				return bwf
 			end
-			if type(bvn) ~= "\115\116\114\105\110\103" or bvn == "" then
+			if type(bwf) ~= "\115\116\114\105\110\103" or bwf == "" then
 				return nil
 			end
-			local bvo, bvp = pcall(function()
-				return ar:JSONDecode(bvn)
+			local bwg, bwh = pcall(function()
+				return ar:JSONDecode(bwf)
 			end)
-			if bvo and type(bvp) == "\116\97\98\108\101" then
-				return bvp
+			if bwg and type(bwh) == "\116\97\98\108\101" then
+				return bwh
 			end
 			return nil
 		end
-		local function bvq(bvr)
-			if type(bvr) ~= "\116\97\98\108\101" then
-				return (not not false)
+		local function bwi(bwj)
+			if type(bwj) ~= "\116\97\98\108\101" then
+				return (not true)
 			end
-			local bvs = tonumber(bvr.StatusCode)
-			return bvr.Success ~= (not not false) and (not bvs or (bvs >= (761 - 561) and bvs < bit32.bxor(bit32.bxor(300, 1515870810), 1515870810)))
+			local bwk = tonumber(bwj.StatusCode)
+			return bwj.Success ~= (not not false) and (not bwk or (bwk >= bit32.bxor(bit32.bxor(200, 1515870810), 1515870810) and bwk < (941 - 641)))
 		end
-		local function bvt(bvu, bvv, bvw)
-			if type(bvu) ~= "\116\97\98\108\101" then
+		local function bwl(bwm, bwn, bwo)
+			if type(bwm) ~= "\116\97\98\108\101" then
 				return
 			end
-			local bvx = os.clock()
-			for _, bvy in ipairs(bvu) do
-				local bvz = tonumber(bvy)
-				if bvz and bvz > 0 and bvz < (1000000000000306 - 306) and bvz == math.floor(bvz) and not bvi[bvz] and bvx - (bvj[bvz] or -math.huge) > (-536 + 566) then
-					bvi[bvz] = (1 == 1)
-					bvh[#bvh + 1] = bvz
+			local bwp = os.clock()
+			if bwp - bwb >= bit32.bxor(bit32.bxor(60, 1515870810), 1515870810) then
+				bwb = bwp
+				for bwq, bwr in pairs(bwa) do
+					if bwp - bwr > (647 - 527) then
+						bwa[bwq] = nil
+					end
 				end
 			end
-			if #bvh == 0 or bvk then
+			for _, bws in ipairs(bwm) do
+				local bwt = tonumber(bws)
+				if bwt and bwt > 0 and bwt < (1000000000000517 - 517) and bwt == math.floor(bwt) and not bvz[bwt] and bwp - (bwa[bwt] or -math.huge) > bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) then
+					bvz[bwt] = (not false)
+					bvy[#bvy + 1] = bwt
+				end
+			end
+			if #bvy == 0 or bwc then
 				return
 			end
-			local bwa = cc.localDashboard
-			bvk = (1 == 1)
+			local bwu = cc.localDashboard
+			bwc = (not false)
 			task.spawn(function()
-				local bwb, bwc = pcall(function()
-					return game:GetService("\65\115\115\101\116\83\101\114\118\105\99\101")
-				end)
-				if not bwb then
-					bwc = nil
-				end
-				local bwd = Content
-				local bwe = type(base64encode) == "\102\117\110\99\116\105\111\110" and base64encode or nil
-				if not bwe and type(crypt) == "\116\97\98\108\101" and type(crypt.base64_encode) == "\102\117\110\99\116\105\111\110" then
-					bwe = crypt.base64_encode
-				end
-				local bwf = tostring(bvw):gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "\47\97\112\105\47\99\108\105\101\110\116\115\47\105\99\111\110\115")
-				while cb and #bvh > 0 do
-					local bwg = {}
-					local bwh = {}
-					local bwi = 0
-					while #bvh > 0 and #bwg < bit32.bxor(bit32.bxor(3, 1515870810), 1515870810) and bwi < (699589 + 411) do
-						local bwj = table.remove(bvh, 1)
-						bvi[bwj] = nil
-						if not bwc or not bwd or not bwe then
-							bvj[bwj] = os.clock()
-						else
-							local bwk, bwl = pcall(function()
-								local bwm = bwc:CreateEditableImageAsync(bwd.fromUri("\114\98\120\97\115\115\101\116\105\100\58\47\47" .. tostring(bwj)))
-								if not bwm then
-									error("\105\109\97\103\101\32\117\110\97\118\97\105\108\97\98\108\101")
-								end
-								local bwn = bwm.Size
-								local bwo = math.floor(bwn.X + ((0.5 * 5) / 5))
-								local bwp = math.floor(bwn.Y + ((0.5 * 2) / 2))
-								if bwo < 1 or bwp < 1 or bwo > (1240 - 984) or bwp > (588 - 332) then
-									error("\117\110\115\117\112\112\111\114\116\101\100\32\105\109\97\103\101\32\115\105\122\101")
-								end
-								local bwq = bwm:ReadPixelsBuffer(Vector2.zero, Vector2.new(bwo, bwp))
-								local bwr
-								if type(buffer.tostring) == "\102\117\110\99\116\105\111\110" then
-									bwr = buffer.tostring(bwq)
-								else
-									bwr = buffer.readstring(bwq, 0, buffer.len(bwq))
-								end
-								if #bwr ~= bwo * bwp * (637 - 633) then
-									error("\112\105\120\101\108\32\115\105\122\101\32\109\105\115\109\97\116\99\104")
-								end
-								return {
-									assetId = bwj,
-									width = bwo,
-									height = bwp,
-									data = bwe(bwr),
-								}
-							end)
-							if bwk and type(bwl) == "\116\97\98\108\101" and type(bwl.data) == "\115\116\114\105\110\103" then
-								bwg[#bwg + 1] = bwl
-								bwh[#bwh + 1] = bwj
-								bwi += #bwl.data
+				local bwv, bww = pcall(function()
+					local bwx, bwy = pcall(function()
+						return game:GetService("\65\115\115\101\116\83\101\114\118\105\99\101")
+					end)
+					if not bwx then
+						bwy = nil
+					end
+					local bwz = Content
+					local bxa = type(base64encode) == "\102\117\110\99\116\105\111\110" and base64encode or nil
+					if not bxa and type(crypt) == "\116\97\98\108\101" and type(crypt.base64_encode) == "\102\117\110\99\116\105\111\110" then
+						bxa = crypt.base64_encode
+					end
+					local bxb = tostring(bwo):gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "\47\97\112\105\47\99\108\105\101\110\116\115\47\105\99\111\110\115")
+					while cb and #bvy > 0 do
+						local bxc = {}
+						local bxd = {}
+						local bxe = 0
+						while #bvy > 0 and #bxc < (-396 + 399) and bxe < bit32.bxor(bit32.bxor(700000, 1515870810), 1515870810) do
+							local bxf = table.remove(bvy, 1)
+							bvz[bxf] = nil
+							if not bwy or not bwz or not bxa then
+								bwa[bxf] = os.clock()
 							else
-								bvj[bwj] = os.clock()
+								local bxg, bxh = pcall(function()
+									local bxi = bwy:CreateEditableImageAsync(bwz.fromUri("\114\98\120\97\115\115\101\116\105\100\58\47\47" .. tostring(bxf)))
+									if not bxi then
+										error("\105\109\97\103\101\32\117\110\97\118\97\105\108\97\98\108\101")
+									end
+									local bxj = bxi.Size
+									local bxk = math.floor(bxj.X + ((0.5 * 2) / 2))
+									local bxl = math.floor(bxj.Y + ((0.5 * 4) / 4))
+									if bxk < 1 or bxl < 1 or bxk > bit32.bxor(bit32.bxor(256, 1515870810), 1515870810) or bxl > (459 - 203) then
+										error("\117\110\115\117\112\112\111\114\116\101\100\32\105\109\97\103\101\32\115\105\122\101")
+									end
+									local bxm = bxi:ReadPixelsBuffer(Vector2.zero, Vector2.new(bxk, bxl))
+									local bxn
+									if type(buffer.tostring) == "\102\117\110\99\116\105\111\110" then
+										bxn = buffer.tostring(bxm)
+									else
+										bxn = buffer.readstring(bxm, 0, buffer.len(bxm))
+									end
+									if #bxn ~= bxk * bxl * (-874 + 878) then
+										error("\112\105\120\101\108\32\115\105\122\101\32\109\105\115\109\97\116\99\104")
+									end
+									return {
+										assetId = bxf,
+										width = bxk,
+										height = bxl,
+										data = bxa(bxn),
+									}
+								end)
+								if bxg and type(bxh) == "\116\97\98\108\101" and type(bxh.data) == "\115\116\114\105\110\103" then
+									bxc[#bxc + 1] = bxh
+									bxd[#bxd + 1] = bxf
+									bxe += #bxh.data
+								else
+									bwa[bxf] = os.clock()
+								end
 							end
 						end
-					end
-					if #bwg > 0 then
-						local bws, bwt = pcall(function()
-							return ar:JSONEncode({
-								id = tostring(b.UserId),
-								icons = bwg,
-							})
-						end)
-						local bwu = (not not false)
-						if bws then
-							local bwv, bww = pcall(function()
-								local bwx = bvv({
-									Url = bwf,
-									Method = "\80\79\83\84",
-									Headers = brm(bwf),
-									Body = bwt,
+						if #bxc > 0 then
+							local bxo, bxp = pcall(function()
+								return ar:JSONEncode({
+									id = tostring(b.UserId),
+									icons = bxc,
 								})
-								return bvq(bwx)
 							end)
-							bwu = bwv and bww == (not false)
-						end
-						if bwu then
-							bwa.iconsUploaded = (bwa.iconsUploaded or 0) + #bwh
-						else
-							bwa.iconsFailed = (bwa.iconsFailed or 0) + #bwh
-							local bwy = os.clock()
-							for _, bwz in ipairs(bwh) do
-								bvj[bwz] = bwy
+							local bxq = (not true)
+							if bxo then
+								local bxr, bxs = pcall(function()
+									local bxt = bwn({
+										Url = bxb,
+										Method = "\80\79\83\84",
+										Headers = bsd(bxb),
+										Body = bxp,
+									})
+									return bwi(bxt)
+								end)
+								bxq = bxr and bxs == (not false)
+							end
+							if bxq then
+								bwu.iconsUploaded = (bwu.iconsUploaded or 0) + #bxd
+							else
+								bwu.iconsFailed = (bwu.iconsFailed or 0) + #bxd
+								local bxu = os.clock()
+								for _, bxv in ipairs(bxd) do
+									bwa[bxv] = bxu
+								end
 							end
 						end
+						task.wait(((0.05 * 4) / 4))
 					end
-					task.wait(((0.05 * 4) / 4))
+				end)
+				if not bwv then
+					for _, bxw in ipairs(bvy) do
+						bvz[bxw] = nil
+					end
+					table.clear(bvy)
+					cc.diag.warn("\80\97\119\98\111\111\107\32\105\99\111\110\32\119\111\114\107\101\114\32\102\97\105\108\101\100\58\32" .. tostring(bww))
 				end
-				bvk = (not not false)
+				bwc = (not true)
 			end)
 		end
-		local bxa = 0
+		local bxx = 0
 		while cb do
-			local bxb = cc.localDashboard
-			if not fl:Get() then
-				bxb.connected = (not true)
-				bxb.failures = 0
-				bxb.endpoint = nil
-				brq("\111\102\102", gx)
+			local bxy = cc.localDashboard
+			if not fv:Get() then
+				bxy.connected = (1 == 0)
+				bxy.failures = 0
+				bxy.endpoint = nil
+				bsh("\111\102\102", hh)
 				task.wait(1)
 			else
-				local bxc = brh(fm:Get())
-				local bxd = brb()
-				if not bxc then
-					bxb.connected = (not not false)
-					brq("\105\110\118\97\108\105\100\32\85\82\76\32\45\32\117\115\101\32" .. am, gz)
-					task.wait((-493 + 495))
-				elseif not bxd then
-					bxb.connected = (not true)
-					brq("\117\110\97\118\97\105\108\97\98\108\101\32\45\32\72\84\84\80\32\114\101\113\117\101\115\116\32\102\117\110\99\116\105\111\110\32\109\105\115\115\105\110\103", gz)
+				local bxz = bry(fw:Get())
+				local bya = brs()
+				if not bxz then
+					bxy.connected = (not true)
+					bsh("\105\110\118\97\108\105\100\32\85\82\76\32\45\32\117\115\101\32" .. am, hj)
+					task.wait((56 - 54))
+				elseif not bya then
+					bxy.connected = (1 == 0)
+					bsh("\117\110\97\118\97\105\108\97\98\108\101\32\45\32\72\84\84\80\32\114\101\113\117\101\115\116\32\102\117\110\99\116\105\111\110\32\109\105\115\115\105\110\103", hj)
 					task.wait(bit32.bxor(bit32.bxor(3, 1515870810), 1515870810))
 				else
-					if bxc ~= bxb.endpoint then
-						bxb.endpoint = bxc
-						bxb.connected = (not not false)
-						bxb.failures = 0
+					if bxz ~= bxy.endpoint then
+						bxy.endpoint = bxz
+						bxy.connected = (not not false)
+						bxy.failures = 0
 					end
-					if not bxb.connected then
-						brq(bxb.failures > 0 and "\114\101\99\111\110\110\101\99\116\105\110\103\46\46\46" or "\99\111\110\110\101\99\116\105\110\103\46\46\46", gy)
+					if not bxy.connected then
+						bsh(bxy.failures > 0 and "\114\101\99\111\110\110\101\99\116\105\110\103\46\46\46" or "\99\111\110\110\101\99\116\105\110\103\46\46\46", hi)
 					end
-					local bxe = cc.featureApi
+					local byb = cc.featureApi
 					if not cc.diagSampleAt or os.time() - cc.diagSampleAt >= bit32.bxor(bit32.bxor(120, 1515870810), 1515870810) then
 						cc.diagSampleAt = os.time()
 						cc.diag.push("\115\97\109\112\108\101", "\115\116\97\116\101\32\115\110\97\112\115\104\111\116", {
 							location = cc.currentDestination,
-							activity = dk.activity,
-							action = dk.actionStatus,
-							detail = dk.actionDetail,
-							pet = dk.petName,
-							petNeeds = brc(dk.petNeeds),
-							babyNeeds = brc(dk.babyNeeds),
-							egg = dk.eggName,
-							money = dk.money,
-							memory = bva(),
+							activity = dv.activity,
+							action = dv.actionStatus,
+							detail = dv.actionDetail,
+							pet = dv.petName,
+							petNeeds = brt(dv.petNeeds),
+							babyNeeds = brt(dv.babyNeeds),
+							egg = dv.eggName,
+							money = dv.money,
+							memory = bvr(),
 						})
 					end
-					local bxf = bsd()
-					local bxg = bti()
-					local bxh = bsu()
-					local bxi = {}
-					if bxe and type(bxe.tradeableItems) == "\102\117\110\99\116\105\111\110" then
-						local bxj, bxk = pcall(bxe.tradeableItems)
-						if bxj and type(bxk) == "\116\97\98\108\101" then
-							for bxl = 1, math.min(#bxk, 1000) do
-								local bxm = bxk[bxl]
-								if type(bxm) == "\116\97\98\108\101" and bxm.unique ~= nil and bxm.kind ~= nil then
-									bxi[#bxi + 1] = {
-										unique = tostring(bxm.unique),
-										kind = tostring(bxm.kind),
-										name = tostring(bxm.name or bxm.kind),
-										category = tostring(bxm.category or ""),
-										image = bxm.image,
-										rarity = bxm.rarity,
-										isEgg = bxm.isEgg,
-										temporary = bxm.temporary,
+					local byc = bsu()
+					local byd = btz()
+					local bye = btl()
+					local byf = {}
+					if byb and type(byb.tradeableItems) == "\102\117\110\99\116\105\111\110" then
+						local byg, byh = pcall(byb.tradeableItems)
+						if byg and type(byh) == "\116\97\98\108\101" then
+							for byi = 1, math.min(#byh, 1000) do
+								local byj = byh[byi]
+								if type(byj) == "\116\97\98\108\101" and byj.unique ~= nil and byj.kind ~= nil then
+									byf[#byf + 1] = {
+										unique = tostring(byj.unique),
+										kind = tostring(byj.kind),
+										name = tostring(byj.name or byj.kind),
+										category = tostring(byj.category or ""),
+										image = byj.image,
+										rarity = byj.rarity,
+										isEgg = byj.isEgg,
+										temporary = byj.temporary,
 									}
 								end
 							end
 						end
 					end
-					local bxn, bxo = {}, {}
+					local byk, byl = {}, {}
 					if type(cc.shopResults) == "\116\97\98\108\101" then
-						for bxp, bxq in pairs(cc.shopResults) do
-							if type(bxq) == "\116\97\98\108\101" then
-								local bxr = {
-									id = tostring(bxq.id or bxp),
-									status = bxq.status == "\115\117\99\99\101\115\115" and "\115\117\99\99\101\115\115" or "\101\114\114\111\114",
-									detail = tostring(bxq.detail or ""),
-									name = tostring(bxq.name or "\73\116\101\109"),
-									amount = tonumber(bxq.amount) or 1,
-									category = tostring(bxq.category or ""),
-									kind = tostring(bxq.kind or ""),
+						for bym, byn in pairs(cc.shopResults) do
+							if type(byn) == "\116\97\98\108\101" then
+								local byo = {
+									id = tostring(byn.id or bym),
+									status = byn.status == "\115\117\99\99\101\115\115" and "\115\117\99\99\101\115\115" or "\101\114\114\111\114",
+									detail = tostring(byn.detail or ""),
+									name = tostring(byn.name or "\73\116\101\109"),
+									amount = tonumber(byn.amount) or 1,
+									category = tostring(byn.category or ""),
+									kind = tostring(byn.kind or ""),
 								}
-								bxn[#bxn + 1] = bxr
-								bxo[tostring(bxp)] = bxq
+								byk[#byk + 1] = byo
+								byl[tostring(bym)] = byn
 							end
 						end
 					end
-					bxa += 1
-					local bxs = cc.diag.batch((138 - 98))
-					local bxt = bxs[#bxs] and bxs[#bxs].seq or nil
-					local bxu, bxv = pcall(function()
-						local bxw = {
+					bxx += 1
+					local byp = cc.diag.batch(bit32.bxor(bit32.bxor(40, 1515870810), 1515870810))
+					local byq = byp[#byp] and byp[#byp].seq or nil
+					local byr, bys = pcall(function()
+						local byt = {
 							id = tostring(b.UserId),
 							userId = b.UserId,
 							name = b.Name,
 							displayName = b.DisplayName,
 							placeId = game.PlaceId,
 							jobId = game.JobId,
-							revision = bxa,
-							assets = bxh,
+							revision = bxx,
+							assets = bye,
 							status = {
 								location = cc.currentDestination,
-								activity = dk.activity,
-								actionStatus = dk.actionStatus,
-								actionDetail = dk.actionDetail,
-								actionRetries = dk.actionRetries,
-								petName = dk.petName,
-								petKind = dk.petKind,
-								petImage = bxh.pet,
-								petRarity = dk.petRarity,
-								petAge = dk.petAge,
-								petFriendship = dk.petFriendship,
-								petXp = dk.petXp,
-								petNeeds = brc(dk.petNeeds),
-								babyNeeds = brc(dk.babyNeeds),
-								eggName = dk.eggName,
-								eggXp = dk.eggXp,
-								eggTarget = dk.eggTarget,
-								eggNote = dk.eggNote,
-								money = dk.money,
-								event = dk.event,
-								eventStatus = dk.eventStatus,
-								eventStats = bxf,
-								currencies = bxe and bxe.panelCurrencies() or nil,
-								players = bsr(),
-								inventory = bxg,
-								tradeable = bxi,
+								activity = dv.activity,
+								actionStatus = dv.actionStatus,
+								actionDetail = dv.actionDetail,
+								actionRetries = dv.actionRetries,
+								petName = dv.petName,
+								petKind = dv.petKind,
+								petImage = bye.pet,
+								petRarity = dv.petRarity,
+								petAge = dv.petAge,
+								petFriendship = dv.petFriendship,
+								petXp = dv.petXp,
+								petNeeds = brt(dv.petNeeds),
+								babyNeeds = brt(dv.babyNeeds),
+								eggName = dv.eggName,
+								eggXp = dv.eggXp,
+								eggTarget = dv.eggTarget,
+								eggNote = dv.eggNote,
+								money = dv.money,
+								event = dv.event,
+								eventStatus = dv.eventStatus,
+								eventStats = byc,
+								currencies = byb and byb.panelCurrencies() or nil,
+								players = bti(),
+								inventory = byd,
+								tradeable = byf,
 								trade = {
-									role = dk.trade.role,
-									state = dk.trade.state,
-									detail = dk.trade.detail,
-									round = dk.trade.round,
-									done = dk.trade.done,
-									batches = dk.trade.batches,
-									given = dk.trade.given,
-									remaining = dk.trade.remaining,
-									donor = dk.trade.donor,
-									licensed = dk.license.licensed,
+									role = dv.trade.role,
+									state = dv.trade.state,
+									detail = dv.trade.detail,
+									round = dv.trade.round,
+									done = dv.trade.done,
+									batches = dv.trade.batches,
+									given = dv.trade.given,
+									remaining = dv.trade.remaining,
+									donor = dv.trade.donor,
+									licensed = dv.license.licensed,
 								},
 							},
 						}
-						if #bxs > 0 then
-							bxw.events = bxs
+						if #byp > 0 then
+							byt.events = byp
 						end
-						if #bxn > 0 then
-							bxw.shopResults = bxn
+						if #byk > 0 then
+							byt.shopResults = byk
 						end
-						return ar:JSONEncode(bxw)
+						return ar:JSONEncode(byt)
 					end)
-					local bxx, bxy = (not not false), nil
-					local bxz = nil
-					if bxu then
-						local bya, byb = pcall(function()
-							return bxd({
-								Url = bxc,
+					local byu, byv = (not true), nil
+					local byw = nil
+					if byr then
+						local byx, byy = pcall(function()
+							return bya({
+								Url = bxz,
 								Method = "\80\79\83\84",
-								Headers = brm(bxc),
-								Body = bxv,
+								Headers = bsd(bxz),
+								Body = bys,
 							})
 						end)
-						if bya and type(byb) == "\116\97\98\108\101" then
-							local byc = tonumber(byb.StatusCode)
-							if byb.Success ~= (1 == 0) and (not byc or (byc >= (627 - 427) and byc < bit32.bxor(bit32.bxor(300, 1515870810), 1515870810))) then
-								bxx = (1 == 1)
-								bxz = byb
+						if byx and type(byy) == "\116\97\98\108\101" then
+							local byz = tonumber(byy.StatusCode)
+							if byy.Success ~= (not not false) and (not byz or (byz >= bit32.bxor(bit32.bxor(200, 1515870810), 1515870810) and byz < (1187 - 887))) then
+								byu = (1 == 1)
+								byw = byy
 							else
-								bxy = "\72\84\84\80\32" .. tostring(byc or "\101\114\114\111\114")
+								byv = "\72\84\84\80\32" .. tostring(byz or "\101\114\114\111\114")
 							end
 						else
-							bxy = "\114\101\113\117\101\115\116\32\102\97\105\108\101\100"
+							byv = "\114\101\113\117\101\115\116\32\102\97\105\108\101\100"
 						end
 					else
-						bxy = "\112\97\121\108\111\97\100\32\101\110\99\111\100\105\110\103\32\102\97\105\108\101\100"
+						byv = "\112\97\121\108\111\97\100\32\101\110\99\111\100\105\110\103\32\102\97\105\108\101\100"
 					end
-					if bxx then
-						bxb.connected = (not not true)
-						bxb.failures = 0
-						bxb.lastSync = os.time()
-						if bxt then
-							cc.diag.ack(bxt)
+					if byu then
+						bxy.connected = (1 == 1)
+						bxy.failures = 0
+						bxy.lastSync = os.time()
+						if byq then
+							cc.diag.ack(byq)
 						end
-						brq("\99\111\110\110\101\99\116\101\100", gw)
-						local byd = bvl(bxz)
-						if byd then
-							local bye = type(byd.commands) == "\116\97\98\108\101" and byd.commands or {}
-							if bxe and type(bxe.applyDashboardTrade) == "\102\117\110\99\116\105\111\110" and bye.trade ~= nil then
-								pcall(bxe.applyDashboardTrade, bye.trade)
+						for bza, bzb in pairs(byl) do
+							if cc.shopResults[bza] == bzb then
+								cc.shopResults[bza] = nil
 							end
-							if type(byd.shopOrders) == "\116\97\98\108\101" then
+						end
+						bsh("\99\111\110\110\101\99\116\101\100", hg)
+						local bzc = bwd(byw)
+						if bzc then
+							local bzd = type(bzc.commands) == "\116\97\98\108\101" and bzc.commands or {}
+							if byb and type(byb.applyDashboardTrade) == "\102\117\110\99\116\105\111\110" and bzd.trade ~= nil then
+								pcall(byb.applyDashboardTrade, bzd.trade)
+							end
+							if type(bzc.shopOrders) == "\116\97\98\108\101" then
 								cc.shopOrders = type(cc.shopOrders) == "\116\97\98\108\101" and cc.shopOrders or {}
-								for _, byf in ipairs(byd.shopOrders) do
-									if type(byf) == "\116\97\98\108\101" and byf.id ~= nil then
-										local byg = tostring(byf.id)
-										local byh = (1 == 0)
-										for _, byi in ipairs(cc.shopOrders) do
-											if type(byi) == "\116\97\98\108\101" and tostring(byi.id) == byg then
-												byh = (not not true)
+								for _, bze in ipairs(bzc.shopOrders) do
+									if type(bze) == "\116\97\98\108\101" and bze.id ~= nil then
+										local bzf = tostring(bze.id)
+										local bzg = (not true)
+										for _, bzh in ipairs(cc.shopOrders) do
+											if type(bzh) == "\116\97\98\108\101" and tostring(bzh.id) == bzf then
+												bzg = (1 == 1)
 												break
 											end
 										end
-										if not byh then
-											table.insert(cc.shopOrders, byf)
+										if not bzg then
+											if #cc.shopOrders >= (1197 - 941) then
+												table.remove(cc.shopOrders, 1)
+											end
+											table.insert(cc.shopOrders, bze)
 										end
 									end
 								end
-							end
-							for byj, byk in pairs(bxo) do
-								if cc.shopResults[byj] == byk then
-									cc.shopResults[byj] = nil
+								if byb and type(byb.pruneShopState) == "\102\117\110\99\116\105\111\110" then
+									pcall(byb.pruneShopState)
 								end
 							end
-							if byd.shopCatalogNeeded == (not not true) and bxe and type(bxe.shopCatalogRows) == "\116\97\98\108\101" and #bxe.shopCatalogRows > 0 then
-								local byl, bym = pcall(function()
+							if bzc.shopCatalogNeeded == (not false) and byb and type(byb.shopCatalogRows) == "\116\97\98\108\101" and #byb.shopCatalogRows > 0 then
+								local bzi, bzj = pcall(function()
 									return ar:JSONEncode({
-										rows = bxe.shopCatalogRows,
-										currencies = bxe.shopCatalogCurrencies or {},
+										rows = byb.shopCatalogRows,
+										currencies = byb.shopCatalogCurrencies or {},
 									})
 								end)
-								if byl then
+								if bzi then
 									pcall(function()
-										local byn = tostring(bxc):gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "\47\97\112\105\47\115\104\111\112\47\99\97\116\97\108\111\103")
-										bxd({
-											Url = byn,
+										local bzk = tostring(bxz):gsub("\47\97\112\105\47\99\108\105\101\110\116\115\47\115\121\110\99\36", "\47\97\112\105\47\115\104\111\112\47\99\97\116\97\108\111\103")
+										bya({
+											Url = bzk,
 											Method = "\80\79\83\84",
-											Headers = brm(byn),
-											Body = bym,
+											Headers = bsd(bzk),
+											Body = bzj,
 										})
 									end)
 								end
 							end
-							if type(byd.icons) == "\116\97\98\108\101" then
-								bvt(byd.icons, bxd, bxc)
+							if type(bzc.icons) == "\116\97\98\108\101" then
+								bwl(bzc.icons, bya, bxz)
 							end
 						end
 					else
-						bxb.connected = (not not false)
-						bxb.failures += 1
-						brq("\100\105\115\99\111\110\110\101\99\116\101\100\32\45\32\114\101\116\114\121\105\110\103" .. (bxy and ("\32\40" .. bxy .. ")") or ""), gz)
+						bxy.connected = (1 == 0)
+						bxy.failures += 1
+						bsh("\100\105\115\99\111\110\110\101\99\116\101\100\32\45\32\114\101\116\114\121\105\110\103" .. (byv and ("\32\40" .. byv .. ")") or ""), hj)
 					end
-					local byo
-					if bxb.connected then
-						byo = ex.lowMemory:Get() and ((2.5 * 2) / 2) or ((1.5 * 5) / 5)
+					local bzl
+					if bxy.connected then
+						bzl = fh.lowMemory:Get() and ((2.5 * 2) / 2) or ((1.5 * 4) / 4)
 					else
-						byo = bxb.failures > bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) and (-944 + 950) or (-563 + 566)
+						bzl = bxy.failures > (-632 + 634) and bit32.bxor(bit32.bxor(6, 1515870810), 1515870810) or (61 - 58)
 					end
-					task.wait(byo)
+					task.wait(bzl)
 				end
 			end
 		end
@@ -9255,495 +9321,499 @@ do
 end
 task.spawn(function()
 	while cb do
-		local byp = ((0.12 * 4) / 4)
-		if ek or fo then
-			byp = ((0.02 * 10) / 10)
+		local bzm = ((0.12 * 2) / 2)
+		if eu or fy then
+			bzm = ((0.02 * 10) / 10)
 		elseif cc.inEventArena then
-			local byq = os.clock() - (cc.eventActiveAt or -math.huge) < ((0.35 * 5) / 5)
-			byp = byq and ((0.03 * 10) / 10) or ((0.06 * 5) / 5)
-		elseif dh or ca or ej then
-			byp = ((0.06 * 2) / 2)
-		elseif ka then
-			byp = ex.lowMemory:Get() and ((0.4 * 10) / 10) or ((0.3 * 5) / 5)
-		elseif ex.lowMemory:Get() then
-			byp = ((0.2 * 2) / 2)
+			local bzn = os.clock() - (cc.eventActiveAt or -math.huge) < ((0.35 * 2) / 2)
+			bzm = bzn and ((0.03 * 10) / 10) or ((0.06 * 4) / 4)
+		elseif ds or ca or et then
+			bzm = ((0.06 * 4) / 4)
+		elseif kk then
+			bzm = fh.lowMemory:Get() and ((0.4 * 5) / 5) or ((0.3 * 4) / 4)
+		elseif fh.lowMemory:Get() then
+			bzm = ((0.2 * 5) / 5)
 		end
-		task.wait(byp)
-		local byr = ei.get_current_location()
-		local bys = byr and byr.destination_id
-		cc.currentDestination = bys
-		local byt = (not true)
-		if bys then
-			for _, byu in pairs(fq) do
-				if bys:sub(1, #byu) == byu then
-					byt = (1 == 1)
+		task.wait(bzm)
+		dk()
+		local bzo = es.get_current_location()
+		local bzp = bzo and bzo.destination_id
+		cc.currentDestination = bzp
+		local bzq = (1 == 0)
+		if bzp then
+			for _, bzr in pairs(ga) do
+				if bzp:sub(1, #bzr) == bzr then
+					bzq = (not not true)
 					break
 				end
 			end
 		end
-		if not byt and cc.inEventArena then
-			abo()
+		if not bzq and cc.inEventArena then
+			acc()
 		end
-		cc.inEventArena = byt
-		ask.watchdogTick(byr, bys)
-		ask.claimRewards()
-		ask.saveResume((not not false))
-		ask.tick(os.clock())
-		local byv = cc.featureApi
-		if byv then
-			byv.zeroClickTick()
-			byv.licenseTick()
-			byv.tradeTick()
-			byv.familyTick()
+		cc.inEventArena = bzq
+		asy.watchdogTick(bzo, bzp)
+		asy.claimRewards()
+		asy.saveResume((not not false))
+		asy.tick(os.clock())
+		local bzs = cc.featureApi
+		if bzs then
+			bzs.zeroClickTick()
+			bzs.licenseTick()
+			bzs.tradeTick()
+			bzs.familyTick()
 		end
-		if ek and not ei.entering then
-			local byw = ek
-			ek = nil
-			if fp and byw == fp.name then
+		if eu and not es.entering then
+			local bzt = eu
+			eu = nil
+			if fz and bzt == fz.name then
 				cc.eventTeleportAt = os.clock()
 			end
-			local byx, byy = pcall(ny, byw)
-			if not byx then
-				cc.diag.warn("\80\97\119\98\111\111\107\32\116\101\108\101\112\111\114\116\32\102\97\105\108\101\100\58\32" .. tostring(byy))
-			elseif byy then
-				if ej then
-					tw.abort(ej, "\84\101\108\101\112\111\114\116\32\114\101\113\117\101\115\116\101\100")
+			local bzu, bzv = pcall(oi, bzt)
+			if not bzu then
+				cc.diag.warn("\80\97\119\98\111\111\107\32\116\101\108\101\112\111\114\116\32\102\97\105\108\101\100\58\32" .. tostring(bzv))
+			elseif bzv then
+				if et then
+					ug.abort(et, "\84\101\108\101\112\111\114\116\32\114\101\113\117\101\115\116\101\100")
 				end
-				if ej == "\114\105\100\101" then
-					oq()
+				if et == "\114\105\100\101" then
+					pc()
 				end
-				ej = nil
-				of = nil
-				wd = os.clock() + bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
-				local byz = nx[byw]
-				cc.manualTeleportDest = byz and byz[1] or nil
-				cc.manualTeleportFrom = bys
+				et = nil
+				oq = nil
+				wn = os.clock() + (-721 + 727)
+				local bzw = oh[bzt]
+				cc.manualTeleportDest = bzw and bzw[1] or nil
+				cc.manualTeleportFrom = bzp
 				cc.manualTeleportAt = os.clock()
 			end
 		end
 		if cc.tradeBusy or cc.licenseRunning then
-			dh = (1 == 0)
-			if ej then
-				tw.abort(ej, "\65\117\116\111\32\116\114\97\100\101\32\111\114\32\108\105\99\101\110\115\101")
-				ej = nil
+			ds = (not not false)
+			if et then
+				ug.abort(et, "\65\117\116\111\32\116\114\97\100\101\32\111\114\32\108\105\99\101\110\115\101")
+				et = nil
 			end
-			of = nil
-			dk.activity = nil
-			local bza = tonumber(d.get("\109\111\110\101\121"))
-			if bza then
-				dk.money = bza
+			oq = nil
+			dv.activity = nil
+			local bzx = tonumber(d.get("\109\111\110\101\121"))
+			if bzx then
+				dv.money = bzx
 			end
 			continue
 		end
-		if not fp and ep:Get() then
-			local bzb = d.get("\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
-			local bzc = bzb and bzb.timestamp - os.time()
-			if bzb and bzc and bzc <= bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) and bzc >= -(-812 + 827) and cc.eventJoinCycle ~= bzb.identifier then
-				cc.eventJoinCycle = bzb.identifier
-				fp = {
+		if not fz and ez:Get() then
+			local bzy = d.get("\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
+			local bzz = bzy and bzy.timestamp - os.time()
+			if bzy and bzz and bzz <= (377 - 347) and bzz >= -(163 - 148) and cc.eventJoinCycle ~= bzy.identifier then
+				cc.eventJoinCycle = bzy.identifier
+				fz = {
 					name = "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121",
 					id = "\102\117\114\110\105\116\117\114\101\95\102\114\101\110\122\121",
 					started = os.clock(),
-					entered = (1 == 0),
+					entered = (not true),
 				}
-				ek = "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"
+				eu = "\70\114\111\115\116\105\110\103\32\70\114\101\110\122\121"
 			end
 		end
-		if not fp and eq:Get() then
-			local bzd = d.get("\112\114\111\112\104\117\110\116\95\50\48\50\54\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
-			local bze = bzd and bzd.timestamp - os.time()
-			if bzd and bze and bze <= bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) and bze >= -(-863 + 878) and cc.mimicJoinCycle ~= bzd.identifier then
-				cc.mimicJoinCycle = bzd.identifier
-				fp = {
+		if not fz and fa:Get() then
+			local caa = d.get("\112\114\111\112\104\117\110\116\95\50\48\50\54\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
+			local cab = caa and caa.timestamp - os.time()
+			if caa and cab and cab <= bit32.bxor(bit32.bxor(30, 1515870810), 1515870810) and cab >= -bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) and cc.mimicJoinCycle ~= caa.identifier then
+				cc.mimicJoinCycle = caa.identifier
+				fz = {
 					name = "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115",
 					id = "\112\114\111\112\104\117\110\116\95\50\48\50\54",
 					started = os.clock(),
-					entered = (not true),
+					entered = (1 == 0),
 				}
-				ek = "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"
+				eu = "\77\105\115\116\108\101\116\111\101\32\77\105\109\105\99\115"
 			end
 		end
-		if not fp and er:Get() then
-			local bzf = d.get("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
-			local bzg = bzf and bzf.timestamp - os.time()
-			if bzf and bzg and bzg <= (-743 + 773) and bzg >= -(85 - 70) and cc.holidayPixJoinCycle ~= bzf.identifier then
-				cc.holidayPixJoinCycle = bzf.identifier
-				fp = {
+		if not fz and fb:Get() then
+			local cac = d.get("\119\105\108\100\108\105\102\101\95\116\111\117\114\95\99\121\99\108\101\95\116\105\109\101\115\116\97\109\112")
+			local cad = cac and cac.timestamp - os.time()
+			if cac and cad and cad <= (-89 + 119) and cad >= -(164 - 149) and cc.holidayPixJoinCycle ~= cac.identifier then
+				cc.holidayPixJoinCycle = cac.identifier
+				fz = {
 					name = "\72\111\108\105\100\97\121\32\80\105\120",
 					id = "\119\105\108\100\108\105\102\101\95\116\111\117\114",
 					started = os.clock(),
-					entered = (not true),
+					entered = (not not false),
 				}
-				ek = "\72\111\108\105\100\97\121\32\80\105\120"
+				eu = "\72\111\108\105\100\97\121\32\80\105\120"
 			end
 		end
-		if fp then
-			local bzh = fq[fp.name]
-			local bzi = fr[fp.name]
-			local bzj = bys and bys:sub(1, #bzh) == bzh
-			local bzk = bzi and bys and bys:sub(1, #bzi) == bzi
-			if bzj then
-				fp.entered = (1 == 1)
-				fp.wasInArena = (not false)
-			elseif bzk then
-				fp.entered = (1 == 1)
+		if fz then
+			local cae = ga[fz.name]
+			local caf = gb[fz.name]
+			local cag = bzp and bzp:sub(1, #cae) == cae
+			local cah = caf and bzp and bzp:sub(1, #caf) == caf
+			if cag then
+				fz.entered = (not not true)
+				fz.wasInArena = (not not true)
+			elseif cah then
+				fz.entered = (not not true)
 			end
-			local bzl = jz.is_participating(fp.id)
-			local bzm = os.clock()
-			if not fp.entered and not bzj and not bzk and not ek and not ei.entering and bzm - (cc.eventTeleportAt or -math.huge) > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
-				cc.eventTeleportAt = bzm
-				ek = fp.name
+			local cai = kj.is_participating(fz.id)
+			local caj = os.clock()
+			if not fz.entered and not cag and not cah and not eu and not es.entering and caj - (cc.eventTeleportAt or -math.huge) > bit32.bxor(bit32.bxor(8, 1515870810), 1515870810) then
+				cc.eventTeleportAt = caj
+				eu = fz.name
 			end
-			if bzj and not bzl then
-				fp.endedAt = fp.endedAt or bzm
-			elseif bzl then
-				fp.endedAt = nil
-			elseif fp.wasInArena and not bzj then
-				fp.endedAt = fp.endedAt or bzm
+			if cag and not cai then
+				fz.endedAt = fz.endedAt or caj
+			elseif cai then
+				fz.endedAt = nil
+			elseif fz.wasInArena and not cag then
+				fz.endedAt = fz.endedAt or caj
 			end
-			local bzn = fp.endedAt and bzm - fp.endedAt > bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
-			local bzo = not fp.wasInArena and bzm - fp.started > bit32.bxor(bit32.bxor(180, 1515870810), 1515870810) and not bzj and not bzl
-			if bzn or bzo then
-				abr()
+			local cak = fz.endedAt and caj - fz.endedAt > (-280 + 286)
+			local cal = not fz.wasInArena and caj - fz.started > (1065 - 885) and not cag and not cai
+			if cak or cal then
+				acf()
 			else
-				if ej then
-					tw.abort(ej, "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110")
+				if et then
+					ug.abort(et, "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110")
 				end
-				if ej == "\114\105\100\101" then
-					oq()
+				if et == "\114\105\100\101" then
+					pc()
 				end
-				ej = nil
-				of = nil
-				abp(fp.name)
-				abq(fp.name, fp.id, bys)
+				et = nil
+				oq = nil
+				acd(fz.name)
+				ace(fz.name, fz.id, bzp)
 				continue
 			end
-		elseif bys then
-			local bzp = nil
-			for bzq, bzr in pairs(fq) do
-				if bys:sub(1, #bzr) == bzr then
-					bzp = bzq
+		elseif bzp then
+			local cam = nil
+			for can, cao in pairs(ga) do
+				if bzp:sub(1, #cao) == cao then
+					cam = can
 					break
 				end
 			end
-			if bzp then
-				if ej then
-					tw.abort(ej, "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110")
+			if cam then
+				if et then
+					ug.abort(et, "\69\118\101\110\116\32\97\117\116\111\109\97\116\105\111\110")
 				end
-				if ej == "\114\105\100\101" then
-					oq()
+				if et == "\114\105\100\101" then
+					pc()
 				end
-				ej = nil
-				of = nil
-				abp(bzp)
-				abq(bzp, nil, bys)
-				local bzs = fs[bzp]
-				if bzs and jz.is_participating(bzs) then
+				et = nil
+				oq = nil
+				acd(cam)
+				ace(cam, nil, bzp)
+				local cap = gc[cam]
+				if cap and kj.is_participating(cap) then
 					continue
 				end
 			else
-				abp(nil)
+				acd(nil)
 			end
 		else
-			abp(nil)
+			acd(nil)
 		end
-		if fo then
-			local bzt = fo
-			fo = nil
-			local bzu, bzv = pcall(function()
-				return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", bzt.kind, {
-					buy_count = bzt.amount,
+		if fy then
+			local caq = fy
+			fy = nil
+			local car, cas = pcall(function()
+				return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\102\111\111\100", caq.kind, {
+					buy_count = caq.amount,
 				})
 			end)
-			if not bzu or bzv ~= "\115\117\99\99\101\115\115" then
-				cc.diag.warn("\80\97\119\98\111\111\107\32\102\114\101\101\32\102\111\111\100\32\102\97\105\108\101\100\58\32" .. tostring(bzv))
+			if not car or cas ~= "\115\117\99\99\101\115\115" then
+				cc.diag.warn("\80\97\119\98\111\111\107\32\102\114\101\101\32\102\111\111\100\32\102\97\105\108\101\100\58\32" .. tostring(cas))
 			end
 		end
-		local bzw = nil
-		if es:Get() then
-			bzw = aaf()
-			if not bzw then
-				local bzx = cc.eggBuyFailed and bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) or bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)
-				if os.clock() - (cc.eggBuy or -math.huge) > bzx then
+		local cat = nil
+		if fc:Get() then
+			local cau = fi:Get()
+			local cav = du[cau]
+			cat = aap(cav)
+			if not cat then
+				local caw = cc.eggBuyFailed and bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) or (651 - 645)
+				if os.clock() - (cc.eggBuy or -math.huge) > caw then
 					cc.eggBuy = os.clock()
-					local bzy = ey:Get()
-					local bzz = dj[bzy] or "\99\114\97\99\107\101\100\95\101\103\103"
-					local caa = di.pets[bzz]
-					local cab = caa and tonumber(caa.cost)
-					local cac = tonumber(d.get("\109\111\110\101\121"))
-					if not cab then
-						cc.eggBuyFailed = (not not true)
-						dk.eggNote = tostring(bzy) .. "\32\105\115\32\110\111\116\32\102\111\114\32\115\97\108\101"
-					elseif cac and cac < cab then
+					local cax = cav and dt.pets[cav]
+					local cay = cax and tonumber(cax.cost)
+					local caz = tonumber(d.get("\109\111\110\101\121"))
+					if not cav then
+						cc.eggBuyFailed = (1 == 1)
+						dv.eggNote = tostring(cau) .. "\32\105\115\32\110\111\116\32\115\117\112\112\111\114\116\101\100"
+					elseif not cay then
 						cc.eggBuyFailed = (not false)
-						dk.eggNote = "\78\111\116\32\101\110\111\117\103\104\32\98\117\99\107\115\32\40" .. math.floor(cac) .. "/" .. cab .. ")"
+						dv.eggNote = tostring(cau) .. "\32\105\115\32\110\111\116\32\102\111\114\32\115\97\108\101"
+					elseif caz and caz < cay then
+						cc.eggBuyFailed = (not not true)
+						dv.eggNote = "\78\111\116\32\101\110\111\117\103\104\32\98\117\99\107\115\32\40" .. math.floor(caz) .. "/" .. cay .. ")"
 					else
-						local cad, cae = pcall(function()
-							return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\112\101\116\115", bzz, {
+						local cba, cbb = pcall(function()
+							return a.API["\83\104\111\112\65\80\73\47\66\117\121\73\116\101\109"]:InvokeServer("\112\101\116\115", cav, {
 								buy_count = 1,
 							})
 						end)
-						if cad and (cae == "\115\117\99\99\101\115\115" or cae == (1 == 1)) then
-							cc.eggBuyFailed = (not not false)
-							dk.eggNote = "\66\111\117\103\104\116\32" .. tostring(bzy)
+						if cba and (cbb == "\115\117\99\99\101\115\115" or cbb == (not false)) then
+							cc.eggBuyFailed = (not true)
+							dv.eggNote = "\66\111\117\103\104\116\32" .. tostring(cau)
 						else
-							cc.eggBuyFailed = (not not true)
-							dk.eggNote = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(cae)
-							cc.diag.warn("\80\97\119\98\111\111\107\32\101\103\103\32\98\117\121\32\102\97\105\108\101\100\58\32" .. tostring(cae))
+							cc.eggBuyFailed = (1 == 1)
+							dv.eggNote = "\66\117\121\32\102\97\105\108\101\100\58\32" .. tostring(cbb)
+							cc.diag.warn("\80\97\119\98\111\111\107\32\101\103\103\32\98\117\121\32\102\97\105\108\101\100\58\32" .. tostring(cbb))
 						end
 					end
 				end
 			end
 		end
-		dh = bz or bzw ~= nil
-		dk.activity = ej
+		ds = bz or cat ~= nil
+		dv.activity = et
 		do
-			local caf = tonumber(d.get("\109\111\110\101\121"))
-			if caf then
-				dk.money = caf
+			local cbc = tonumber(d.get("\109\111\110\101\121"))
+			if cbc then
+				dv.money = cbc
 			end
-			if bzw then
-				local cag = di.pets[bzw.kind]
-				dk.eggName = (cag and cag.name) or bzw.kind
-				dk.eggTarget = tonumber(cag and cag.xp_to_hatch) or (615 - 115)
+			if cat then
+				local cbd = dt.pets[cat.kind]
+				dv.eggName = (cbd and cbd.name) or cat.kind
+				dv.eggTarget = tonumber(cbd and cbd.xp_to_hatch) or bit32.bxor(bit32.bxor(500, 1515870810), 1515870810)
 			else
-				dk.eggName = nil
-				dk.eggTarget = (890 - 390)
-				dk.eggXp = 0
+				dv.eggName = nil
+				dv.eggTarget = bit32.bxor(bit32.bxor(500, 1515870810), 1515870810)
+				dv.eggXp = 0
 			end
 		end
-		if os.clock() < wd then
-			local cah = os.clock() - (cc.manualTeleportAt or 0)
-			local cai = cc.manualTeleportDest
-			local caj = cc.manualTeleportFrom
-			local cak = not ei.entering and cah > ((0.35 * 4) / 4) and ((cai and bys == cai) or bys ~= caj)
-			if cak then
-				wd = 0
+		if os.clock() < wn then
+			local cbe = os.clock() - (cc.manualTeleportAt or 0)
+			local cbf = cc.manualTeleportDest
+			local cbg = cc.manualTeleportFrom
+			local cbh = not es.entering and cbe > ((0.35 * 2) / 2) and ((cbf and bzp == cbf) or bzp ~= cbg)
+			if cbh then
+				wn = 0
 				cc.manualTeleportDest = nil
 				cc.manualTeleportFrom = nil
 			else
 				continue
 			end
 		end
-		if en:Get() then
-			local cal = d.get("\112\101\116\95\112\114\111\103\114\101\115\115\105\111\110\95\114\101\119\97\114\100\115\95\109\97\110\97\103\101\114")
-			for cam, can in pairs(cal and cal.boxes or {}) do
-				for cao, cap in pairs(can) do
-					for caq in pairs(cap) do
-						local car = "\103\105\102\116\58" .. tostring(caq)
-						if os.clock() - (cc[car] or -math.huge) > (-374 + 379) then
-							cc[car] = os.clock()
-							a.API["\80\101\116\65\80\73\47\67\108\97\105\109\80\114\111\103\114\101\115\115\105\111\110\82\101\119\97\114\100"]:FireServer(cam, cao, caq)
+		if ex:Get() then
+			local cbi = d.get("\112\101\116\95\112\114\111\103\114\101\115\115\105\111\110\95\114\101\119\97\114\100\115\95\109\97\110\97\103\101\114")
+			for cbj, cbk in pairs(cbi and cbi.boxes or {}) do
+				for cbl, cbm in pairs(cbk) do
+					for cbn in pairs(cbm) do
+						local cbo = "\103\105\102\116\58" .. tostring(cbn)
+						if os.clock() - (cc[cbo] or -math.huge) > bit32.bxor(bit32.bxor(5, 1515870810), 1515870810) then
+							cc[cbo] = os.clock()
+							a.API["\80\101\116\65\80\73\47\67\108\97\105\109\80\114\111\103\114\101\115\115\105\111\110\82\101\119\97\114\100"]:FireServer(cbj, cbl, cbn)
 						end
 					end
 				end
 			end
 		end
-		local cas = b.Character
-		local cat = cas and cas:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-		if ei.entering then
+		local cbp = b.Character
+		local cbq = cbp and cbp:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+		if es.entering then
 			continue
 		end
-		if byr and byr.destination_id == "\77\97\105\110\77\97\112" and cat and cat.Position.Y < -bit32.bxor(bit32.bxor(80, 1515870810), 1515870810) then
-			if oy and (cat.Position - ox).Magnitude < (105 - 65) then
-				local cau = (ej == "\119\97\108\107" or ej == "\114\105\100\101") and dh
-				if not cau then
-					nn("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", nil, "\119\97\108\107\45\101\120\105\116")
+		if bzo and bzo.destination_id == "\77\97\105\110\77\97\112" and cbq and cbq.Position.Y < -(-830 + 910) then
+			if pi and (cbq.Position - ph).Magnitude < bit32.bxor(bit32.bxor(40, 1515870810), 1515870810) then
+				local cbr = (et == "\119\97\108\107" or et == "\114\105\100\101") and ds
+				if not cbr then
+					nx("\77\97\105\110\77\97\112", "\78\101\105\103\104\98\111\114\104\111\111\100\47\77\97\105\110\68\111\111\114", nil, "\119\97\108\107\45\101\120\105\116")
 					continue
 				end
 			else
-				nn("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
+				nx("\104\111\117\115\105\110\103", "\77\97\105\110\68\111\111\114", {
 					house_owner = b,
 				})
 				continue
 			end
 		end
-		local cav = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and zd() or {}
-		dk.babyNeeds = cav
-		local caw = {}
-		local cax = e.get_my_equipped_char_wrappers()[1]
-		local cay = cax and qf()[cax.pet_unique]
-		if cax then
-			local caz = cay and di.pets[cay.kind]
-			dk.petName = caz and caz.name or (cay and cay.kind) or nil
-			dk.petImage = caz and caz.image or nil
-			dk.petKind = cay and cay.kind or nil
-			dk.petRarity = caz and caz.rarity or nil
-			local cba = cay and type(cay.properties) == "\116\97\98\108\101" and cay.properties or {}
-			local cbb = tonumber(cba.age)
-			dk.petAge = cbb and math.floor(cbb + ((0.5 * 5) / 5)) or nil
-			local cbc = tonumber(cba.friendship_level)
-			dk.petFriendship = cbc and math.floor(cbc + ((0.5 * 2) / 2)) or nil
-			local cbd = cax.pet_progression
-			local cbe = tonumber(cba.xp) or tonumber(cbd and cbd.xp)
-			dk.petXp = cbe and math.floor(cbe + ((0.5 * 10) / 10)) or nil
+		local cbs = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and zn() or {}
+		dv.babyNeeds = cbs
+		local cbt = {}
+		local cbu = e.get_my_equipped_char_wrappers()[1]
+		local cbv = cbu and qp()[cbu.pet_unique]
+		if cbu then
+			local cbw = cbv and dt.pets[cbv.kind]
+			dv.petName = cbw and cbw.name or (cbv and cbv.kind) or nil
+			dv.petImage = cbw and cbw.image or nil
+			dv.petKind = cbv and cbv.kind or nil
+			dv.petRarity = cbw and cbw.rarity or nil
+			local cbx = cbv and type(cbv.properties) == "\116\97\98\108\101" and cbv.properties or {}
+			local cby = tonumber(cbx.age)
+			dv.petAge = cby and math.floor(cby + ((0.5 * 5) / 5)) or nil
+			local cbz = tonumber(cbx.friendship_level)
+			dv.petFriendship = cbz and math.floor(cbz + ((0.5 * 2) / 2)) or nil
+			local cca = cbu.pet_progression
+			local ccb = tonumber(cbx.xp) or tonumber(cca and cca.xp)
+			dv.petXp = ccb and math.floor(ccb + ((0.5 * 5) / 5)) or nil
 		else
-			dk.petName = nil
-			dk.petImage = nil
-			dk.petKind = nil
-			dk.petRarity = nil
-			dk.petAge = nil
-			dk.petFriendship = nil
-			dk.petXp = nil
+			dv.petName = nil
+			dv.petImage = nil
+			dv.petKind = nil
+			dv.petRarity = nil
+			dv.petAge = nil
+			dv.petFriendship = nil
+			dv.petXp = nil
 		end
-		if bzw then
-			if cax and cax.pet_unique == bzw.unique then
-				local cbf = cax.pet_progression
-				dk.eggXp = tonumber(cbf and cbf.xp) or tonumber(bzw.properties and bzw.properties.xp) or 0
+		if cat then
+			if cbu and cbu.pet_unique == cat.unique then
+				local ccc = cbu.pet_progression
+				dv.eggXp = tonumber(ccc and ccc.xp) or tonumber(cat.properties and cat.properties.xp) or 0
 			else
-				dk.eggXp = tonumber(bzw.properties and bzw.properties.xp) or 0
+				dv.eggXp = tonumber(cat.properties and cat.properties.xp) or 0
 			end
 		end
-		if dh and cax then
-			caw = f.get_ailments_for_pet_item_serialized(cax.pet_unique)
+		if ds and cbu then
+			cbt = f.get_ailments_for_pet_item_serialized(cbu.pet_unique)
 		end
-		dk.petNeeds = caw
-		local cbg = jt(cas, jr) or (cax and cax.char and jt(cax.char, js))
-		local cbh = cax and jk(cax.char)
-		local cbi = jk(b.Character)
-		if cc.petFurnitureNeed and not caw[cc.petFurnitureNeed] then
+		dv.petNeeds = cbt
+		local ccd = kd(cbp, kb) or (cbu and cbu.char and kd(cbu.char, kc))
+		local cce = cbu and ju(cbu.char)
+		local ccf = ju(b.Character)
+		if cc.petFurnitureNeed and not cbt[cc.petFurnitureNeed] then
 			cc.petFurnitureNeed = nil
 			cc.petFurniturePart = nil
 		end
-		if cc.babyFurnitureNeed and not cav[cc.babyFurnitureNeed] then
+		if cc.babyFurnitureNeed and not cbs[cc.babyFurnitureNeed] then
 			cc.babyFurnitureNeed = nil
 			cc.babyFurniturePart = nil
 		end
-		if cax and cbh and not caw[cbh] and os.clock() - (cc.petExitCheck or -math.huge) > ((1.5 * 10) / 10) then
+		if cbu and cce and not cbt[cce] and os.clock() - (cc.petExitCheck or -math.huge) > ((1.5 * 2) / 2) then
 			cc.petExitCheck = os.clock()
-			local cbj, cbk = pcall(jq.exit_furniture_states, cax)
-			if not cbj then
-				cc.diag.warn("\80\97\119\98\111\111\107\32\112\101\116\32\102\117\114\110\105\116\117\114\101\32\101\120\105\116\32\102\97\105\108\101\100\58\32" .. tostring(cbk))
+			local ccg, cch = pcall(ka.exit_furniture_states, cbu)
+			if not ccg then
+				cc.diag.warn("\80\97\119\98\111\111\107\32\112\101\116\32\102\117\114\110\105\116\117\114\101\32\101\120\105\116\32\102\97\105\108\101\100\58\32" .. tostring(cch))
 			end
 		end
-		if cbi and not cav[cbi] and os.clock() - (cc.babyExitCheck or -math.huge) > 1 then
+		if ccf and not cbs[ccf] and os.clock() - (cc.babyExitCheck or -math.huge) > 1 then
 			cc.babyExitCheck = os.clock()
 			task.spawn(function()
-				local cbl, cbm = pcall(function()
-					je.exit_seat_states({
+				local cci, ccj = pcall(function()
+					jo.exit_seat_states({
 						yield = (not not true),
 					})
 				end)
-				if not cbl then
-					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\117\114\110\105\116\117\114\101\32\101\120\105\116\32\102\97\105\108\101\100\58\32" .. tostring(cbm))
+				if not cci then
+					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\117\114\110\105\116\117\114\101\32\101\120\105\116\32\102\97\105\108\101\100\58\32" .. tostring(ccj))
 				end
-				task.wait(((0.4 * 2) / 2))
-				local cbn = b.Character
-				local cbo = cb and jk(cbn)
-				local cbp = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and zd() or {}
-				if cbo and not cbp[cbo] then
-					local cbq = cbn and cbn:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
-					local cbr = cbn and cbn:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
-					if cbq then
-						cbq.PlatformStand = (not true)
-						cbq.Sit = (not not false)
+				task.wait(((0.4 * 10) / 10))
+				local cck = b.Character
+				local ccl = cb and ju(cck)
+				local ccm = ca and d.get("\116\101\97\109") == "\66\97\98\105\101\115" and zn() or {}
+				if ccl and not ccm[ccl] then
+					local ccn = cck and cck:FindFirstChildOfClass("\72\117\109\97\110\111\105\100")
+					local cco = cck and cck:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+					if ccn then
+						ccn.PlatformStand = (not true)
+						ccn.Sit = (not not false)
 					end
-					if cbr then
-						cbr.Anchored = (not not false)
+					if cco then
+						cco.Anchored = (not not false)
 					end
 					pcall(function()
-						local cbs = a.API:FindFirstChild("\65\100\111\112\116\65\80\73\47\69\120\105\116\83\101\97\116\83\116\97\116\101\115")
-						if cbs then
-							cbs:FireServer()
+						local ccp = a.API:FindFirstChild("\65\100\111\112\116\65\80\73\47\69\120\105\116\83\101\97\116\83\116\97\116\101\115")
+						if ccp then
+							ccp:FireServer()
 						end
 					end)
 				end
 			end)
 		end
-		if cc.playToyUnique and not caw.play then
-			local cbt = cc.playToyUnique
+		if cc.playToyUnique and not cbt.play then
+			local ccq = cc.playToyUnique
 			cc.playToyUnique = nil
 			cc.playUse = nil
 			pcall(function()
-				a.API["\84\111\111\108\65\80\73\47\85\110\101\113\117\105\112"]:InvokeServer(cbt)
+				a.API["\84\111\111\108\65\80\73\47\85\110\101\113\117\105\112"]:InvokeServer(ccq)
 			end)
 		end
-		local cbu = ej == "\114\105\100\101" and cc.rideBlockedAt and os.clock() - cc.rideBlockedAt < (-696 + 711)
-		if ej and (cbu or not ((dh and caw[ej]) or (ca and cav[ej]))) then
-			if cbu then
-				tw.abort(ej, "\82\105\100\101\32\116\101\109\112\111\114\97\114\105\108\121\32\98\108\111\99\107\101\100")
+		local ccr = et == "\114\105\100\101" and cc.rideBlockedAt and os.clock() - cc.rideBlockedAt < bit32.bxor(bit32.bxor(15, 1515870810), 1515870810)
+		if et and (ccr or not ((ds and cbt[et]) or (ca and cbs[et]))) then
+			if ccr then
+				ug.abort(et, "\82\105\100\101\32\116\101\109\112\111\114\97\114\105\108\121\32\98\108\111\99\107\101\100")
 			else
-				tw.success(ej)
+				ug.success(et)
 			end
-			if ej == "\114\105\100\101" then
-				oq()
+			if et == "\114\105\100\101" then
+				pc()
 			end
-			ej = nil
-			of = nil
+			et = nil
+			oq = nil
 		end
-		local cbv = ej and ((dh and caw[ej]) or (ca and cav[ej]))
-		local cbw = (dh and caw.camping) or (ca and cav.camping)
-		tw.checkCare(caw, cav, cay, cbh, cbi, {
-			destination = bys,
-			locationTaskPending = cbv,
-			campNeed = cbw,
-			ridingActive = cbg,
-			petReady = dh and cax ~= nil and cay ~= nil,
+		local ccs = et and ((ds and cbt[et]) or (ca and cbs[et]))
+		local cct = (ds and cbt.camping) or (ca and cbs.camping)
+		ug.checkCare(cbt, cbs, cbv, cce, ccf, {
+			destination = bzp,
+			locationTaskPending = ccs,
+			campNeed = cct,
+			ridingActive = ccd,
+			petReady = ds and cbu ~= nil and cbv ~= nil,
 			babyReady = ca,
-			suspended = fp ~= nil or cc.inEventArena or ei.entering,
+			suspended = fz ~= nil or cc.inEventArena or es.entering,
 		})
-		if dh then
-			local cbx = cax
-			local cby = cay
-			local cbz = el:Get()
-			local cca = cbz == "\67\117\114\114\101\110\116\108\121\32\101\113\117\105\112\112\101\100"
-			local ccb = not cca and abf() or nil
-			local ccc = cbz == "\82\97\110\100\111\109" and cby ~= nil and aaa(cby) and next(caw) ~= nil
-			local ccd = not cca and (not cby or (em:Get() and not aaa(cby)) or (not ccc and ccb and cby and cby.unique ~= ccb.unique))
-			local cce = bzw or (ccd and ccb or nil)
-			local ccf
-			if cbg then
-				ccf = (not not false)
-			elseif cce then
-				if cby and cby.unique == cce.unique then
-					ccf = (not false)
+		if ds then
+			local ccu = cbu
+			local ccv = cbv
+			local ccw = ev:Get()
+			local ccx = ccw == "\67\117\114\114\101\110\116\108\121\32\101\113\117\105\112\112\101\100"
+			local ccy = not ccx and abt() or nil
+			local ccz = ccw == "\82\97\110\100\111\109" and ccv ~= nil and aak(ccv) and next(cbt) ~= nil
+			local cda = not ccx and (not ccv or (ew:Get() and not aak(ccv)) or (not ccz and ccy and ccv and ccv.unique ~= ccy.unique))
+			local cdb = cat or (cda and ccy or nil)
+			local cdc
+			if ccd then
+				cdc = (1 == 0)
+			elseif cdb then
+				if ccv and ccv.unique == cdb.unique then
+					cdc = (not not true)
 				else
-					local ccg, cch = pcall(function()
-						a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(cce.unique)
+					local cdd, cde = pcall(function()
+						a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(cdb.unique)
 					end)
-					if not ccg then
-						cc.diag.warn("\80\97\119\98\111\111\107\32\101\113\117\105\112\32\102\97\105\108\101\100\58\32" .. tostring(cch))
+					if not cdd then
+						cc.diag.warn("\80\97\119\98\111\111\107\32\101\113\117\105\112\32\102\97\105\108\101\100\58\32" .. tostring(cde))
 					end
 				end
-			elseif cby and not ccd then
-				ccf = (not false)
+			elseif ccv and not cda then
+				cdc = (not not true)
 			end
-			if ccf then
-				local cci = caw
-				if cci.pet_me and os.clock() - (cc[cby.unique .. "\112\101\116\95\109\101"] or -math.huge) > (283 - 279) then
-					cc[cby.unique .. "\112\101\116\95\109\101"] = os.clock()
+			if cdc then
+				local cdf = cbt
+				if cdf.pet_me and os.clock() - (cc[ccv.unique .. "\112\101\116\95\109\101"] or -math.huge) > (-918 + 922) then
+					cc[ccv.unique .. "\112\101\116\95\109\101"] = os.clock()
 					task.spawn(function()
 						pcall(function()
-							local ccj = cc.uiMgr
-							if not ccj then
-								local cck, ccl = pcall(c, "\85\73\77\97\110\97\103\101\114")
-								if cck and ccl then
-									ccj = ccl
-									cc.uiMgr = ccl
+							local cdg = cc.uiMgr
+							if not cdg then
+								local cdh, cdi = pcall(c, "\85\73\77\97\110\97\103\101\114")
+								if cdh and cdi then
+									cdg = cdi
+									cc.uiMgr = cdi
 								end
 							end
-							local ccm = cc.petEntityManager
-							if not ccm then
-								local ccn, cco = pcall(c, "\80\101\116\69\110\116\105\116\121\77\97\110\97\103\101\114")
-								if ccn and cco then
-									ccm = cco
-									cc.petEntityManager = cco
+							local cdj = cc.petEntityManager
+							if not cdj then
+								local cdk, cdl = pcall(c, "\80\101\116\69\110\116\105\116\121\77\97\110\97\103\101\114")
+								if cdk and cdl then
+									cdj = cdl
+									cc.petEntityManager = cdl
 								end
 							end
-							local ccp = cc.petEntityHelper
-							if not ccp then
-								local ccq, ccr = pcall(c, "\80\101\116\69\110\116\105\116\121\72\101\108\112\101\114")
-								if ccq and ccr then
-									ccp = ccr
-									cc.petEntityHelper = ccr
+							local cdm = cc.petEntityHelper
+							if not cdm then
+								local cdn, cdo = pcall(c, "\80\101\116\69\110\116\105\116\121\72\101\108\112\101\114")
+								if cdn and cdo then
+									cdm = cdo
+									cc.petEntityHelper = cdo
 								end
 							end
-							local ccs = ccj and ccj.apps and ccj.apps.FocusPetApp
-							local cct = ccm and cbx.char and ccm.get_pet_entity(cbx.char)
-							if ccs and cct then
-								ccs:capture_focus(cbx)
-								task.wait(((0.25 * 10) / 10))
-								ccp.stage_performance(cct, {
+							local cdp = cdg and cdg.apps and cdg.apps.FocusPetApp
+							local cdq = cdj and ccu.char and cdj.get_pet_entity(ccu.char)
+							if cdp and cdq then
+								cdp:capture_focus(ccu)
+								task.wait(((0.25 * 5) / 5))
+								cdm.stage_performance(cdq, {
 									name = "\80\101\116\116\105\110\103",
 									options = {
 										ailment_kind = "\112\101\116\95\109\101",
@@ -9752,26 +9822,26 @@ task.spawn(function()
 										end,
 									},
 								})
-								task.wait(((0.25 * 5) / 5))
-								a.API["\80\101\116\65\80\73\47\80\101\116\80\101\116\116\101\100"]:FireServer(cby.unique, b)
-								a.API["\65\105\108\109\101\110\116\115\65\80\73\47\80\114\111\103\114\101\115\115\80\101\116\77\101\65\105\108\109\101\110\116"]:FireServer(cby.unique)
-								task.wait(((0.3 * 10) / 10))
-								ccp.end_performance(cct, "\80\101\116\116\105\110\103")
-								ccs:release_focus()
+								task.wait(((0.25 * 2) / 2))
+								a.API["\80\101\116\65\80\73\47\80\101\116\80\101\116\116\101\100"]:FireServer(ccv.unique, b)
+								a.API["\65\105\108\109\101\110\116\115\65\80\73\47\80\114\111\103\114\101\115\115\80\101\116\77\101\65\105\108\109\101\110\116"]:FireServer(ccv.unique)
+								task.wait(((0.3 * 5) / 5))
+								cdm.end_performance(cdq, "\80\101\116\116\105\110\103")
+								cdp:release_focus()
 							end
 						end)
 					end)
 				end
-				if cci.mystery then
-					local ccu = cby.unique .. "\58\109\121\115\116\101\114\121\58" .. tostring(cci.mystery.cycle_number)
-					if not cc[ccu] then
-						cc[ccu] = (not false)
-						local ccv, ccw = pcall(function()
-							local ccx = require(a.new.modules.Ailments.AilmentsDB).mystery.create_action({
-								components = cci.mystery.components,
+				if cdf.mystery then
+					local cdr = ccv.unique .. "\58\109\121\115\116\101\114\121\58" .. tostring(cdf.mystery.cycle_number)
+					if not cc[cdr] then
+						cc[cdr] = os.clock()
+						local cds, cdt = pcall(function()
+							local cdu = require(a.new.modules.Ailments.AilmentsDB).mystery.create_action({
+								components = cdf.mystery.components,
 							})
-							local ccy = ccx:_get_ailment_slots(cbx)
-							local ccz = {
+							local cdv = cdu:_get_ailment_slots(ccu)
+							local cdw = {
 								"\98\111\114\101\100",
 								"\115\99\104\111\111\108",
 								"\115\97\108\111\110",
@@ -9781,122 +9851,122 @@ task.spawn(function()
 								"\104\117\110\103\114\121",
 								"\116\104\105\114\115\116\121",
 							}
-							for _, cda in ipairs(ccz) do
-								for cdb, cdc in ipairs(ccy) do
-									if cdc == cda then
-										a.API["\65\105\108\109\101\110\116\115\65\80\73\47\67\104\111\111\115\101\77\121\115\116\101\114\121\65\105\108\109\101\110\116"]:FireServer(cby.unique, cci.mystery.components.mystery.ailment_key, cdb, cdc)
+							for _, cdx in ipairs(cdw) do
+								for cdy, cdz in ipairs(cdv) do
+									if cdz == cdx then
+										a.API["\65\105\108\109\101\110\116\115\65\80\73\47\67\104\111\111\115\101\77\121\115\116\101\114\121\65\105\108\109\101\110\116"]:FireServer(ccv.unique, cdf.mystery.components.mystery.ailment_key, cdy, cdz)
 										return
 									end
 								end
 							end
-							if ccy[1] then
-								a.API["\65\105\108\109\101\110\116\115\65\80\73\47\67\104\111\111\115\101\77\121\115\116\101\114\121\65\105\108\109\101\110\116"]:FireServer(cby.unique, cci.mystery.components.mystery.ailment_key, 1, ccy[1])
+							if cdv[1] then
+								a.API["\65\105\108\109\101\110\116\115\65\80\73\47\67\104\111\111\115\101\77\121\115\116\101\114\121\65\105\108\109\101\110\116"]:FireServer(ccv.unique, cdf.mystery.components.mystery.ailment_key, 1, cdv[1])
 							end
 						end)
-						if not ccv then
-							cc.diag.warn("\80\97\119\98\111\111\107\32\109\121\115\116\101\114\121\32\102\97\105\108\101\100\58\32" .. tostring(ccw))
+						if not cds then
+							cc.diag.warn("\80\97\119\98\111\111\107\32\109\121\115\116\101\114\121\32\102\97\105\108\101\100\58\32" .. tostring(cdt))
 						end
 					end
 				end
-				if cci.hungry or cci.thirsty then
-					local cdd = cci.hungry and "\104\117\110\103\114\121" or "\116\104\105\114\115\116\121"
-					local cde = zm(cci[cdd])
-					local cdf = cby.unique .. ":" .. cdd .. "\58\98\117\115\121"
-					if os.clock() - (cc[cby.unique .. cdd] or -math.huge) > ((1.5 * 5) / 5) and not cc[cdf] then
-						cc[cby.unique .. cdd] = os.clock()
-						local cdg = zp(cdd, cde)
-						if cdg then
-							cc[cdf] = (1 == 1)
+				if cdf.hungry or cdf.thirsty then
+					local cea = cdf.hungry and "\104\117\110\103\114\121" or "\116\104\105\114\115\116\121"
+					local ceb = zw(cdf[cea])
+					local cec = ccv.unique .. ":" .. cea .. "\58\98\117\115\121"
+					if os.clock() - (cc[ccv.unique .. cea] or -math.huge) > ((1.5 * 5) / 5) and not cc[cec] then
+						cc[ccv.unique .. cea] = os.clock()
+						local ced = zz(cea, ceb)
+						if ced then
+							cc[cec] = (1 == 1)
 							cc.feedingFood = cc.feedingFood or {}
-							cc.feedingFood[cdg.unique] = (1 == 1)
+							cc.feedingFood[ced.unique] = (not false)
 							task.spawn(function()
-								local cdh, cdi = pcall(function()
-									jc.feed_pet(cbx, {
-										item = cdg,
-										spawn_cframe = cbx.char.HumanoidRootPart.CFrame * CFrame.new(0, 1, -bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)),
+								local cee, cef = pcall(function()
+									jm.feed_pet(ccu, {
+										item = ced,
+										spawn_cframe = ccu.char.HumanoidRootPart.CFrame * CFrame.new(0, 1, -bit32.bxor(bit32.bxor(2, 1515870810), 1515870810)),
 									})
 								end)
 								if cc.feedingFood then
-									cc.feedingFood[cdg.unique] = nil
+									cc.feedingFood[ced.unique] = nil
 								end
-								cc[cdf] = nil
-								if not cdh then
-									cc["\102\111\111\100\66\97\100\58" .. tostring(cdg.unique)] = os.clock() + bit32.bxor(bit32.bxor(30, 1515870810), 1515870810)
-									cc.diag.warn("\80\97\119\98\111\111\107\32\102\101\101\100\32\102\97\105\108\101\100\58\32" .. tostring(cdi))
+								cc[cec] = nil
+								if not cee then
+									cc["\102\111\111\100\66\97\100\58" .. tostring(ced.unique)] = os.clock() + (33 - 3)
+									cc.diag.warn("\80\97\119\98\111\111\107\32\102\101\101\100\32\102\97\105\108\101\100\58\32" .. tostring(cef))
 								end
 							end)
 						else
-							ze(cdd, cci[cdd].cycle_number, cde)
+							zo(cea, cdf[cea].cycle_number, ceb)
 						end
 					end
 				end
-				for _, cdj in ipairs({
+				for _, ceg in ipairs({
 					"\100\105\114\116\121",
 					"\115\108\101\101\112\121",
 					"\116\111\105\108\101\116",
 				}) do
-					local cdk = (cdj == "\115\108\101\101\112\121" or cdj == "\100\105\114\116\121") and cbw
-					if (not cbv or cdk or byr and byr.destination_id == "\104\111\117\115\105\110\103") and cci[cdj] and cbh ~= cdj and os.clock() - (cc[cby.unique .. cdj] or -math.huge) > ((2.5 * 5) / 5) and (cc.petFurnitureNeed ~= cdj or os.clock() - (cc.petFurnitureAt or 0) > (-216 + 222)) then
-						cc[cby.unique .. cdj] = os.clock()
-						local cdl, cdm = pcall(xv, cdj, (1 == 0), cdk)
-						if not cdl then
-							cc.diag.warn("\80\97\119\98\111\111\107\32\102\117\114\110\105\116\117\114\101\32\102\97\105\108\101\100\58\32" .. tostring(cdm))
+					local ceh = (ceg == "\115\108\101\101\112\121" or ceg == "\100\105\114\116\121") and cct
+					if (not ccs or ceh or bzo and bzo.destination_id == "\104\111\117\115\105\110\103") and cdf[ceg] and cce ~= ceg and os.clock() - (cc[ccv.unique .. ceg] or -math.huge) > ((2.5 * 10) / 10) and (cc.petFurnitureNeed ~= ceg or os.clock() - (cc.petFurnitureAt or 0) > bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)) then
+						cc[ccv.unique .. ceg] = os.clock()
+						local cei, cej = pcall(yf, ceg, (not not false), ceh)
+						if not cei then
+							cc.diag.warn("\80\97\119\98\111\111\107\32\102\117\114\110\105\116\117\114\101\32\102\97\105\108\101\100\58\32" .. tostring(cej))
 						end
 					end
 				end
 			end
 		end
-		if ca and not cbg then
+		if ca and not ccd then
 			if d.get("\116\101\97\109") ~= "\66\97\98\105\101\115" then
-				local cdn, cdo = pcall(function()
+				local cek, cel = pcall(function()
 					a.API["\84\101\97\109\65\80\73\47\67\104\111\111\115\101\84\101\97\109"]:InvokeServer("\66\97\98\105\101\115", {
-						dont_respawn = (1 == 1),
+						dont_respawn = (not false),
 					})
 				end)
-				if not cdn then
-					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\115\119\105\116\99\104\32\102\97\105\108\101\100\58\32" .. tostring(cdo))
+				if not cek then
+					cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\115\119\105\116\99\104\32\102\97\105\108\101\100\58\32" .. tostring(cel))
 				end
 			else
-				local cdp = cav
-				for _, cdq in ipairs({
+				local cem = cbs
+				for _, cen in ipairs({
 					"\100\105\114\116\121",
 					"\115\108\101\101\112\121",
 					"\116\111\105\108\101\116",
 				}) do
-					local cdr = (cdq == "\115\108\101\101\112\121" or cdq == "\100\105\114\116\121") and cbw
-					if (not cbv or cdr or byr and byr.destination_id == "\104\111\117\115\105\110\103") and cdp[cdq] and cbi ~= cdq and os.clock() - (cc["\98\97\98\121\58" .. cdq] or -math.huge) > ((2.5 * 10) / 10) and (cc.babyFurnitureNeed ~= cdq or os.clock() - (cc.babyFurnitureAt or 0) > bit32.bxor(bit32.bxor(6, 1515870810), 1515870810)) then
-						cc["\98\97\98\121\58" .. cdq] = os.clock()
-						local cds, cdt = pcall(xv, cdq, (not not true), cdr)
-						if not cds then
-							cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\117\114\110\105\116\117\114\101\32\102\97\105\108\101\100\58\32" .. tostring(cdt))
+					local ceo = (cen == "\115\108\101\101\112\121" or cen == "\100\105\114\116\121") and cct
+					if (not ccs or ceo or bzo and bzo.destination_id == "\104\111\117\115\105\110\103") and cem[cen] and ccf ~= cen and os.clock() - (cc["\98\97\98\121\58" .. cen] or -math.huge) > ((2.5 * 2) / 2) and (cc.babyFurnitureNeed ~= cen or os.clock() - (cc.babyFurnitureAt or 0) > (939 - 933)) then
+						cc["\98\97\98\121\58" .. cen] = os.clock()
+						local cep, ceq = pcall(yf, cen, (not not true), ceo)
+						if not cep then
+							cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\117\114\110\105\116\117\114\101\32\102\97\105\108\101\100\58\32" .. tostring(ceq))
 						end
 					end
 				end
-				for _, cdu in ipairs({
+				for _, cer in ipairs({
 					"\104\117\110\103\114\121",
 					"\116\104\105\114\115\116\121",
 				}) do
-					if cdp[cdu] then
-						local cdv = zm(cdp[cdu])
-						local cdw = zp(cdu, cdv)
-						if not cdw then
-							ze(cdu, cdp[cdu].cycle_number, cdv)
-						elseif os.clock() - (cc["\98\97\98\121\58" .. cdu] or -math.huge) > bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
-							cc["\98\97\98\121\58" .. cdu] = os.clock()
+					if cem[cer] then
+						local ces = zw(cem[cer])
+						local cet = zz(cer, ces)
+						if not cet then
+							zo(cer, cem[cer].cycle_number, ces)
+						elseif os.clock() - (cc["\98\97\98\121\58" .. cer] or -math.huge) > bit32.bxor(bit32.bxor(2, 1515870810), 1515870810) then
+							cc["\98\97\98\121\58" .. cer] = os.clock()
 							task.spawn(function()
-								local cdx = a.API["\84\111\111\108\65\80\73\47\83\101\114\118\101\114\85\115\101\84\111\111\108"]
-								local cdy, cdz = pcall(function()
-									local cea = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
-									local ceb = cea and cea.food and cea.food[1]
-									if not ceb or ceb.unique ~= cdw.unique then
-										a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(cdw.unique, {})
+								local ceu = a.API["\84\111\111\108\65\80\73\47\83\101\114\118\101\114\85\115\101\84\111\111\108"]
+								local cev, cew = pcall(function()
+									local cex = d.get("\101\113\117\105\112\95\109\97\110\97\103\101\114")
+									local cey = cex and cex.food and cex.food[1]
+									if not cey or cey.unique ~= cet.unique then
+										a.API["\84\111\111\108\65\80\73\47\69\113\117\105\112"]:InvokeServer(cet.unique, {})
 									end
-									cdx:InvokeServer(cdw.unique, "\83\84\65\82\84")
-									task.wait(((1.5 * 10) / 10))
-									cdx:InvokeServer(cdw.unique, "\69\78\68")
+									ceu:InvokeServer(cet.unique, "\83\84\65\82\84")
+									task.wait(((1.5 * 5) / 5))
+									ceu:InvokeServer(cet.unique, "\69\78\68")
 								end)
-								if not cdy then
-									cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\111\111\100\32\102\97\105\108\101\100\58\32" .. tostring(cdz))
+								if not cev then
+									cc.diag.warn("\80\97\119\98\111\111\107\32\98\97\98\121\32\102\111\111\100\32\102\97\105\108\101\100\58\32" .. tostring(cew))
 								end
 							end)
 						end
@@ -9904,62 +9974,62 @@ task.spawn(function()
 				end
 			end
 		end
-		if dh or ca then
-			local cec = cav
-			local function ced(cee)
-				if tw.suppressed(cee) then
+		if ds or ca then
+			local cez = cbs
+			local function cfa(cfb)
+				if ug.suppressed(cfb) then
 					return nil
 				end
-				if cee == "\114\105\100\101" and not cbg and cc.rideBlockedAt and os.clock() - cc.rideBlockedAt < (-271 + 286) then
+				if cfb == "\114\105\100\101" and not ccd and cc.rideBlockedAt and os.clock() - cc.rideBlockedAt < bit32.bxor(bit32.bxor(15, 1515870810), 1515870810) then
 					return nil
 				end
-				return (dh and caw[cee]) or (ca and cec[cee])
+				return (ds and cbt[cfb]) or (ca and cez[cfb])
 			end
-			local cef = (1 == 0)
-			for _, ceg in ipairs({
+			local cfc = (not not false)
+			for _, cfd in ipairs({
 				"\100\105\114\116\121",
 				"\115\108\101\101\112\121",
 				"\116\111\105\108\101\116",
 				"\104\117\110\103\114\121",
 				"\116\104\105\114\115\116\121",
 			}) do
-				if ced(ceg) and not ((ceg == "\115\108\101\101\112\121" or ceg == "\100\105\114\116\121") and cbw) then
-					cef = (not not true)
+				if cfa(cfd) and not ((cfd == "\115\108\101\101\112\121" or cfd == "\100\105\114\116\121") and cct) then
+					cfc = (1 == 1)
 					break
 				end
 			end
-			if not cef or (cbv and byr and byr.destination_id ~= "\104\111\117\115\105\110\103") then
-				if not ej or not ced(ej) then
-					local ceh = ej
-					if ceh then
-						if (dh and caw[ceh]) or (ca and cec[ceh]) then
-							tw.abort(ceh, tw.suppressed(ceh) and "\82\101\116\114\121\32\99\111\111\108\100\111\119\110" or "\65\99\116\105\111\110\32\99\104\97\110\103\101\100")
+			if not cfc or (ccs and bzo and bzo.destination_id ~= "\104\111\117\115\105\110\103") then
+				if not et or not cfa(et) then
+					local cfe = et
+					if cfe then
+						if (ds and cbt[cfe]) or (ca and cez[cfe]) then
+							ug.abort(cfe, ug.suppressed(cfe) and "\82\101\116\114\121\32\99\111\111\108\100\111\119\110" or "\65\99\116\105\111\110\32\99\104\97\110\103\101\100")
 						else
-							tw.success(ceh)
+							ug.success(cfe)
 						end
 					end
-					if ej == "\114\105\100\101" then
-						oq()
+					if et == "\114\105\100\101" then
+						pc()
 					end
-					ej = nil
-					for _, cei in ipairs(nk) do
-						if ced(cei) then
-							ej = cei
+					et = nil
+					for _, cff in ipairs(nu) do
+						if cfa(cff) then
+							et = cff
 							break
 						end
 					end
-					if ej ~= "\119\97\108\107" then
-						of = nil
+					if et ~= "\119\97\108\107" then
+						oq = nil
 					end
 				end
-				if ej then
-					local cej = ej
-					if tw.tick(cej, caw, cec) and not tw.suppressed(cej) then
-						local cek, cel = xpcall(qk, function(cem)
-							return tostring(cem) .. "\n" .. debug.traceback("", bit32.bxor(bit32.bxor(2, 1515870810), 1515870810))
-						end, cej)
-						if not cek then
-							db("\97\99\116\105\118\105\116\121\58" .. tostring(cej), "\80\97\119\98\111\111\107\32\97\99\116\105\118\105\116\121\32\102\97\105\108\101\100\58\32" .. tostring(cel), bit32.bxor(bit32.bxor(3, 1515870810), 1515870810))
+				if et then
+					local cfg = et
+					if ug.tick(cfg, cbt, cez) and not ug.suppressed(cfg) then
+						local cfh, cfi = xpcall(qu, function(cfj)
+							return tostring(cfj) .. "\n" .. debug.traceback("", (-949 + 951))
+						end, cfg)
+						if not cfh then
+							dd("\97\99\116\105\118\105\116\121\58" .. tostring(cfg), "\80\97\119\98\111\111\107\32\97\99\116\105\118\105\116\121\32\102\97\105\108\101\100\58\32" .. tostring(cfi), bit32.bxor(bit32.bxor(3, 1515870810), 1515870810))
 						end
 					end
 				end
